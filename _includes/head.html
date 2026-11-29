@@ -8,7 +8,7 @@
     <meta property="article:author" content="Eduardo Nascimento de Souza Rolim">
   {%- endif -%}
   <link rel="stylesheet" href="{{ '/assets/css/pico.min.css' | relative_url }}">
-  <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- feed_meta -%}
 
   {%- if page.layout == "post" and page.cite -%}
