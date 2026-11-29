@@ -32,8 +32,8 @@ Blog pessoal e técnico (infra, segurança, DevOps, programação, open source, 
 5. **Emojis:** Zero em prosa e títulos; permitidos apenas dentro de callouts (`> [!TIP]`).
 6. **Sem H1 no Corpo:** `#` pertence ao front matter; inicie o corpo em `##`.
 7. **Callouts sem Footnotes:** Em callouts (`> [!TIPO]`), use links inline `[texto](url)` em vez de `[^n]`.
-8. **1º Parágrafo sem Footnotes:** Omita `[^n]` no primeiro parágrafo após o front matter (protege o *excerpt* da Home).
-9. **Links Internos:** Use exclusivamente `{% include post-ref.html slug="slug" text="Texto" %}` (opcional `anchor="ancora"`), nunca `/posts/...` hardcoded.
+8. **1º Parágrafo Limpo (sem Footnotes nem Links):** Omita `[^n]` e quaisquer links (externos ou `post-ref.html`) no primeiro parágrafo após o front matter para manter o *excerpt* da Home visualmente limpo; coloque links apenas a partir do 2º parágrafo ou após o callout de abertura.
+9. **Links Internos:** Use exclusivamente `{% include post-ref.html ref_id="ref_id" text="Texto" %}` (opcional `anchor="ancora"`), nunca `/posts/...` ou `/tutoriais/<trilha>/...` hardcoded.
 10. **Proteção Liquid:** Envolva pontualmente código com `{{ ... }}` ou `{% ... %}` (Ansible, Jinja2, Helm) em `{% raw %}` / `{% endraw %}`; nunca envolva o post inteiro.
 11. **Mermaid:** Adicione `mermaid: true` no front matter ao usar blocos `mermaid`.
 12. **Categoria:** `category:` obrigatória entre `Tutoriais`, `Artigos`, `Ensaios` ou `Crônicas`.
@@ -52,14 +52,15 @@ subtitle: "Tagline marcante que sintetiza o post"
 author:
   - "Eduardo N. S. R."
 date: YYYY-MM-DD HH:MM:SS GMT-3
-permalink: /posts/slug-do-post/
+ref_id: identificador-unico-imutavel # Chave semântica única usada em post-ref.html (nunca muda)
+permalink: /posts/slug-curto/ # Avulsos: /posts/<slug>/ | Séries: /tutoriais/<trilha>/<slug>/
 category: Tutoriais # Tutoriais | Artigos | Ensaios | Crônicas
 tags: [Tag1, Tag2]
-# Opcionais: series | math: true | mermaid: true | published: false
+# Opcionais: series | redirect_from | math: true | mermaid: true | published: false
 ---
 ```
 
-Séries (`series: Nome`) exigem `tutoriais/<slug>.md` (`layout: serie`) e registro em `_data/series.yml`.
+Séries (`series: Nome`) exigem `tutoriais/<slug>.md` (`layout: serie`), registro em `_data/series.yml` e `permalink: /tutoriais/<trilha>/<slug>/` (sem repetir o prefixo da trilha no slug).
 
 ## 4. Ritmo, Cadência e Sintaxe
 

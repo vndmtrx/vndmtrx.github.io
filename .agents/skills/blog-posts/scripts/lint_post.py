@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 VALID_CATEGORIES = {"Tutoriais", "Artigos", "Ensaios", "Crônicas"}
-REQUIRED_FM_KEYS = {"layout", "title", "subtitle", "author", "date", "permalink", "category", "tags"}
+REQUIRED_FM_KEYS = {"layout", "title", "subtitle", "author", "date", "ref_id", "permalink", "category", "tags"}
 ALLOWED_LIQUID_TAGS = {"include", "raw", "endraw"}
 
 # Ranges comuns de emojis (evita falsos positivos com acentuacao latina ou simbolos matematicos)
@@ -40,7 +40,7 @@ FENCE_RE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)$")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 FOOTNOTE_DEF_RE = re.compile(r"^\[\^([^\]]+)\]:\s*(.*)$")
 FOOTNOTE_REF_RE = re.compile(r"\[\^([^\]]+)\]")
-INTERNAL_LINK_RE = re.compile(r"\[[^\]]*\]\((?:https?://vndmtrx\.github\.io)?(/posts/[^)]+)\)")
+INTERNAL_LINK_RE = re.compile(r"\[[^\]]*\]\((?:https?://vndmtrx\.github\.io)?(/posts/[^)]+|/tutoriais/[^/]+/[^)]+)\)")
 LIQUID_TAG_RE = re.compile(r"\{%\s*([a-zA-Z0-9_-]+)\b[^%]*%\}|\{\{[^}]+\}\}")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
 
@@ -176,7 +176,55 @@ def parse_front_matter(lines: List[str]) -> Tuple[Optional[Dict[str, object]], i
     return fm, end_idx + 1, issues
 
 
-def validate_front_matter(fm: Dict[str, object]) -> List[Issue]:
+def _find_repo_root(path: Path) -> Optional[Path]:
+    for parent in [path.resolve().parent, *path.resolve().parents]:
+        if (parent / "_config.yml").is_file():
+            return parent
+    return None
+
+
+def _parse_series_yml(series_yml: Path) -> Dict[str, Tuple[bool, set]]:
+    """Retorna {series_title: (has_parts, {ref_ids})} usando apenas stdlib."""
+    result: Dict[str, Tuple[bool, set]] = {}
+    if not series_yml.is_file():
+        return result
+    current_title: Optional[str] = None
+    in_parts = False
+    has_parts = False
+    ref_ids: set = set()
+
+    def _flush() -> None:
+        if current_title is not None:
+            result[current_title] = (has_parts, ref_ids)
+
+    for line in series_yml.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if re.match(r"^[a-z0-9_-]+:\s*$", line):
+            _flush()
+            current_title = None
+            in_parts = False
+            has_parts = False
+            ref_ids = set()
+            continue
+        m_title = re.match(r'^\s{2}title:\s*["\']?(.+?)["\']?\s*$', line)
+        if m_title:
+            current_title = m_title.group(1).strip()
+            continue
+        if re.match(r"^\s{2}parts:\s*$", line):
+            in_parts = True
+            has_parts = True
+            continue
+        if in_parts and re.match(r"^\s{2}[a-z0-9_-]+:", line):
+            in_parts = False
+            continue
+        if in_parts:
+            m_ref = re.match(r'^\s+ref_id:\s*["\']?([^"\'\s]+)["\']?\s*$', line)
+            if m_ref:
+                ref_ids.add(m_ref.group(1))
+    _flush()
+    return result
+
+
+def validate_front_matter(fm: Dict[str, object], path: Optional[Path] = None) -> List[Issue]:
     issues: List[Issue] = []
     missing = sorted(REQUIRED_FM_KEYS - set(fm.keys()))
     if missing:
@@ -187,6 +235,72 @@ def validate_front_matter(fm: Dict[str, object]) -> List[Issue]:
 
     if "author" in fm and not isinstance(fm["author"], list):
         issues.append(Issue("ERRO", 1, "front-matter", "Campo 'author' deve ser lista YAML (ex.: - \"Eduardo N. S. R.\")."))
+
+    perm = fm.get("permalink")
+    series = fm.get("series")
+    if isinstance(series, str) and series and isinstance(perm, str):
+        if not re.match(r"^/tutoriais/[a-z0-9-]+/[a-z0-9-]+/$", perm):
+            issues.append(
+                Issue(
+                    "ERRO",
+                    1,
+                    "permalink",
+                    f"Post de serie '{series}' deve usar permalink '/tutoriais/<trilha>/<slug>/' (encontrado: '{perm}').",
+                )
+            )
+
+    ref_id = fm.get("ref_id")
+    if isinstance(ref_id, str) and ref_id and path is not None:
+        repo_root = _find_repo_root(path)
+        if repo_root is not None:
+            resolved_self = path.resolve()
+            ref_re = re.compile(r"^ref_id:\s*[\"']?([^\"'\s]+)[\"']?\s*$", re.M)
+            for folder in ("_posts", "_drafts"):
+                base = repo_root / folder
+                if not base.is_dir():
+                    continue
+                for other in base.rglob("*.md"):
+                    if other.resolve() == resolved_self:
+                        continue
+                    try:
+                        head = other.read_text(encoding="utf-8", errors="ignore")[:1500]
+                    except OSError:
+                        continue
+                    m_ref = ref_re.search(head)
+                    if m_ref and m_ref.group(1) == ref_id:
+                        issues.append(
+                            Issue(
+                                "ERRO",
+                                1,
+                                "ref-id",
+                                f"ref_id '{ref_id}' duplicado com '{other.relative_to(repo_root)}'.",
+                            )
+                        )
+                        break
+
+            if isinstance(series, str) and series:
+                series_map = _parse_series_yml(repo_root / "_data" / "series.yml")
+                if series_map:
+                    if series not in series_map:
+                        issues.append(
+                            Issue(
+                                "ERRO",
+                                1,
+                                "series",
+                                f"Serie '{series}' nao encontrada em _data/series.yml.",
+                            )
+                        )
+                    else:
+                        has_parts, parts_ref_ids = series_map[series]
+                        if has_parts and ref_id not in parts_ref_ids:
+                            issues.append(
+                                Issue(
+                                    "ERRO",
+                                    1,
+                                    "series",
+                                    f"ref_id '{ref_id}' nao esta registrado em 'parts:' da serie '{series}' em _data/series.yml.",
+                                )
+                            )
 
     cat = fm.get("category")
     if cat is not None and cat not in VALID_CATEGORIES:
@@ -265,7 +379,7 @@ def lint_post(path: Path) -> List[Issue]:
     fm, body_start, fm_issues = parse_front_matter(lines)
     issues.extend(fm_issues)
     if fm is not None:
-        issues.extend(validate_front_matter(fm))
+        issues.extend(validate_front_matter(fm, path))
 
     has_math = bool(fm and fm.get("math") is True)
     has_mermaid_fm = bool(fm and fm.get("mermaid") is True)
@@ -371,6 +485,8 @@ def lint_post(path: Path) -> List[Issue]:
             for lm in LIQUID_TAG_RE.finditer(line):
                 tag_name = lm.group(1)
                 if tag_name is None or tag_name not in ALLOWED_LIQUID_TAGS:
+                    if not in_fence and re.search(r"\|\s*(?:relative_url|absolute_url)\s*\}\}", lm.group(0)):
+                        continue
                     issues.append(
                         Issue(
                             "ERRO",
@@ -466,7 +582,7 @@ def lint_post(path: Path) -> List[Issue]:
                         "ERRO",
                         lineno,
                         "link-interno",
-                        f"Link interno hardcoded '{ilm.group(1)}'; use '{{% include post-ref.html slug=\"...\" %}}'.",
+                        f"Link interno hardcoded '{ilm.group(1)}'; use '{{% include post-ref.html ref_id=\"...\" %}}'.",
                     )
                 )
             for ref_m in FOOTNOTE_REF_RE.finditer(clean_tbl):
@@ -570,7 +686,7 @@ def lint_post(path: Path) -> List[Issue]:
                     "ERRO",
                     lineno,
                     "link-interno",
-                    f"Link interno hardcoded '{ilm.group(1)}'; use '{{% include post-ref.html slug=\"...\" %}}'.",
+                    f"Link interno hardcoded '{ilm.group(1)}'; use '{{% include post-ref.html ref_id=\"...\" %}}'.",
                 )
             )
         for ref_m in FOOTNOTE_REF_RE.finditer(clean_line):

@@ -21,7 +21,7 @@ Herda integralmente voz, antipadrões, ritmo, invariantes e validação (`script
   ```
 - **Override de Exercícios (Obrigatório):** Todo post exige `## Exercícios` imediatamente antes de `## Conclusão`, no padrão de [formatacao-avancada.md](../blog-posts/references/formatacao-avancada.md).
 - **Seção de Diagnóstico Obrigatória:** Incluir `## Diagnóstico e Troubleshooting` com comandos reais (`openssl`, `gpg`, `gpgsm`, `ssh-keygen -L`, `curl -v`).
-- **Fio Comparativo Contínuo:** Manter ao menos um ponto de comparação explícito com Certificados SSH (via `` {% include post-ref.html slug="certificados-ssh" %} ``) e ganchos para a teia de confiança do OpenPGP.
+- **Fio Comparativo Contínuo:** Manter ao menos um ponto de comparação explícito com Certificados SSH (via `` {% include post-ref.html ref_id="certificados-ssh" %} ``) e ganchos para a teia de confiança do OpenPGP.
 - **Elenco e Cenário Fixos:** João (dev), Maria (DBA), Antônio (QA / pentester curioso, quem tenta e falha ou tem certificado revogado), Carlos (consultor externo com acesso temporário), servidores `php-01` e `db-01`, domínio `example.com`.
 - **Saídas de Terminal Reais:** Use exclusivamente saídas validadas em OpenSSL 3.5.x registradas em [references/laboratorio-validado.md](references/laboratorio-validado.md). Nunca invente saídas de terminal.
 - **Links Internos Seguros:** Referencie via `post-ref.html` apenas posts já publicados no blog (nunca posts futuros como Partes 5 e 6 do `k8sbox`).

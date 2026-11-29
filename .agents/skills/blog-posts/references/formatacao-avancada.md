@@ -55,10 +55,11 @@ O Mermaid (v12) está integrado nativamente com renderização vetorial (SVG) e 
 2. **Zero Emojis:** NUNCA use emojis dentro dos nós do diagrama.
 3. **Setas em ASCII Puro:** Use setas no padrão ASCII (`-->` ou `==>`), nunca setas tipográficas (`──>`).
 4. **Sem Caixas Aninhadas Falsas:** NUNCA envolva um único nó dentro de um `subgraph` apenas para colocar título externo. Use `subgraph` exclusivamente para agrupar 2 ou mais nós de um mesmo subsistema.
-5. **Estrutura dos Cards (Flowcharts):**
+5. **Proporção e Legibilidade:** Evite `flowchart LR` com 4 ou mais cards largos (o SVG encolhe a fonte na coluna do post) e evite `flowchart TD` com 4 ou mais cards cheios de `<ul><li>` (fica comprido demais na vertical). Para fluxos curtos, prefira `flowchart LR` com até 3 cards enxutos usando `<br>`; para fluxos maiores, use `flowchart TD` com rótulos compactos.
+6. **Estrutura dos Cards (Flowcharts):**
    * Título em negrito: Primeira linha com `<b>N. Título da Etapa</b>`.
    * Listas HTML `<ul><li>`: Para múltiplos itens/descrições com alinhamento à esquerda perfeito.
-6. **Classes Semânticas de Cores:**
+7. **Classes Semânticas de Cores:**
    * `class ID key;`: Badges de entrada, acionadores ou seletores.
    * `class ID neutral;`: Etapas informativas padrão.
    * `class ID failure;`: Caminhos de falha, erros, lentidão ou descarte (tom avermelhado sutil).

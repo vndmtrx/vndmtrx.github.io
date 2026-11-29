@@ -90,10 +90,10 @@ Legenda de status:
 
 | ID | Referência | URL | Status | Partes |
 |---|---|---|---|---|
-| R70 | vndmtrx blog: OpenSSH na Prática, Parte 3 - Certificados SSH | {% raw %}{% include post-ref.html slug="certificados-ssh" %}{% endraw %} | ✅ | 1, 2, 3 |
+| R70 | vndmtrx blog: OpenSSH na Prática, Parte 3 - Certificados SSH | {% raw %}{% include post-ref.html ref_id="certificados-ssh" %}{% endraw %} | ✅ | 1, 2, 3 |
 | R71 | IETF draft-miller-ssh-cert: SSH Certificate Format | https://datatracker.ietf.org/doc/draft-miller-ssh-cert/ | ✅ | 1 |
 | R72 | OpenBSD Manpages: ssh-keygen(1) (CERTIFICATES) | https://man.openbsd.org/ssh-keygen.1#CERTIFICATES | 📚 | 1 |
-| R73 | vndmtrx blog: Gerenciando Chaves SSH e GPG para o GitHub | {% raw %}{% include post-ref.html slug="ssh-gpg-github" %}{% endraw %} | ✅ | 3, 4 |
+| R73 | vndmtrx blog: Gerenciando Chaves SSH e GPG para o GitHub | {% raw %}{% include post-ref.html ref_id="ssh-gpg-github" %}{% endraw %} | ✅ | 3, 4 |
 | R80 | GnuPG Manual: Invoking GPGSM (X.509 / S/MIME) | https://www.gnupg.org/documentation/manuals/gnupg/Invoking-GPGSM.html | ✅ | 3, 4 |
 | R81 | RFC 9580: OpenPGP | https://datatracker.ietf.org/doc/html/rfc9580 | 📚 | 1, 4 |
 | R82 | The GNU Privacy Handbook | https://www.gnupg.org/gph/en/manual.html | 📚 | 4 |

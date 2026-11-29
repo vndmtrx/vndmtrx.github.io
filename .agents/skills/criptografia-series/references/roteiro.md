@@ -8,7 +8,7 @@
 ## Parte 1 — Fundamentos: X.509, ASN.1 e a Cadeia de Confiança
 
 - **Arquivo:** `_posts/2026/10/2026-10-24-pki-fundamentos.md`
-- **Permalink:** `/posts/pki-fundamentos/`
+- **Permalink:** `/tutoriais/criptografia/pki-fundamentos/`
 - **Data:** `2026-10-24 10:00:00 GMT-3`
 - **Título:** "PKI com OpenSSL, Parte 1 - Fundamentos: X.509, ASN.1 e a Cadeia de Confiança"
 - **Subtitle:** "Tudo aquilo que o certificado SSH deixou de fora: a sopa de letrinhas finalmente explicada"
@@ -90,7 +90,7 @@
 ## Parte 2 — Laboratório: Construindo uma CA de Duas Camadas
 
 - **Arquivo:** `_posts/2026/11/2026-11-07-pki-laboratorio-openssl.md`
-- **Permalink:** `/posts/pki-laboratorio-openssl/`
+- **Permalink:** `/tutoriais/criptografia/pki-laboratorio-openssl/`
 - **Data:** `2026-11-07 10:00:00 GMT-3`
 - **Título:** "PKI com OpenSSL, Parte 2 - Laboratório: Construindo uma CA de Duas Camadas"
 - **Subtitle:** "Root offline, intermediária com rédea curta e mTLS de verdade, tudo no braço com openssl ca"
@@ -159,7 +159,7 @@
 ## Parte 3 — Operação: Revogação, Rotação, Transparência e o Pós-Quântico
 
 - **Arquivo:** `_posts/2026/11/2026-11-21-pki-operacao.md`
-- **Permalink:** `/posts/pki-operacao/`
+- **Permalink:** `/tutoriais/criptografia/pki-operacao/`
 - **Data:** `2026-11-21 10:00:00 GMT-3`
 - **Título:** "PKI com OpenSSL, Parte 3 - Operação: Revogação, Rotação, Transparência e o Pós-Quântico"
 - **Subtitle:** "Emitir é fácil; o difícil é desfazer, trocar e provar que ninguém emitiu escondido"

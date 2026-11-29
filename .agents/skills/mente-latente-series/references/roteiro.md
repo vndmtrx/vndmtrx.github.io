@@ -6,7 +6,7 @@ A série **Mente Latente** existe para construir, de forma lenta, orgânica e se
 
 Em vez de focar em deduções matemáticas formais de livro-texto, o enfoque matemático puro é deixado de lado em prol do **aprendizado por experimentação**: o objetivo é entender o problema que cada tecnologia resolve, abrir as simplificações práticas antes de compactá-las e seguir o construcionismo de Seymour Papert (*Construir -> Quebrar -> Consertar -> Construir*). A matemática formal aparece apenas quando estritamente necessária para destravar o código ou indicada em referências para aprofundamento.
 
-Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `exploracao.ipynb` (bancada interativa no Jupyter), `codigo.py` + `__init__.py` (tijolos reutilizáveis pelos capítulos seguintes) e `test_cap_XX.py` (validação via `pytest`), além de exercícios práticos de exploração de parâmetros.
+Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `caderno.ipynb` (bancada interativa no Jupyter), `codigo.py` + `__init__.py` (tijolos reutilizáveis pelos capítulos seguintes) e `test_cap_XX.py` (validação via `pytest`), além de exercícios práticos de exploração de parâmetros.
 
 ---
 
