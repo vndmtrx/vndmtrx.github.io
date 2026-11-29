@@ -5,6 +5,7 @@ subtitle: "Um novo espaço para escrever com a esperança de durar pelo menos um
 author:
   - "Eduardo N. S. R."
 date: 2024-04-30 11:17:00 GMT-3
+ref_id: primeiro-post
 permalink: /posts/primeiro-post/
 tags: [Blog, Pessoal]
 category: Crônicas

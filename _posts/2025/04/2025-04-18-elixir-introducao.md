@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2025-04-18 15:09:00 GMT-3
 modified_date: 2026-11-24 09:49:12 GMT-3
-permalink: /posts/elixir-introducao/
+ref_id: elixir-introducao
+permalink: /tutoriais/elixir/introducao/
+redirect_from:
+  - /posts/elixir-introducao/
 tags: [Programação, Programação Funcional, Elixir]
 series: Aprendendo Elixir
 category: Tutoriais

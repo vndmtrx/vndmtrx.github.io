@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-10-10 23:51:00 GMT-3
 modified_date: 2026-11-23 11:23:16 GMT-3
-permalink: /posts/k8sbox-preparacao-sistema-base/
+ref_id: k8sbox-preparacao-sistema-base
+permalink: /tutoriais/k8sbox/preparacao-sistema-base/
+redirect_from:
+  - /posts/k8sbox-preparacao-sistema-base/
 tags: [Kubernetes, Ansible, DevOps, Infraestrutura, Linux]
 series: Kubernetes in a Box
 category: Tutoriais
@@ -67,7 +70,7 @@ O arquivo que importa aqui é o [00-base.yml](https://github.com/vndmtrx/k8s-in-
 
 ### SELinux permissivo, de novo
 
-Lembra do `setenforce 0` escondido no `Vagrantfile`, lá na {% include post-ref.html slug="k8sbox-ferramentas-ambiente" text="Parte 2" %}? A `infra-sistema` repete a instrução, desta vez declarativa:
+Lembra do `setenforce 0` escondido no `Vagrantfile`, lá na {% include post-ref.html ref_id="k8sbox-ferramentas-ambiente" text="Parte 2" %}? A `infra-sistema` repete a instrução, desta vez declarativa:
 
 ```yaml
 # Trecho de ansible/infra-sistema/tasks/00-base.yml (nome da task encurtado)
@@ -583,13 +586,13 @@ Neste ponto, as VMs deixaram de ser servidores genéricos e viraram candidatas a
 
 O que **não** existe ainda é o mais importante: nenhum binário do Kubernetes, nenhum serviço do cluster rodando, nenhum certificado de componente. Só a fundação, que ninguém elogia e todo mundo sente quando falta.
 
-Dá para perceber que esses três CAs apareceram sem muita explicação. Chaves, CSRs, cadeias de confiança, mTLS e SANs parecem vocabulário puramente acadêmico até virarem a causa de um nó que se recusa a entrar no cluster. No próximo post ({% include post-ref.html slug="k8sbox-pki-teoria" text="Parte 5: Certificados e a Infraestrutura de PKI" %}), vamos parar de rodar automações e dissecar, com calma e sem código de role, por que componentes distribuídos precisam provar quem são e como a PKI sustenta toda a segurança do Kubernetes.
+Dá para perceber que esses três CAs apareceram sem muita explicação. Chaves, CSRs, cadeias de confiança, mTLS e SANs parecem vocabulário puramente acadêmico até virarem a causa de um nó que se recusa a entrar no cluster. No próximo post ({% include post-ref.html ref_id="k8sbox-pki-teoria" text="Parte 5: Certificados e a Infraestrutura de PKI" %}), vamos parar de rodar automações e dissecar, com calma e sem código de role, por que componentes distribuídos precisam provar quem são e como a PKI sustenta toda a segurança do Kubernetes.
 
 ## Referências
 
 [^1]: **Repositório k8s-in-a-box** {*GitHub*} ([Link](https://github.com/vndmtrx/k8s-in-a-box))
 
-[^2]: **Kubernetes in a Box, Parte 3 - O Inventário Ansible e as Variáveis do Cluster** {*vndmtrx.github.io*} ({% include post-ref.html slug="k8sbox-inventario-ansible" text="Link" %})
+[^2]: **Kubernetes in a Box, Parte 3 - O Inventário Ansible e as Variáveis do Cluster** {*vndmtrx.github.io*} ({% include post-ref.html ref_id="k8sbox-inventario-ansible" text="Link" %})
 
 [^3]: **ansible.posix.selinux module** {*Ansible Documentation*} ([Link](https://docs.ansible.com/ansible/latest/collections/ansible/posix/selinux_module.html))
 

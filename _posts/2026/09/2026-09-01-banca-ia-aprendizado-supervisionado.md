@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-09-01 14:37:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: banca-ia-aprendizado-supervisionado
 permalink: /posts/banca-ia-aprendizado-supervisionado/
 tags: [Inteligência Artificial, Machine Learning, Algoritmos, Opinião]
 category: Ensaios

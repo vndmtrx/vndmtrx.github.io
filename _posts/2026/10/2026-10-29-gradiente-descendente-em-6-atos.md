@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-10-29 08:00:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: gradiente-descendente-em-6-atos
 permalink: /posts/gradiente-descendente-em-6-atos/
 category: Crônicas
 tags: [Inteligência Artificial, Faculdade, PyTorch, Algoritmos]
@@ -18,7 +19,7 @@ Só que abriu colchete de matriz com derivada parcial em superfície não linear
 
 Quando o professor colocou o trabalho no Teams, o Mini-Projeto 1 parecia uma provocação em duas partes complementares. Na primeira, você recebe uma fita binária de 23 bits, `00001001000011001100111`, e precisa encontrar a sequência ótima de inversões de bits individuais e de blocos contíguos até transformar tudo em zeros usando buscas clássicas em grafos. Na segunda, ele joga o conforto dos inteiros no lixo e exige que você trate esses mesmos bits como coordenadas contínuas no intervalo real entre zero e um, descendo a encosta da função de custo na base do puro gradiente descendente.
 
-Aqui vale um alinhamento honesto de bastidor. No meu {% include post-ref.html slug="ensaio-sobre-dois-cegos" text="Ensaio sobre dois cegos" %}, defendi com unhas e dentes a escrita a quatro mãos com IA para o blog, sem falsa vergonha.
+Aqui vale um alinhamento honesto de bastidor. No meu {% include post-ref.html ref_id="ensaio-sobre-dois-cegos" text="Ensaio sobre dois cegos" %}, defendi com unhas e dentes a escrita a quatro mãos com IA para o blog, sem falsa vergonha.
 
 Só que aquilo era literatura e ensaio. Aqui é mestrado: se a IA escrever código ou mastigar o relatório por você, você não aprendeu nada e virou só um papagaio caro de tecnologia.
 

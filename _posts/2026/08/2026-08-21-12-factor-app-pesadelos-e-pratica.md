@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-08-21 18:57:00 GMT-3
 modified_date: 2026-11-24 09:49:12 GMT-3
+ref_id: 12-factor-app-pesadelos-e-pratica
 permalink: /posts/12-factor-app-pesadelos-e-pratica/
 tags: [DevOps, Engenharia de Software, Arquitetura, Infraestrutura]
 category: Artigos

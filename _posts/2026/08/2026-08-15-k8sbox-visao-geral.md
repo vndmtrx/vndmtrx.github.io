@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-08-15 14:30:00 GMT-3
 modified_date: 2026-11-23 11:23:16 GMT-3
-permalink: /posts/k8sbox-visao-geral/
+ref_id: k8sbox-visao-geral
+permalink: /tutoriais/k8sbox/visao-geral/
+redirect_from:
+  - /posts/k8sbox-visao-geral/
 tags: [Kubernetes, Ansible, DevOps, Infraestrutura]
 series: Kubernetes in a Box
 category: Tutoriais

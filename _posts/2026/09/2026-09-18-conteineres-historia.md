@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-09-18 14:08:00 GMT-3
 modified_date: 2026-11-23 18:46:37 GMT-3
-permalink: /posts/conteineres-historia/
+ref_id: conteineres-historia
+permalink: /tutoriais/conteineres/historia/
+redirect_from:
+  - /posts/conteineres-historia/
 tags: [Docker, Contêineres, Linux, História]
 series: Contêineres de Cabo a Rabo
 category: Artigos
@@ -29,7 +32,7 @@ Faz todo sentido a pergunta vir de quem pensa em hardware real, latência e over
 A conversa que se seguiu inspirou esta série. Ficou claro ali que o nó está na narrativa da indústria que faz parecer que o Docker caiu do céu em 2013 inventando isolamento de processos. Não inventou: só continuou uma história bem mais antiga.
 
 > [!NOTE] Nota da Série
-> Este post abre a série **"Contêineres de Cabo a Rabo"**, que explora os contêineres desde a história até a prática avançada. Se você já conhece bem a linha do tempo e quer ir direto ao mecanismo interno, pule para a {% include post-ref.html slug="conteineres-fundamentos" text="Parte 1: Fundamentos e Anatomia" %}. Se quiser entender as ferramentas do dia a dia, vai para a {% include post-ref.html slug="conteineres-pratica" text="Parte 2: Contêineres na Prática" %}.
+> Este post abre a série **"Contêineres de Cabo a Rabo"**, que explora os contêineres desde a história até a prática avançada. Se você já conhece bem a linha do tempo e quer ir direto ao mecanismo interno, pule para a {% include post-ref.html ref_id="conteineres-fundamentos" text="Parte 1: Fundamentos e Anatomia" %}. Se quiser entender as ferramentas do dia a dia, vai para a {% include post-ref.html ref_id="conteineres-pratica" text="Parte 2: Contêineres na Prática" %}.
 
 {% include toc.html %}
 
@@ -145,7 +148,7 @@ E às vezes é uma palestra de cinco minutos na hora certa.
 
 ## Conclusão
 
-Na {% include post-ref.html slug="conteineres-fundamentos" text="Parte 1 da série" %}, vamos descer ao nível do kernel Linux para entender exatamente o que acontece quando você digita `docker run`: namespaces, cgroups v2, OverlayFS e a especificação OCI. Se você é o tipo de pessoa que prefere entender o mecanismo antes de usar a ferramenta, é pra lá que você vai querer ir.
+Na {% include post-ref.html ref_id="conteineres-fundamentos" text="Parte 1 da série" %}, vamos descer ao nível do kernel Linux para entender exatamente o que acontece quando você digita `docker run`: namespaces, cgroups v2, OverlayFS e a especificação OCI. Se você é o tipo de pessoa que prefere entender o mecanismo antes de usar a ferramenta, é pra lá que você vai querer ir.
 
 ## Referências
 

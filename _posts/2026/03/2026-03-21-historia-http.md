@@ -6,6 +6,7 @@ author:
 - "Eduardo N. S. R."
 date: 2026-03-21 20:16:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
+ref_id: evolucao-http
 permalink: /posts/evolucao-http/
 tags: [Web, Internet, Redes, História]
 category: Artigos

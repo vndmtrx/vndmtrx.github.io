@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-07-18 21:57:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
-permalink: /posts/openssh-sssd-ldap/
+ref_id: openssh-sssd-ldap
+permalink: /tutoriais/openssh/sssd-ldap/
+redirect_from:
+  - /posts/openssh-sssd-ldap/
 tags: [SSH, Linux, Segurança, Infraestrutura]
 series: OpenSSH na Prática
 category: Tutoriais

@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-10-23 15:19:00 GMT-3
 modified_date: 2026-11-23 18:46:37 GMT-3
-permalink: /posts/conteineres-diagnostico-sem-shell/
+ref_id: conteineres-diagnostico-sem-shell
+permalink: /tutoriais/conteineres/diagnostico-sem-shell/
+redirect_from:
+  - /posts/conteineres-diagnostico-sem-shell/
 tags: [Docker, Contêineres, Linux, Troubleshooting]
 series: Contêineres de Cabo a Rabo
 category: Tutoriais
@@ -30,7 +33,7 @@ Neste momento, muitos operadores entram em pânico ou partem para soluções des
 A boa notícia é que você não precisa de nenhuma ferramenta cosmética instalada dentro do contêiner para arrancar a verdade do sistema operacional. Como provamos nos capítulos anteriores desta série, contêineres não são máquinas virtuais isoladas em outro plano dimensional: são apenas processos comuns do Linux governados por *namespaces* e *cgroups*. O kernel enxerga absolutamente tudo.
 
 > [!NOTE] Nota da Série
-> Este post é o quarto capítulo da série **"Contêineres de Cabo a Rabo"**. Se você acompanhou o {% include post-ref.html slug="conteineres-historia" text="Post Zero: A História dos Contêineres" %}, a {% include post-ref.html slug="conteineres-fundamentos" text="Parte 1: Fundamentos e Anatomia" %} e a {% include post-ref.html slug="conteineres-pratica" text="Parte 2: Contêineres na Prática" %}, já domina o isolamento de processos e a montagem de imagens enxutas. Aqui vamos levar esse conhecimento ao limite operacional: como realizar uma autópsia forense completa de memória, processos e conexões de rede em contêineres desprovidos de utilitários de linha de comando.
+> Este post é o quarto capítulo da série **"Contêineres de Cabo a Rabo"**. Se você acompanhou o {% include post-ref.html ref_id="conteineres-historia" text="Post Zero: A História dos Contêineres" %}, a {% include post-ref.html ref_id="conteineres-fundamentos" text="Parte 1: Fundamentos e Anatomia" %} e a {% include post-ref.html ref_id="conteineres-pratica" text="Parte 2: Contêineres na Prática" %}, já domina o isolamento de processos e a montagem de imagens enxutas. Aqui vamos levar esse conhecimento ao limite operacional: como realizar uma autópsia forense completa de memória, processos e conexões de rede em contêineres desprovidos de utilitários de linha de comando.
 
 {% include toc.html %}
 

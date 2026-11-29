@@ -5,7 +5,8 @@ subtitle: "Emitir é fácil; o difícil é desfazer, trocar e provar que ningué
 author:
   - "Eduardo N. S. R."
 date: 2026-11-21 10:00:00 GMT-3
-permalink: /posts/pki-operacao/
+ref_id: pki-operacao
+permalink: /tutoriais/criptografia/pki-operacao/
 category: Tutoriais
 tags: [Criptografia, Segurança, PKI, OpenSSL]
 series: Criptografia na Prática
@@ -13,7 +14,7 @@ mermaid: true
 published: false
 ---
 
-Nos capítulos anteriores desta série, construímos a base da nossa infraestrutura: no {% include post-ref.html slug="pki-fundamentos" text="primeiro post" %}, desvendamos a gramática do padrão X.509 e os algoritmos de validação de caminho; no {% include post-ref.html slug="pki-laboratorio-openssl" text="segundo post" %}, montamos um laboratório com Autoridade Certificadora em duas camadas, emitindo certificados para os servidores `php-01` e `db-01` e gerando credenciais de acesso mútuo (mTLS) para a nossa equipe.
+Nos capítulos anteriores desta série, construímos a base da nossa infraestrutura: no {% include post-ref.html ref_id="pki-fundamentos" text="primeiro post" %}, desvendamos a gramática do padrão X.509 e os algoritmos de validação de caminho; no {% include post-ref.html ref_id="pki-laboratorio-openssl" text="segundo post" %}, montamos um laboratório com Autoridade Certificadora em duas camadas, emitindo certificados para os servidores `php-01` e `db-01` e gerando credenciais de acesso mútuo (mTLS) para a nossa equipe.
 
 Com certificados válidos nas mãos, tudo parece resolvido. Os serviços conversam por túneis criptografados, o navegador exibe a conexão segura e o tráfego interno flui protegido.
 
@@ -42,7 +43,7 @@ sequenceDiagram
 
 A matemática dos certificados X.509 é descentralizada: uma vez assinado pela chave da CA intermediária, o certificado é autocontido. Qualquer servidor em qualquer lugar da rede que possua o certificado público da CA conseguirá validar a assinatura digital de Antônio sem precisar consultar a CA.
 
-No SSH, como vimos no post sobre {% include post-ref.html slug="certificados-ssh" text="Certificados SSH" %}, a revogação é resolvida de forma simples: o administrador gera uma lista compacta de revogação de chaves (KRL), envia esse pequeno arquivo para os servidores destino e o daemon `sshd` consulta a lista localmente.
+No SSH, como vimos no post sobre {% include post-ref.html ref_id="certificados-ssh" text="Certificados SSH" %}, a revogação é resolvida de forma simples: o administrador gera uma lista compacta de revogação de chaves (KRL), envia esse pequeno arquivo para os servidores destino e o daemon `sshd` consulta a lista localmente.
 
 No ecossistema X.509, resolver essa mesma pergunta de forma distribuída gerou décadas de debates, protocolos complexos e soluções de engenharia que moldaram a segurança da internet moderna.
 
@@ -679,7 +680,7 @@ Com este terceiro capítulo, encerramos a trilogia central de PKI com OpenSSL:
 
 Operar uma infraestrutura completa baseado em arquivos INI do OpenSSL, comandos imperativos e manipulação manual de arquivos `index.txt` nos dá uma compreensão visceral de cada parafuso da engrenagem. Mas no dia a dia corporativo e em pipelines modernas de CI/CD, precisamos de abordagens mais ágeis.
 
-No próximo post ({% include post-ref.html slug="pki-automacao-cfssl" text="PKI com CFSSL, Parte 4: Automação Declarativa e API" %}), daremos o salto evolutivo: abandonaremos os arquivos de configuração arcaicos do OpenSSL para abraçar o **CFSSL** da Cloudflare, construindo CAs declarativas através de perfis em formato JSON e integrando a emissão de certificados via API REST diretamente nas nossas automações.
+No próximo post ({% include post-ref.html ref_id="pki-automacao-cfssl" text="PKI com CFSSL, Parte 4: Automação Declarativa e API" %}), daremos o salto evolutivo: abandonaremos os arquivos de configuração arcaicos do OpenSSL para abraçar o **CFSSL** da Cloudflare, construindo CAs declarativas através de perfis em formato JSON e integrando a emissão de certificados via API REST diretamente nas nossas automações.
 
 ## Referências
 

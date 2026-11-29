@@ -5,7 +5,8 @@ subtitle: "Adeus arquivos INI: construindo CAs com JSON, profiles e assinatura v
 author:
   - "Eduardo N. S. R."
 date: 2026-12-05 10:00:00 GMT-3
-permalink: /posts/pki-automacao-cfssl/
+ref_id: pki-automacao-cfssl
+permalink: /tutoriais/criptografia/pki-automacao-cfssl/
 category: Tutoriais
 tags: [Criptografia, Segurança, PKI, CFSSL]
 series: Criptografia na Prática
@@ -13,7 +14,7 @@ mermaid: true
 published: false
 ---
 
-Ao longo dos três primeiros posts desta série, construímos e operamos uma Autoridade Certificadora completa utilizando estritamente os utilitários nativos do OpenSSL: entendemos os fundamentos do X.509 ({% include post-ref.html slug="pki-fundamentos" text="Parte 1" %}), montamos a hierarquia de duas camadas no laboratório ({% include post-ref.html slug="pki-laboratorio-openssl" text="Parte 2" %}) e navegamos pelos ciclos operacionais de revogação, rotação e transição pós-quântica ({% include post-ref.html slug="pki-operacao" text="Parte 3" %}).
+Ao longo dos três primeiros posts desta série, construímos e operamos uma Autoridade Certificadora completa utilizando estritamente os utilitários nativos do OpenSSL: entendemos os fundamentos do X.509 ({% include post-ref.html ref_id="pki-fundamentos" text="Parte 1" %}), montamos a hierarquia de duas camadas no laboratório ({% include post-ref.html ref_id="pki-laboratorio-openssl" text="Parte 2" %}) e navegamos pelos ciclos operacionais de revogação, rotação e transição pós-quântica ({% include post-ref.html ref_id="pki-operacao" text="Parte 3" %}).
 
 Se você acompanhou a prática até aqui, adquiriu uma compreensão detalhada de cada engrenagem interna da criptografia de chaves públicas. Mas também sentiu na pele o custo de manutenção da abordagem clássica: sintaxes arcaicas em arquivos `.cnf` no formato INI, controle frágil de concorrência em bancos de dados de texto plano (`index.txt`), manipulação manual de seriais hexadecimais e comandos imperativos que não se integram com facilidade a esteiras modernas de CI/CD.
 
@@ -699,7 +700,7 @@ Neste post, deixamos para trás o mundo analógico dos arquivos INI e entramos d
 
 Com o domínio do OpenSSL e do CFSSL, você agora possui o ferramental completo para construir, operar e automatizar qualquer infraestrutura baseada no modelo hierárquico tradicional de Autoridades Certificadoras X.509.
 
-No próximo e último post da série ({% include post-ref.html slug="openpgp-gnupg-teia-confianca" text="OpenPGP e GnuPG, Parte 5: A Teia de Confiança Descentralizada" %}), vamos fechar o mapa mental da criptografia moderna dando uma guinada de paradigma: abandonaremos o conceito de autoridades centrais para explorar o ecossistema peer-to-peer do **OpenPGP**, aprendendo a criar chaves primárias offline, gerenciar subchaves na YubiKey e assinar digitalmente o nosso código no Git sem depender de nenhuma CA.
+No próximo e último post da série ({% include post-ref.html ref_id="openpgp-gnupg-teia-confianca" text="OpenPGP e GnuPG, Parte 5: A Teia de Confiança Descentralizada" %}), vamos fechar o mapa mental da criptografia moderna dando uma guinada de paradigma: abandonaremos o conceito de autoridades centrais para explorar o ecossistema peer-to-peer do **OpenPGP**, aprendendo a criar chaves primárias offline, gerenciar subchaves na YubiKey e assinar digitalmente o nosso código no Git sem depender de nenhuma CA.
 
 ## Referências
 

@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-09-13 20:00:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
+ref_id: lanternagem-blog
 permalink: /posts/lanternagem-blog/
 tags: [Web, CSS, Jekyll, Minimalismo]
 category: Artigos
@@ -361,7 +362,7 @@ O resultado é uma matemática com nitidez vetorial absoluta, sem atrasos de car
 
 ## Sumários dinâmicos e componentes modulares: o poder do Kramdown nativo
 
-Quem escreve artigos extensos sabe que um sumário funcional no início do texto não é um luxo decorativo, mas uma ferramenta essencial de navegação para o leitor. No meu artigo sobre a {% include post-ref.html slug="historia-internet" text="História da Internet" %}, por exemplo, o texto é tão longo que navegar sem um índice de seções é como viajar em uma rodovia sem placas.
+Quem escreve artigos extensos sabe que um sumário funcional no início do texto não é um luxo decorativo, mas uma ferramenta essencial de navegação para o leitor. No meu artigo sobre a {% include post-ref.html ref_id="historia-internet" text="História da Internet" %}, por exemplo, o texto é tão longo que navegar sem um índice de seções é como viajar em uma rodovia sem placas.
 
 Durante muito tempo eu mantinha uma lista manual de tópicos no começo dos artigos, o que invariavelmente gerava links quebrados toda vez que eu renomeava um subtítulo.
 
@@ -466,7 +467,7 @@ Este blog deixou de ser um inquilino assustado morando de favor em um tema gené
 
 Há uma importância quase terapêutica em cuidar do seu espaço digital como quem cuida de um jardim (afinal de contas, como já defendi por aqui, não somos todos jardineiros de software [^7]?).
 
-Se você ficou curioso para ver como todos esses elementos visuais se comportam juntos na prática, convido você a visitar o nosso laboratório vivo no {% include post-ref.html slug="showcase" text="Showcase de Elementos & Design System" %}. Lá você encontrará a escala tipográfica completa, os cinco tipos de callouts personalizados, as amostras de código em múltiplas linguagens de programação, as matrizes matemáticas do KaTeX e os detalhes expansíveis reunidos em uma única página de testes.
+Se você ficou curioso para ver como todos esses elementos visuais se comportam juntos na prática, convido você a visitar o nosso laboratório vivo no {% include post-ref.html ref_id="showcase" text="Showcase de Elementos & Design System" %}. Lá você encontrará a escala tipográfica completa, os cinco tipos de callouts personalizados, as amostras de código em múltiplas linguagens de programação, as matrizes matemáticas do KaTeX e os detalhes expansíveis reunidos em uma única página de testes.
 
 A casa está arrumada. O chassi está calibrado. As ferramentas estão no lugar.
 
@@ -480,4 +481,4 @@ Agora, o único trabalho restante é o mais prazeroso de todos: sentar na cadeir
 [^4]: **kramdown: Fast, pure-Ruby Markdown-to-HTML converter** {*Thomas Leitner*} ([Link](https://kramdown.gettalong.org/))
 [^5]: **HTML-Proofer: Test your HTML files to make sure they're accurate** {*Garen Torikian*} ([Link](https://github.com/gjtorikian/html-proofer))
 [^6]: **A Brief History & Ethos of the Digital Garden** {*Maggie Appleton*} ([Link](https://maggieappleton.com/garden-history))
-[^7]: **Você não é um Engenheiro de Software** {*Eduardo N. S. R., Ago/2024*} ({% include post-ref.html slug="jardineiro-software" text="Link" %})
+[^7]: **Você não é um Engenheiro de Software** {*Eduardo N. S. R., Ago/2024*} ({% include post-ref.html ref_id="jardineiro-software" text="Link" %})

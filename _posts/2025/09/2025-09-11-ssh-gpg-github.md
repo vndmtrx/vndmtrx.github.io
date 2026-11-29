@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2025-09-11 23:13:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
-permalink: /posts/ssh-gpg-github/
+ref_id: ssh-gpg-github
+permalink: /tutoriais/openssh/ssh-gpg-github/
+redirect_from:
+  - /posts/ssh-gpg-github/
 tags: [SSH, Git, Segurança, DevOps]
 series: OpenSSH na Prática
 category: Tutoriais

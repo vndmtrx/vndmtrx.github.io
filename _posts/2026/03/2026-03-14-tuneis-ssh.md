@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-03-14 21:16:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
-permalink: /posts/tuneis-ssh/
+ref_id: tuneis-ssh
+permalink: /tutoriais/openssh/tuneis/
+redirect_from:
+  - /posts/tuneis-ssh/
 tags: [SSH, Redes, Segurança, Infraestrutura]
 series: OpenSSH na Prática
 category: Tutoriais

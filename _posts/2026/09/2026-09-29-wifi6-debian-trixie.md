@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-09-29 10:38:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
+ref_id: wifi6-debian-trixie
 permalink: /posts/wifi6-debian-trixie/
 category: Artigos
 tags: [Debian, Linux, Wi-Fi 6, hostapd, nftables]

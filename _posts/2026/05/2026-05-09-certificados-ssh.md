@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-05-09 19:24:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
-permalink: /posts/certificados-ssh/
+ref_id: certificados-ssh
+permalink: /tutoriais/openssh/certificados/
+redirect_from:
+  - /posts/certificados-ssh/
 tags: [SSH, Segurança, Linux, Infraestrutura]
 series: OpenSSH na Prática
 category: Tutoriais

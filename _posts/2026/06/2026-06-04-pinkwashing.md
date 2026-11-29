@@ -6,6 +6,7 @@ author:
 - "Eduardo N. S. R."
 date: 2026-06-04 16:51:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: pinkwashing
 permalink: /posts/pinkwashing/
 tags: [Sociedade, Política, LGBTQIAPN+, Opinião]
 category: Crônicas

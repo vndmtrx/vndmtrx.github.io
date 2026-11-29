@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2025-04-20 15:46:00 GMT-3
 modified_date: 2026-11-24 09:49:12 GMT-3
-permalink: /posts/elixir-umbrella/
+ref_id: elixir-umbrella
+permalink: /tutoriais/elixir/umbrella/
+redirect_from:
+  - /posts/elixir-umbrella/
 tags: [Programação, Programação Funcional, Elixir]
 series: Aprendendo Elixir
 category: Tutoriais

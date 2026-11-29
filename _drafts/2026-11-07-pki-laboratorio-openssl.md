@@ -5,7 +5,8 @@ subtitle: "Root offline, intermediária com rédea curta e mTLS de verdade, tudo
 author:
   - "Eduardo N. S. R."
 date: 2026-11-07 10:00:00 GMT-3
-permalink: /posts/pki-laboratorio-openssl/
+ref_id: pki-laboratorio-openssl
+permalink: /tutoriais/criptografia/pki-laboratorio-openssl/
 category: Tutoriais
 tags: [Criptografia, Segurança, OpenSSL, Linux]
 series: Criptografia na Prática
@@ -13,7 +14,7 @@ mermaid: true
 published: false
 ---
 
-No {% include post-ref.html slug="pki-fundamentos" text="primeiro capítulo desta série" %}, desossamos a teoria do X.509: entendemos a árvore genealógica das autoridades certificadoras, a gramática do ASN.1 por trás dos arquivos PEM, o zoológico de extensões e por que mandar a Root CA no bundle do seu servidor web é um atestado solene de desperdício de banda.
+No {% include post-ref.html ref_id="pki-fundamentos" text="primeiro capítulo desta série" %}, desossamos a teoria do X.509: entendemos a árvore genealógica das autoridades certificadoras, a gramática do ASN.1 por trás dos arquivos PEM, o zoológico de extensões e por que mandar a Root CA no bundle do seu servidor web é um atestado solene de desperdício de banda.
 
 O recreio acabou.
 

@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-11-20 22:36:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: ensaio-hacktivismo
 permalink: /posts/ensaio-hacktivismo/
 category: Ensaios
 tags: [Segurança, Hacktivismo, Engenharia Social, Ciberguerra, Conhecimento Livre]
@@ -42,7 +43,7 @@ O detalhe técnico que muita gente esquece, porque o cinema prefere uma tela pre
 
 A virada entre o hacker curioso e o ativista político começa de verdade nos anos 90. Na Alemanha, o *Chaos Computer Club* (CCC) já misturava técnica pesada com defesa de liberdades civis desde a década anterior. Nos Estados Unidos, em 1996, um coletivo chamado *Cult of the Dead Cow* (cDc) cunhou oficialmente o termo "hacktivismo" [^2].
 
-A proposta deles mudou o horizonte: usar invasão, vazamento e desobediência civil digital como ferramenta política e de direitos humanos. O *Back Orifice*, software criado por eles, virou símbolo dessa era, junto com o trabalho ajudando dissidentes a furar censura estatal. A internet estava crescendo rápido (como eu já contei em {% include post-ref.html slug="historia-internet" text="Uma Breve História da Internet" %}), e pela primeira vez a rede deixava de ser infraestrutura acadêmica pra virar arena de disputa política.
+A proposta deles mudou o horizonte: usar invasão, vazamento e desobediência civil digital como ferramenta política e de direitos humanos. O *Back Orifice*, software criado por eles, virou símbolo dessa era, junto com o trabalho ajudando dissidentes a furar censura estatal. A internet estava crescendo rápido (como eu já contei em {% include post-ref.html ref_id="historia-internet" text="Uma Breve História da Internet" %}), e pela primeira vez a rede deixava de ser infraestrutura acadêmica pra virar arena de disputa política.
 
 ## A cultura dos bastidores: gatinhos, chaves e túneis
 
@@ -181,7 +182,7 @@ No meio disso tudo, a técnica também mudou de roupa. Os operadores modernos ev
 
 E como se esse cenário já não fosse pesado o bastante, a IA entrou dos dois lados do balcão e quebrou o equilíbrio que existia há trinta anos. Antes, achar um *zero-day* sério num projeto maduro custava meses de auditoria humana e *fuzzing* pesado. Hoje, agentes autônomos varrem bases inteiras de código aberto em velocidade de máquina e desenterram falhas que estavam dormindo há décadas.
 
-Não é exagero de palestra de segurança: em ciclos recentes do OpenSSL, pipelines autônomos de IA chegaram a descobrir todas as vulnerabilidades de uma leva inteira de correções, incluindo erros complexos de memória que tinham escapado de anos de revisão humana [^23]. A mesma enxurrada bateu em tudo que segura a internet de pé, de {% include post-ref.html slug="copy-fail" text="falhas críticas no kernel Linux descobertas com ajuda de IA, como o Copy Fail" %}, até bugs remotos no PHP.
+Não é exagero de palestra de segurança: em ciclos recentes do OpenSSL, pipelines autônomos de IA chegaram a descobrir todas as vulnerabilidades de uma leva inteira de correções, incluindo erros complexos de memória que tinham escapado de anos de revisão humana [^23]. A mesma enxurrada bateu em tudo que segura a internet de pé, de {% include post-ref.html ref_id="copy-fail" text="falhas críticas no kernel Linux descobertas com ajuda de IA, como o Copy Fail" %}, até bugs remotos no PHP.
 
 Quem cuida de servidor sabe bem a exaustão que virou viver de janela de manutenção em janela de manutenção, tentando aplicar *patch* de emergência antes que algum bot transforme o CVE da manhã em *exploit* funcional no mesmo dia.
 

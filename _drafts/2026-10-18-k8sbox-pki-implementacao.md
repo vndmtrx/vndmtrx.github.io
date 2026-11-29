@@ -5,7 +5,8 @@ subtitle: "Automação com Ansible, chaves ECDSA secp256r1, SANs sob medida e ro
 author:
   - "Eduardo N. S. R."
 date: 2026-10-18 20:00:00 GMT-3
-permalink: /posts/k8sbox-pki-implementacao/
+ref_id: k8sbox-pki-implementacao
+permalink: /tutoriais/k8sbox/pki-implementacao/
 category: Tutoriais
 tags: [Kubernetes, Ansible, PKI, Seguranca, Linux]
 series: Kubernetes in a Box
@@ -436,7 +437,7 @@ Transformamos a teoria da PKI em código limpo, auditável e idempotente. Nenhum
 
 Com os certificados forjados e os nós do sistema operacional preparados, temos a base necessária para erguer a infraestrutura de rede que receberá o tráfego do cluster.
 
-No próximo post ({% include post-ref.html slug="k8sbox-balanceador-carga" text="Parte 7: O Balanceador de Carga (HAProxy e Keepalived)" %}), vamos configurar as máquinas virtuais do grupo `loadbalancers`: implementaremos o VIP flutuante `172.24.0.10` com Keepalived e o proxy reverso TCP com HAProxy para balancear as requisições entre os futuros managers do control plane.
+No próximo post ({% include post-ref.html ref_id="k8sbox-balanceador-carga" text="Parte 7: O Balanceador de Carga (HAProxy e Keepalived)" %}), vamos configurar as máquinas virtuais do grupo `loadbalancers`: implementaremos o VIP flutuante `172.24.0.10` com Keepalived e o proxy reverso TCP com HAProxy para balancear as requisições entre os futuros managers do control plane.
 
 ## Referências
 

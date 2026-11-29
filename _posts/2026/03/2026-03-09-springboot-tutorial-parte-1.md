@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-03-09 11:20:00 GMT-3
 modified_date: 2026-11-24 09:49:12 GMT-3
-permalink: /posts/spring-boot-tutorial-parte-1-ambiente/
+ref_id: spring-boot-tutorial-parte-1-ambiente
+permalink: /tutoriais/spring-boot/parte-1-ambiente/
+redirect_from:
+  - /posts/spring-boot-tutorial-parte-1-ambiente/
 tags: [Spring Boot, Java, DevOps, Linux]
 series: Spring Boot Tutorial
 category: Tutoriais
@@ -283,7 +286,7 @@ Montar um ambiente de desenvolvimento limpo não é sobre preciosismo técnico o
 
 Ao estabelecermos o Debian Trixie como host, o SDKMAN com `.sdkmanrc` para travar o JDK 26 Temurin, o VS Codium sem telemetria e o JShell para experimentação ágil, eliminamos ruídos desnecessários. O foco passa a ser unicamente a arquitetura e a qualidade do código que vamos escrever.
 
-No {% include post-ref.html slug="spring-boot-tutorial-parte-2-projeto-base" text="segundo post da série" %}, daremos o pontapé inicial na nossa aplicação: vamos criar o projeto base com Maven, explorar a filosofia do **12-Factor App** para desacoplamento de configurações e escrever nosso primeiro endpoint com testes automatizados.
+No {% include post-ref.html ref_id="spring-boot-tutorial-parte-2-projeto-base" text="segundo post da série" %}, daremos o pontapé inicial na nossa aplicação: vamos criar o projeto base com Maven, explorar a filosofia do **12-Factor App** para desacoplamento de configurações e escrever nosso primeiro endpoint com testes automatizados.
 
 ## Referências
 

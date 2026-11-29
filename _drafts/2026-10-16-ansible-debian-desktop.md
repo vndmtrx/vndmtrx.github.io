@@ -5,6 +5,7 @@ subtitle: "Como transformar a sofrência de formatar a máquina em algo idempote
 author:
   - "Eduardo N. S. R."
 date: 2026-10-16 14:45:00 GMT-3
+ref_id: ansible-debian-desktop
 permalink: /posts/ansible-debian-desktop/
 tags: [Linux, Debian, Ansible, DevOps]
 category: Tutoriais
@@ -99,7 +100,7 @@ Existe uma fronteira de arquitetura clara que separa **operações de ciclo de v
 
 Mexer em slots criptográficos de disco e recalibrar chaves do LUKS exige digitação de senhas mestras no TTY e validação humana a cada etapa. Um parâmetro errado de partição ou uma execução acidental numa máquina com layout de disco diferente deixaria o SSD inacessível e sem boot antes mesmo do café esfriar.
 
-Essa cirurgia de baixo nível pertence à instalação assistida (detalhei tudo no {% include post-ref.html slug="otimizacao-boot-luks" text="artigo de otimização do boot criptografado com LUKS" %}).
+Essa cirurgia de baixo nível pertence à instalação assistida (detalhei tudo no {% include post-ref.html ref_id="otimizacao-boot-luks" text="artigo de otimização do boot criptografado com LUKS" %}).
 
 O que cabe ao Ansible nessa camada de base é garantir a manutenção contínua e a saúde do ambiente: manter parâmetros de kernel idempotentes, validar permissões e assegurar que o timer nativo de descarte de blocos do SSD (`fstrim.timer`) esteja ativo no systemd.
 
@@ -492,7 +493,7 @@ Até aqui, exploramos a orquestração do espaço de usuário com o Ansible no D
 
 Se a sua partição raiz for criada com escolhas ruins de particionamento, alinhamento de blocos ou criptografia mal calibrada, nenhum playbook do mundo vai consertar o estrago depois.
 
-Quem acompanhou o artigo sobre {% include post-ref.html slug="otimizacao-boot-luks" text="otimização do boot criptografado com LUKS" %} deve lembrar da via-crúcis que enfrentei para consertar a quente uma instalação antiga do Debian: matar keyslots fora de ordem na unha, redimensionar partições a quente e reconfigurar crypttab no braço. O instalador padrão do Debian havia deixado a máquina em LUKS1 com milhões de iterações de hash, e tentar converter um sistema rodando para LUKS2 com Btrfs [^14] é pedir para ter dor de cabeça.
+Quem acompanhou o artigo sobre {% include post-ref.html ref_id="otimizacao-boot-luks" text="otimização do boot criptografado com LUKS" %} deve lembrar da via-crúcis que enfrentei para consertar a quente uma instalação antiga do Debian: matar keyslots fora de ordem na unha, redimensionar partições a quente e reconfigurar crypttab no braço. O instalador padrão do Debian havia deixado a máquina em LUKS1 com milhões de iterações de hash, e tentar converter um sistema rodando para LUKS2 com Btrfs [^14] é pedir para ter dor de cabeça.
 
 A resposta para eliminar esses "erros" de fábrica diretamente no parto da máquina é dividir o provisionamento em duas fronteiras bem delimitadas:
 1. **Day-0 / Day-1 (Instalação Padrão + Ajustes de Baixo Nível):** Instalação padrão via Calamares na ISO oficial do Debian Live (com disco cifrado e ext4 padrão), seguida pelas calibrações manuais de baixo nível no primeiro boot: calibração de PBKDF2 do LUKS (Slot 0 em 500ms), eliminação do swap em disco, redimensionamento da raiz a quente, parâmetros de kernel para NVMe sem filas intermediárias, ativação do zram e limpeza do boot.
@@ -520,12 +521,12 @@ Cada ajuste de Day-0 resolve um gargalo histórico de desempenho e usabilidade a
 * **Calibração de Boot LUKS (PBKDF2 em 500ms no Slot 0):** O instalador padrão calibra a derivação de chave com mais de 5 a 6 milhões de iterações, fazendo o GRUB (que roda em single-core sem aceleração criptográfica de hardware) demorar até 50 segundos para abrir o disco. Recriar a senha no **Slot 0** com `--iter-time 500` (~1.4M iterações) [^15] despenca o tempo de descriptografia no bootloader para menos de 10 segundos.
 * **NVMe em modo direto no `crypttab`:** A inclusão das flags `no-read-workqueue,no-write-workqueue,discard` instrui o subsistema dm-crypt a despachar operações de I/O diretamente para as filas de hardware do SSD NVMe, eliminando filas intermediárias de software do kernel.
 * **GRUB com suporte a cryptodisk:** Habilita `GRUB_ENABLE_CRYPTODISK=y` e pré-carrega os módulos `luks`, `crypto`, `gcry_rijndael`, `gcry_sha256` e `btrfs` na imagem EFI, garantindo que a descriptografia do disco funcione desde o primeiro estágio de boot.
-* **Eliminação do swap em disco:** Desativa e remove a partição de swap criptografada criada pelo instalador, limpando `/etc/fstab`, `/etc/crypttab` e o parâmetro `resume=` do GRUB, exatamente como fizemos no {% include post-ref.html slug="otimizacao-boot-luks" text="artigo de otimização de boot" %}.
+* **Eliminação do swap em disco:** Desativa e remove a partição de swap criptografada criada pelo instalador, limpando `/etc/fstab`, `/etc/crypttab` e o parâmetro `resume=` do GRUB, exatamente como fizemos no {% include post-ref.html ref_id="otimizacao-boot-luks" text="artigo de otimização de boot" %}.
 * **Redimensionamento da raiz a quente:** Deleta a partição de swap morta, expande a partição raiz até o limite do disco e redimensiona o container LUKS e o filesystem (ext4 ou btrfs) online, reivindicando os ~34 GB desperdiçados.
 * **Swap comprimido em RAM (zram):** O `zram-tools` cria um dispositivo de bloco comprimido (`/dev/zram0`) diretamente na memória RAM usando o algoritmo `zstd`. Toda a paginação ocorre com latência de nanossegundos e zero I/O no NVMe. Diferente do `zswap` (que é uma camada de cache que depende de um swap em disco como *backing store*), o `zram` é auto-contido: ele **é** o dispositivo de swap, sem precisar de partição nenhuma no SSD.
 * **Escalonador NVMe `none` e boot limpo:** Uma regra de `udev` força o bypass de escalonadores em software (`bfq`, `mq-deadline`), entregando as requisições direto às filas PCIe. Além disso, remove o `splash`, reduz o `GRUB_TIMEOUT=1`, mascara o `plymouth-quit-wait.service` e desativa o `NetworkManager-wait-online.service` (e, para garantir que pacotes futuros nunca os reativem por acidente, o Ansible aplica um *enforcement* idempotente nesses serviços de userspace durante a etapa Day-2).
 
-Todos os comandos detalhados para aplicar essa sequência manualmente estão documentados na {% include post-ref.html slug="otimizacao-boot-luks" text="colinha executiva do artigo de boot LUKS" anchor="colinha-rapida-para-a-proxima-formatacao" %}.
+Todos os comandos detalhados para aplicar essa sequência manualmente estão documentados na {% include post-ref.html ref_id="otimizacao-boot-luks" text="colinha executiva do artigo de boot LUKS" anchor="colinha-rapida-para-a-proxima-formatacao" %}.
 
 ### O fluxo operacional pós-instalação
 

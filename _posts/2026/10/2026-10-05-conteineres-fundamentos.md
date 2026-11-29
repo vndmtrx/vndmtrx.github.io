@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-10-05 11:26:00 GMT-3
 modified_date: 2026-11-23 18:46:37 GMT-3
-permalink: /posts/conteineres-fundamentos/
+ref_id: conteineres-fundamentos
+permalink: /tutoriais/conteineres/fundamentos/
+redirect_from:
+  - /posts/conteineres-fundamentos/
 tags: [Docker, Contêineres, Linux, DevOps]
 series: Contêineres de Cabo a Rabo
 category: Tutoriais
@@ -18,10 +21,10 @@ A maioria dos desenvolvedores e operadores de infraestrutura aprendeu a usar con
 
 Quando o OOM Killer mata o processo ou duas instâncias brigam por porta, a abstração do Docker evapora e sobra kernel puro.
 
-É também a base de {% include post-ref.html slug="k8sbox-visao-geral" text="Kubernetes in a Box" %} e da Parte 14 de {% include post-ref.html slug="spring-boot-tutorial-parte-1-ambiente" text="Spring Boot Tutorial" %}.
+É também a base de {% include post-ref.html ref_id="k8sbox-visao-geral" text="Kubernetes in a Box" %} e da Parte 14 de {% include post-ref.html ref_id="spring-boot-tutorial-parte-1-ambiente" text="Spring Boot Tutorial" %}.
 
 > [!NOTE] Nota da Série
-> Este post é a Parte 1 da série **"Contêineres de Cabo a Rabo"**. Se você quer entender como chegamos até aqui, leia primeiro o {% include post-ref.html slug="conteineres-historia" text="Post Zero: A História dos Contêineres" %}. Aqui vamos dissecar a anatomia interna dos contêineres e explorar as três tecnologias fundamentais do kernel Linux: *namespaces*, *cgroups* e *union filesystems*, fechando com a construção de um mini-contêiner do zero em apenas 50 linhas de shell script. Na Parte 2, vamos subir o nível para as ferramentas de produção: Dockerfiles avançados, Docker Compose, arquitetura sem daemon do Podman, segurança e o caminho para a orquestração.
+> Este post é a Parte 1 da série **"Contêineres de Cabo a Rabo"**. Se você quer entender como chegamos até aqui, leia primeiro o {% include post-ref.html ref_id="conteineres-historia" text="Post Zero: A História dos Contêineres" %}. Aqui vamos dissecar a anatomia interna dos contêineres e explorar as três tecnologias fundamentais do kernel Linux: *namespaces*, *cgroups* e *union filesystems*, fechando com a construção de um mini-contêiner do zero em apenas 50 linhas de shell script. Na Parte 2, vamos subir o nível para as ferramentas de produção: Dockerfiles avançados, Docker Compose, arquitetura sem daemon do Podman, segurança e o caminho para a orquestração.
 
 {% include toc.html %}
 
@@ -790,7 +793,7 @@ Mas vamos ser francos: ninguém em sã consciência vai ficar escrevendo scripts
 
 É exatamente aqui que entram as ferramentas modernas de engenharia.
 
-Na {% include post-ref.html slug="conteineres-pratica" text="Parte 2 da nossa série" %}, subimos para as ferramentas do dia a dia: *multi-stage builds* em Dockerfiles para cortar imagens pesadas a menos de 100 MB, sinais `SIGTERM`/`SIGKILL` no ciclo de vida, redes virtuais (`bridge` e DNS interno) e orquestração de múltiplos serviços com Docker Compose. Também entramos de cabeça no **Podman** (*daemonless*, *rootless* por padrão e Pods no modelo Kubernetes) e nos cuidados de segurança que evitam sustos com *capabilities* e exposição do socket do Docker.
+Na {% include post-ref.html ref_id="conteineres-pratica" text="Parte 2 da nossa série" %}, subimos para as ferramentas do dia a dia: *multi-stage builds* em Dockerfiles para cortar imagens pesadas a menos de 100 MB, sinais `SIGTERM`/`SIGKILL` no ciclo de vida, redes virtuais (`bridge` e DNS interno) e orquestração de múltiplos serviços com Docker Compose. Também entramos de cabeça no **Podman** (*daemonless*, *rootless* por padrão e Pods no modelo Kubernetes) e nos cuidados de segurança que evitam sustos com *capabilities* e exposição do socket do Docker.
 
 Nos vemos na Parte 2 para colocar toda essa fundação em prática no mundo real.
 

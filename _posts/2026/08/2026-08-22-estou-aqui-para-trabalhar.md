@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-08-22 15:02:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: estou-aqui-para-trabalhar
 permalink: /posts/estou-aqui-para-trabalhar/
 tags: [Sociedade, Trabalho, Opinião, Psicologia]
 category: Crônicas

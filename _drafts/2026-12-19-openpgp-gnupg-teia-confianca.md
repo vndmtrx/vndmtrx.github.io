@@ -5,7 +5,8 @@ subtitle: "Segurança sem autoridade central: chaves primárias offline, subchav
 author:
   - "Eduardo N. S. R."
 date: 2026-12-19 10:00:00 GMT-3
-permalink: /posts/openpgp-gnupg-teia-confianca/
+ref_id: openpgp-gnupg-teia-confianca
+permalink: /tutoriais/criptografia/openpgp-gnupg-teia-confianca/
 category: Tutoriais
 tags: [Criptografia, Segurança, OpenPGP, GnuPG, Linux]
 series: Criptografia na Prática
@@ -13,7 +14,7 @@ mermaid: true
 published: false
 ---
 
-Durante os quatro primeiros capítulos desta série, vivemos sob o império da autoridade centralizada: aprendemos como a hierarquia do X.509 valida caminhos de confiança ({% include post-ref.html slug="pki-fundamentos" text="Parte 1" %}), montamos autoridades operacionais no terminal com OpenSSL ({% include post-ref.html slug="pki-laboratorio-openssl" text="Parte 2" %}), enfrentamos o desafio da revogação e rotação ({% include post-ref.html slug="pki-operacao" text="Parte 3" %}) e automatizamos a emissão declarativa com o CFSSL da Cloudflare ({% include post-ref.html slug="pki-automacao-cfssl" text="Parte 4" %}).
+Durante os quatro primeiros capítulos desta série, vivemos sob o império da autoridade centralizada: aprendemos como a hierarquia do X.509 valida caminhos de confiança ({% include post-ref.html ref_id="pki-fundamentos" text="Parte 1" %}), montamos autoridades operacionais no terminal com OpenSSL ({% include post-ref.html ref_id="pki-laboratorio-openssl" text="Parte 2" %}), enfrentamos o desafio da revogação e rotação ({% include post-ref.html ref_id="pki-operacao" text="Parte 3" %}) e automatizamos a emissão declarativa com o CFSSL da Cloudflare ({% include post-ref.html ref_id="pki-automacao-cfssl" text="Parte 4" %}).
 
 Em todos esses cenários, a premissa de segurança é a mesma: existe uma entidade soberana (a Autoridade Certificadora Raiz) em quem todo mundo concorda em confiar. Se a Root CA disser que um certificado pertence ao servidor `db-01` ou ao operador João, a rede inteira aceita a afirmação como verdade absoluta.
 

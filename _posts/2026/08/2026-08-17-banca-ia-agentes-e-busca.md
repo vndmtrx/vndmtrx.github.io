@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-08-17 07:19:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: banca-ia-agentes-e-busca
 permalink: /posts/banca-ia-agentes-e-busca/
 tags: [Inteligência Artificial, Algoritmos, Faculdade, Opinião]
 category: Ensaios

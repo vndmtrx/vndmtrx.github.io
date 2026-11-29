@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-08-28 06:38:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: reforma-tributaria-python
 permalink: /posts/reforma-tributaria-python/
 tags: [Python, Programação, Sociedade, Opinião]
 category: Artigos

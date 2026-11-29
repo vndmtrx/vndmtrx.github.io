@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-11-25 10:17:42 GMT-3
 modified_date: 2026-11-28 22:48:30 GMT-3
-permalink: /posts/ml-historia-aprendizado-de-maquina/
+ref_id: ml-historia-aprendizado-de-maquina
+permalink: /tutoriais/mente-latente/historia-aprendizado-de-maquina/
+redirect_from:
+  - /posts/ml-historia-aprendizado-de-maquina/
 category: Tutoriais
 tags: [História da IA, Deep Learning, Machine Learning, Inteligência Artificial]
 series: Mente Latente
@@ -18,7 +21,7 @@ Quando alguém decide estudar Inteligência Artificial hoje, a sensação é a d
 > [!NOTE] Nota da Série
 > Este post faz parte da série **Mente Latente**, onde construímos Aprendizado de Máquina tijolo por tijolo com **PyTorch**, dos primeiros tensores e do Perceptron até Transformers e nossa própria Mini-LLM. Os notebooks de exploração, módulos reutilizáveis e testes `pytest` de cada capítulo ficarão organizados no repositório parceiro [vndmtrx/mente_latente](https://github.com/vndmtrx/mente_latente).
 
-Eu bati a cabeça exatamente nisso durante um bom tempo. Inclusive, quem leu {% include post-ref.html slug="gradiente-descendente-em-6-atos" text="Gradiente Descendente em 6 atos" %} acompanhou de perto o meu primeiro trabalho na disciplina de Inteligência Artificial do mestrado em Ciência da Computação, quando saí da zona de conforto da infraestrutura pra encarar buscas em grafos, hipercubos de 23 dimensões e otimização contínua.
+Eu bati a cabeça exatamente nisso durante um bom tempo. Inclusive, quem leu {% include post-ref.html ref_id="gradiente-descendente-em-6-atos" text="Gradiente Descendente em 6 atos" %} acompanhou de perto o meu primeiro trabalho na disciplina de Inteligência Artificial do mestrado em Ciência da Computação, quando saí da zona de conforto da infraestrutura pra encarar buscas em grafos, hipercubos de 23 dimensões e otimização contínua.
 
 Foi justamente aquela experiência (e o esforço de desmistificar cada conceito sem fingir que a matemática era óbvia) que serviu de motivação para montar esta série. A coisa só começou a fazer sentido quando parei de tentar pular pro final do filme e resolvi montar cada peça na ordem em que os problemas foram surgindo, testando, quebrando e consertando no caminho.
 

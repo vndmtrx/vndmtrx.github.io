@@ -6,6 +6,7 @@ author:
 - "Eduardo N. S. R."
 date: 2026-08-16 14:18:00 GMT-3
 modified_date: 2026-11-24 09:49:12 GMT-3
+ref_id: refatorando-calculo
 permalink: /posts/refatorando-calculo/
 tags: [Educação, Faculdade, Matemática, Opinião]
 category: Ensaios

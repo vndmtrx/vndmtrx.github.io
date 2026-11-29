@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-09-23 21:48:00 GMT-3
 modified_date: 2026-11-23 11:23:16 GMT-3
-permalink: /posts/k8sbox-inventario-ansible/
+ref_id: k8sbox-inventario-ansible
+permalink: /tutoriais/k8sbox/inventario-ansible/
+redirect_from:
+  - /posts/k8sbox-inventario-ansible/
 tags: [Kubernetes, Ansible, DevOps, Infraestrutura, Linux]
 series: Kubernetes in a Box
 category: Tutoriais
@@ -405,7 +408,7 @@ worker2 | SUCCESS => {
 
 Compreender o inventário e a estrutura de variáveis é a diferença entre operar automação como quem copia comandos cegamente e operar com controle total da arquitetura. No **k8s-in-a-box**, cada arquivo tem um propósito bem delimitado: o `hosts-*.yml` dimensiona e posiciona as peças, o `all.yml` dita as regras e versões da stack, e a tríade de playbooks executa as tarefas na ordem estrita de dependências.
 
-Com o inventário compreendido e o nosso cluster configurado com o **Kubernetes v1.37.0**, estamos prontos para a próxima etapa: no próximo post ({% include post-ref.html slug="k8sbox-preparacao-sistema-base" text="Parte 4: Preparação do Sistema Base" %}), vamos entrar dentro das VMs e aplicar a role `infra-sistema`, configurando pacotes essenciais, módulos de kernel (`br_netfilter`, `overlay`), parâmetros de `sysctl`, desativação de swap e a política de SELinux para receber os binários do Kubernetes.
+Com o inventário compreendido e o nosso cluster configurado com o **Kubernetes v1.37.0**, estamos prontos para a próxima etapa: no próximo post ({% include post-ref.html ref_id="k8sbox-preparacao-sistema-base" text="Parte 4: Preparação do Sistema Base" %}), vamos entrar dentro das VMs e aplicar a role `infra-sistema`, configurando pacotes essenciais, módulos de kernel (`br_netfilter`, `overlay`), parâmetros de `sysctl`, desativação de swap e a política de SELinux para receber os binários do Kubernetes.
 
 ## Referências
 
@@ -419,4 +422,4 @@ Com o inventário compreendido e o nosso cluster configurado com o **Kubernetes 
 
 [^5]: **Repositório k8s-in-a-box** {*GitHub*} ([Link](https://github.com/vndmtrx/k8s-in-a-box))
 
-[^6]: **Kubernetes in a Box, Parte 2 - Ferramentas e Ambiente de Laboratório** {*vndmtrx.github.io*} ({% include post-ref.html slug="k8sbox-ferramentas-ambiente" text="Link" %})
+[^6]: **Kubernetes in a Box, Parte 2 - Ferramentas e Ambiente de Laboratório** {*vndmtrx.github.io*} ({% include post-ref.html ref_id="k8sbox-ferramentas-ambiente" text="Link" %})

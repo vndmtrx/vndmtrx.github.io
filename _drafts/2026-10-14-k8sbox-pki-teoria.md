@@ -5,7 +5,8 @@ subtitle: "Como o modelo de confiança distribuído, mTLS e três autoridades ce
 author:
   - "Eduardo N. S. R."
 date: 2026-10-14 20:00:00 GMT-3
-permalink: /posts/k8sbox-pki-teoria/
+ref_id: k8sbox-pki-teoria
+permalink: /tutoriais/k8sbox/pki-teoria/
 category: Tutoriais
 tags: [Kubernetes, PKI, Seguranca, Criptografia, Devops]
 series: Kubernetes in a Box
@@ -59,7 +60,7 @@ Se confiássemos apenas em endereços IP, qualquer contêiner mal configurado ou
 
 Precisamos de uma barreira criptográfica rígida em cada ponto de contato. Cada componente precisa provar a sua identidade em cada chamada de rede, sem que dependamos de senhas estáticas em arquivos de configuração compartilhados.
 
-Para os fundamentos matemáticos e a estrutura conceitual de pares de chaves assimétricas, CSRs e certificados X.509, recomendo a leitura prévia do post {% include post-ref.html slug="pki-fundamentos" text="PKI com OpenSSL, Parte 1: Fundamentos" %}. Aqui, vamos direto à forma como o Kubernetes utiliza essa engrenagem para governar o cluster.
+Para os fundamentos matemáticos e a estrutura conceitual de pares de chaves assimétricas, CSRs e certificados X.509, recomendo a leitura prévia do post {% include post-ref.html ref_id="pki-fundamentos" text="PKI com OpenSSL, Parte 1: Fundamentos" %}. Aqui, vamos direto à forma como o Kubernetes utiliza essa engrenagem para governar o cluster.
 
 ## Autenticação mútua (mTLS): a via de mão dupla
 
@@ -397,7 +398,7 @@ Desenhamos no papel a espinha dorsal de segurança do nosso cluster. Agora sabem
 
 Com toda essa base conceitual sedimentada, podemos voltar para a prática com total segurança.
 
-No próximo post ({% include post-ref.html slug="k8sbox-pki-implementacao" text="Parte 6: Certificados e PKI (Implementação)" %}), vamos abrir o código da role `infra-pki` no repositório parceiro, dissecar cada uma das 18 tasks do Ansible, entender como funcionam os pipes de geração de CSR em memória e ver o Ansible forjar e distribuir toda a cadeia de certificados do nosso laboratório de forma 100% automatizada e idempotente.
+No próximo post ({% include post-ref.html ref_id="k8sbox-pki-implementacao" text="Parte 6: Certificados e PKI (Implementação)" %}), vamos abrir o código da role `infra-pki` no repositório parceiro, dissecar cada uma das 18 tasks do Ansible, entender como funcionam os pipes de geração de CSR em memória e ver o Ansible forjar e distribuir toda a cadeia de certificados do nosso laboratório de forma 100% automatizada e idempotente.
 
 ## Referências
 

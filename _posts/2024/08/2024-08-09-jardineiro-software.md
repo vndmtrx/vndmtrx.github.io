@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2024-08-09 10:43:00 GMT-3
 modified_date: 2026-11-24 09:49:12 GMT-3
+ref_id: jardineiro-software
 permalink: /posts/jardineiro-software/
 tags: [Programação, Análise de Sistemas]
 category: Ensaios

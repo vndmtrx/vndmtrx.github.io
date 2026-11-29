@@ -6,6 +6,7 @@ author:
 - "Eduardo N. S. R."
 date: 2026-07-31 12:40:00 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
+ref_id: historia-internet
 permalink: /posts/historia-internet/
 tags: [Internet, Web, História, Redes]
 category: Artigos
@@ -69,7 +70,7 @@ Essa camada faltante nasceu das mãos de Tim Berners-Lee [^13], no CERN (Suíça
 
 No fim de 1990, já rodavam o primeiro servidor web, o navegador WorldWideWeb e a tríade HTML, HTTP e URIs. O primeiro site da história (`info.cern.ch` [^14]) ainda está no ar, e em agosto de 1991 Berners-Lee anunciou a Web no newsgroup `alt.hypertext` [^15], convidando o mundo a construir em cima.
 
-Detalhei essa evolução técnica em {% include post-ref.html slug="evolucao-http" text="Evolução do Protocolo HTTP e da World Wide Web" %}.
+Detalhei essa evolução técnica em {% include post-ref.html ref_id="evolucao-http" text="Evolução do Protocolo HTTP e da World Wide Web" %}.
 
 Um fator que não dá pra ignorar na expansão da Web foi a decisão do CERN, em **30 de abril de 1993**, de liberar o software da World Wide Web para o domínio público [^16]. Se o CERN tivesse decidido cobrar licenças ou patentear a tecnologia, é provável que a Web como conhecemos simplesmente não existisse. Essa decisão garantiu que a tecnologia fosse aberta, e qualquer pessoa ou instituição pudesse construir em cima dela.
 

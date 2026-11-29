@@ -6,6 +6,7 @@ author:
   - "Eduardo N. S. R."
 date: 2026-10-25 15:05:23 GMT-3
 modified_date: 2026-11-24 19:27:44 GMT-3
+ref_id: otimizacao-boot-luks
 permalink: /posts/otimizacao-boot-luks/
 tags: [Linux, Debian, Segurança, Performance]
 mermaid: true
@@ -700,7 +701,7 @@ Por fim: **swap em disco para quem tem RAM de sobra é puro desperdício**. Se v
 
 Agora o notebook finalmente se comporta como um computador moderno: seguro quando desligado, rápido quando ligado, e sem me fazer perder um minuto de vida olhando pra tela preta.
 
-Consertar tudo isso em um sistema já rodando foi uma excelente jornada de aprendizado, mas convenhamos: ter que caçar comandos espalhados dá trabalho demais se você não tiver um roteiro claro e seguro. A boa notícia é que todas essas etapas, da calibração do LUKS (Slot 0 em 500ms) à eliminação do swap, do resize online do disco ao sysctl, udev e zram, formam a fundação exata de baixo nível (Day-0/Day-1) que aplico manualmente no primeiro boot do sistema recém-instalado antes de entregar a orquestração do espaço de usuário para o Ansible no Day-2, como detalhado no {% include post-ref.html slug="ansible-debian-desktop" text="guia de automação do Debian com Ansible" %}.
+Consertar tudo isso em um sistema já rodando foi uma excelente jornada de aprendizado, mas convenhamos: ter que caçar comandos espalhados dá trabalho demais se você não tiver um roteiro claro e seguro. A boa notícia é que todas essas etapas, da calibração do LUKS (Slot 0 em 500ms) à eliminação do swap, do resize online do disco ao sysctl, udev e zram, formam a fundação exata de baixo nível (Day-0/Day-1) que aplico manualmente no primeiro boot do sistema recém-instalado antes de entregar a orquestração do espaço de usuário para o Ansible no Day-2, como detalhado no {% include post-ref.html ref_id="ansible-debian-desktop" text="guia de automação do Debian com Ansible" %}.
 
 ## Colinha rápida para a próxima formatação
 

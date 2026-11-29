@@ -6,7 +6,10 @@ author:
   - "Eduardo N. S. R."
 date: 2026-10-16 15:17:00 GMT-3
 modified_date: 2026-11-23 18:46:37 GMT-3
-permalink: /posts/conteineres-pratica/
+ref_id: conteineres-pratica
+permalink: /tutoriais/conteineres/pratica/
+redirect_from:
+  - /posts/conteineres-pratica/
 tags: [Docker, Contêineres, Linux, DevOps]
 series: Contêineres de Cabo a Rabo
 category: Tutoriais
@@ -19,10 +22,10 @@ Só que no dia a dia da firma ninguém vai digitar `unshare` na unha às duas da
 
 O foco agora é a aplicação prática. Vamos ver como as instruções de um `Dockerfile` se traduzem fisicamente nas fatias de disco que estudamos, como estruturar builds multi-stage pra não entregar imagem de 1.5 GB em produção, como os contêineres se conversam através de pontes de rede virtuais e como declarar ambientes completos com múltiplos serviços interligados sem enlouquecer.
 
-Também vamos explorar a arquitetura sem daemons do Podman, aplicar práticas de menor privilégio pra evitar sustos com segurança e entender onde a orquestração em uma única máquina bate no teto, preparando o terreno para a série {% include post-ref.html slug="k8sbox-visao-geral" text="Kubernetes in a Box" %} e a Parte 14 da série {% include post-ref.html slug="spring-boot-tutorial-parte-1-ambiente" text="Spring Boot Tutorial" %}.
+Também vamos explorar a arquitetura sem daemons do Podman, aplicar práticas de menor privilégio pra evitar sustos com segurança e entender onde a orquestração em uma única máquina bate no teto, preparando o terreno para a série {% include post-ref.html ref_id="k8sbox-visao-geral" text="Kubernetes in a Box" %} e a Parte 14 da série {% include post-ref.html ref_id="spring-boot-tutorial-parte-1-ambiente" text="Spring Boot Tutorial" %}.
 
 > [!NOTE] Nota da Série
-> Este post é a Parte 2 da série **"Contêineres de Cabo a Rabo"**. Se você caiu de paraquedas aqui, recomendo conferir o {% include post-ref.html slug="conteineres-historia" text="Post Zero: A História dos Contêineres" %} para entender a evolução do conceito e a {% include post-ref.html slug="conteineres-fundamentos" text="Parte 1: Fundamentos e Anatomia" %} para ver o que o kernel faz por baixo do capô. Compreender como o sistema lida com syscalls, limites de recursos e montagens torna as decisões práticas que tomaremos aqui muito mais diretas.
+> Este post é a Parte 2 da série **"Contêineres de Cabo a Rabo"**. Se você caiu de paraquedas aqui, recomendo conferir o {% include post-ref.html ref_id="conteineres-historia" text="Post Zero: A História dos Contêineres" %} para entender a evolução do conceito e a {% include post-ref.html ref_id="conteineres-fundamentos" text="Parte 1: Fundamentos e Anatomia" %} para ver o que o kernel faz por baixo do capô. Compreender como o sistema lida com syscalls, limites de recursos e montagens torna as decisões práticas que tomaremos aqui muito mais diretas.
 
 {% include toc.html %}
 
@@ -609,7 +612,7 @@ Cada parâmetro atua como uma barreira defensiva:
 
 #### Hardening no Docker Compose com Âncoras YAML
 
-No dia a dia da equipe, ninguém vai ficar digitando vinte flags manuais toda vez que for subir um contêiner no terminal (se depender disso, em duas semanas alguém esquece e o serviço sobe escancarado). Essas restrições precisam morar em manifestos versionados no repositório. Como defendemos no artigo sobre o {% include post-ref.html slug="12-factor-app-pesadelos-e-pratica" text="12-Factor App na Prática" %}, a paridade entre ambientes pede que o mesmo aperto de segurança de produção seja reproduzido na máquina de desenvolvimento.
+No dia a dia da equipe, ninguém vai ficar digitando vinte flags manuais toda vez que for subir um contêiner no terminal (se depender disso, em duas semanas alguém esquece e o serviço sobe escancarado). Essas restrições precisam morar em manifestos versionados no repositório. Como defendemos no artigo sobre o {% include post-ref.html ref_id="12-factor-app-pesadelos-e-pratica" text="12-Factor App na Prática" %}, a paridade entre ambientes pede que o mesmo aperto de segurança de produção seja reproduzido na máquina de desenvolvimento.
 
 As mesmas restrições da linha de comando têm suporte direto na especificação do Docker Compose:
 
@@ -666,7 +669,7 @@ services:
 ```
 *Com âncoras YAML, o endurecimento de segurança é compartilhado pela stack sem duplicação de blocos.*
 
-Essa abordagem declarativa antecipa o modelo que veremos na série {% include post-ref.html slug="k8sbox-visao-geral" text="Kubernetes in a Box" %}: no Kubernetes, esse padrão de menor privilégio é configurado nos blocos `securityContext` de cada Pod.
+Essa abordagem declarativa antecipa o modelo que veremos na série {% include post-ref.html ref_id="k8sbox-visao-geral" text="Kubernetes in a Box" %}: no Kubernetes, esse padrão de menor privilégio é configurado nos blocos `securityContext` de cada Pod.
 
 ## Exercícios
 
@@ -779,7 +782,7 @@ Todo o funcionamento de um cluster Kubernetes nada mais é do que coordenar em e
 
 Compreendendo o contêiner no sistema operacional, o Kubernetes deixa de parecer aquele leviatã indecifrável de dezenas de siglas e vira o que ele realmente é: um plano de controle distribuído gerenciando as primitivas do bom e velho Linux.
 
-Com essa base prática estabelecida, dominamos o empacotamento, a execução e a segurança de contêineres no dia a dia. Mas o que acontece quando a aplicação capota em produção dentro de uma imagem mínima ou distroless, sem shell nem utilitários de diagnóstico instalados? Esse é o foco da {% include post-ref.html slug="conteineres-diagnostico-sem-shell" text="Parte 3: Diagnóstico Forense sem Shell" %}: um mergulho em autópsia forense e troubleshooting avançado diretamente pelo kernel e pelo `/proc`.
+Com essa base prática estabelecida, dominamos o empacotamento, a execução e a segurança de contêineres no dia a dia. Mas o que acontece quando a aplicação capota em produção dentro de uma imagem mínima ou distroless, sem shell nem utilitários de diagnóstico instalados? Esse é o foco da {% include post-ref.html ref_id="conteineres-diagnostico-sem-shell" text="Parte 3: Diagnóstico Forense sem Shell" %}: um mergulho em autópsia forense e troubleshooting avançado diretamente pelo kernel e pelo `/proc`.
 
 ## Referências
 

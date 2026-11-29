@@ -30,6 +30,7 @@ plugins:
  - jekyll-target-blank
  - jekyll-gfm-admonitions
  - jekyll-paginate-v2
+ - jekyll-redirect-from
 
 gfm_admonitions:
   inject_css: false

@@ -6,6 +6,7 @@ author:
 - "Eduardo N. S. R."
 date: 2026-09-04 06:53:00 GMT-3
 modified_date: 2026-11-25 07:54:29 GMT-3
+ref_id: ensaio-sobre-dois-cegos
 permalink: /posts/ensaio-sobre-dois-cegos/
 tags: [Inteligência Artificial, Escrita, Filosofia, Opinião]
 category: Ensaios

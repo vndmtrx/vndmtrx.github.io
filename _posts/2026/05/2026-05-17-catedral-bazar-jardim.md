@@ -6,6 +6,7 @@ author:
 - "Eduardo N. S. R."
 date: 2026-05-17 06:43:00 GMT-3
 modified_date: 2026-11-24 09:49:12 GMT-3
+ref_id: catedral-bazar-jardim
 permalink: /posts/catedral-bazar-jardim/
 tags: [Programação, Engenharia de Software, Inteligência Artificial, Opinião]
 category: Ensaios
@@ -62,7 +63,7 @@ Nós não somos engenheiros. Somos jardineiros.
 
 [^1]: **The Cathedral, the Bazaar and the Kitchen** {*vrypan, Mai/2026*} ([Link](https://blog.vrypan.net/2026/05/11/the-cathedral-the-bazaar-and-the-kitchen/))
 
-[^2]: **Você não é um Engenheiro de Software** {*Eduardo N. S. R., Ago/2023*} ({% include post-ref.html slug="jardineiro-software" text="Link" %})
+[^2]: **Você não é um Engenheiro de Software** {*Eduardo N. S. R., Ago/2023*} ({% include post-ref.html ref_id="jardineiro-software" text="Link" %})
 
 [^3]: **The Cathedral and the Bazaar** {*Eric S. Raymond, 1997*} ([Link](http://www.catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/))
 
