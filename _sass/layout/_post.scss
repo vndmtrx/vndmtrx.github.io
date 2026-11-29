@@ -258,3 +258,11 @@ sup[id^="fnref"] a.footnote { padding: 0 0.15em; font-weight: 600; text-decorati
 .footnotes .reversefootnote {
   font-size: 0.9em; text-decoration: none; margin-left: 0.25rem; opacity: 0.75;
 }
+
+/* 7. Gráficos com inversão suave no Tema Escuro (opt-in via {: .plot-invert }) */
+img.plot-invert {
+  border-radius: 6px;
+}
+html[data-theme="dark"] img.plot-invert {
+  filter: invert(0.88) hue-rotate(180deg);
+}

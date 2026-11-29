@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Botão de Copiar em Blocos de Código (Code Copy Button)
+   ========================================================================== */
+
+div.highlighter-rouge,
+pre.has-copy-btn {
+  position: relative;
+}
+
+div.highlighter-rouge:hover button.code-copy-btn,
+div.highlighter-rouge:focus-within button.code-copy-btn,
+pre.has-copy-btn:hover button.code-copy-btn,
+pre.has-copy-btn:focus-within button.code-copy-btn {
+  opacity: 1;
+}
+
+button.code-copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  width: auto;
+  margin: 0;
+  padding: 0.25rem 0.55rem;
+
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+
+  color: var(--pico-muted-color);
+  background-color: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 6px;
+  box-shadow: none;
+
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.18s ease, color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  &:focus {
+    color: var(--pico-muted-color);
+    background-color: var(--pico-card-background-color);
+    border-color: var(--pico-muted-border-color);
+    box-shadow: none;
+    outline: none;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    color: var(--pico-color);
+    background-color: var(--pico-background-color);
+    border-color: var(--pico-primary);
+    box-shadow: none;
+    outline: none;
+    opacity: 1;
+  }
+
+  &.is-copied,
+  &.is-copied:hover,
+  &.is-copied:focus,
+  &.is-copied:focus-visible,
+  &.is-copied:active {
+    color: var(--accent-green);
+    background-color: var(--pico-card-background-color);
+    border-color: var(--accent-green);
+    box-shadow: none;
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  button.code-copy-btn {
+    opacity: 0.85;
+  }
+}
