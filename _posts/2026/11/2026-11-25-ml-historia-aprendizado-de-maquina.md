@@ -5,7 +5,7 @@ subtitle: "Do neurônio desenhado no papel em 1943 aos modelos fundacionais: o m
 author:
   - "Eduardo N. S. R."
 date: 2026-11-25 10:17:42 GMT-3
-modified_date: 2026-11-25 17:33:41 GMT-3
+modified_date: 2026-11-28 22:48:30 GMT-3
 permalink: /posts/ml-historia-aprendizado-de-maquina/
 category: Tutoriais
 tags: [História da IA, Deep Learning, Machine Learning, Inteligência Artificial]
@@ -85,7 +85,7 @@ O golpe fatal veio no exemplo mais simples possível: a porta lógica **XOR** (o
 
 O efeito no mundo real foi imediato. O financiamento secou e o pessimismo tomou conta dos departamentos de pesquisa. Na história da computação, esses ciclos em que o entusiasmo quebra, o dinheiro some e a área congela ficaram conhecidos como **Invernos da IA** (e é assim que vamos chamá-los daqui para frente). Estava inaugurado o **Primeiro Inverno da IA**.
 
-> [!NOTE] A Ironia de Seymour Papert
+> [!NOTE] Embedding Pessoal: A Ironia de Seymour Papert
 > O mesmo Seymour Papert que coescreveu o livro responsável por frear as redes neurais em 1969 dedicou o resto da vida à educação no MIT, criando a linguagem Logo e o **Construcionismo** (aprender construindo, quebrando e depurando objetos reais). É exatamente essa filosofia de Papert que vai guiar a nossa bancada no Jupyter ao longo de toda a série.
 
 ## Onda 2: A Era Simbólica e o Renascimento Conexionista (1970 a 1995)
@@ -108,7 +108,7 @@ O algoritmo de **Backpropagation** (retropropagação do erro) aplica a regra da
 
 O muro do XOR caiu. A rede conseguia dobrar o espaço geométrico na camada oculta e separar classes que nenhuma reta sozinha jamais separaria.
 
-> [!NOTE] Em 2 Linhas: O que é Gradiente?
+> [!IMPORTANT] Em 2 Linhas: O que é Gradiente?
 > Pense no gradiente como uma bússola numérica: para cada peso da rede, ele aponta qual direção faz o erro subir e qual é a inclinação da ladeira. Para a rede aprender, basta dar um passo na direção oposta (descendo a ladeira) até o erro diminuir.
 
 ### O Teorema da Aproximação Universal (1989)
@@ -193,7 +193,7 @@ No processamento de linguagem natural, palavras ainda eram tratadas muitas vezes
 
 Usando redes neurais surpreendentemente rasas e rápidas (*Skip-Gram* e *CBOW*) treinadas apenas para prever palavras vizinhas em bilhões de frases, o subproduto foram vetores densos de poucas centenas de dimensões (**Embeddings**). O espaço vetorial aprendeu sozinho relações semânticas e gramaticais que viravam aritmética simples: pegar o vetor de `rei`, subtrair `homem` e somar `mulher` apontava diretamente para `rainha`.
 
-> [!NOTE] Em 2 Linhas: O que são Embeddings?
+> [!IMPORTANT] Em 2 Linhas: O que são Embeddings?
 > Um *embedding* é um vetor de coordenadas numéricas que representa uma palavra, imagem ou conceito dentro de um espaço geométrico. Durante o treino, a rede ajusta essas coordenadas para que itens com significados parecidos fiquem próximos uns dos outros.
 
 ### VAEs, GANs e as Máquinas que Criam (2013 a 2014)
@@ -254,7 +254,7 @@ Nascia o **Transformer**. Em vez de ler uma frase palavra por palavra esperando 
 
 O impacto em hardware foi imediato. Pela primeira vez, modelos de linguagem conseguiam ocupar 100% da capacidade paralela de clusters gigantes de GPUs e TPUs durante o treinamento, derrubando o limite que travava as redes recorrentes.
 
-> [!NOTE] Em 2 Linhas: O que é um Token?
+> [!IMPORTANT] Em 2 Linhas: O que é um Token?
 > Redes neurais não leem letras nem frases diretamente: antes de entrar no modelo, o texto é fatiado em pequenos blocos chamados **tokens** (palavras curtas, sílabas ou sinais de pontuação) e cada bloco vira um número inteiro numa tabela de vocabulário.
 
 ### A Bifurcação BERT vs GPT e o Pré-Treino Autossupervisionado (2018 a 2020)
@@ -310,7 +310,7 @@ A primeira grande quebra veio na forma de adaptar modelos já prontos. Em 2021, 
 
 Por dentro das arquiteturas, quase nenhum modelo recente usa o Transformer de 2017 intacto. A indústria convergiu para um conjunto de refinamentos práticos: trocar `LayerNorm` por **RMSNorm**, substituir a ativação clássica do bloco feed-forward por **SwiGLU**, adotar codificação posicional rotativa (**RoPE**) e usar **KV Cache** na inferência para guardar chaves e valores já calculados em vez de refazer a conta quadrática da frase inteira a cada novo token. E, quando o assunto é escalar sem derreter o servidor, entrou em cena o **Mixture of Experts (MoE)**: em vez de acionar 100% da rede para responder um simples "bom dia", um pequeno roteador escolhe apenas alguns blocos "especialistas" por token, mantendo o custo de inferência sob controle mesmo em modelos gigantescos.
 
-> [!TIP] Em 2 Linhas: Pré-Treino vs Fine-Tuning
+> [!IMPORTANT] Em 2 Linhas: Pré-Treino vs Fine-Tuning
 > O **pré-treino** é a formação geral e caríssima do modelo lendo bilhões de exemplos para aprender a estrutura da linguagem ou das imagens. O **fine-tuning** é a especialização barata feita depois, ajustando esse modelo base com um conjunto pequeno de dados para uma tarefa ou estilo específico.
 
 ### Fenômenos que Quebram os Livros Clássicos

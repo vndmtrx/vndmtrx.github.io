@@ -28,7 +28,13 @@ Herda integralmente voz, antipadrões, ritmo, invariantes e validação (`script
   > [!NOTE] Nota da Série
   > Este post faz parte da série **Mente Latente**, onde construímos Aprendizado de Máquina tijolo por tijolo com **PyTorch**, dos primeiros tensores e do Perceptron até Transformers. Os notebooks de exploração, módulos reutilizáveis e testes `pytest` de cada capítulo estão no repositório parceiro [vndmtrx/mente_latente](https://github.com/vndmtrx/mente_latente).
   ```
-- **Override de Exercícios (Obrigatório):** Todo post exige `## Exercícios` focado em exploração prática de parâmetros e experimentos no Jupyter (variar `eta`, trocar ativações, testar limites), seguindo [formatacao-avancada.md](../blog-posts/references/formatacao-avancada.md).
+- **Taxonomia de Cores dos Callouts (GFM Admonitions do blog):**
+  - **Azul (`> [!NOTE] Embedding Pessoal: ...`):** Analogias autorais, lente epistemológica/biológica e visões pessoais (respiro cognitivo de 1 a 2 parágrafos curtos iluminando o código logo abaixo; também usado para a `Nota da Série`).
+  - **Roxo (`> [!IMPORTANT]`):** Conceitos obrigatórios de teoria que o leitor não pode pular.
+  - **Verde (`> [!TIP]`):** Dicas práticas de PyTorch, Jupyter, `uv` e atalhos de bancada.
+  - **Laranja/Amarelo (`> [!WARNING]`):** Tropeços lógicos e armadilhas comuns (ex.: Softmax duplo, *lookahead bias*, *broadcasting* silencioso).
+  - **Vermelho (`> [!CAUTION]`):** Quebras críticas (ex.: *Data Leakage*, `NaN` / explosão de gradiente, *Dying ReLU*).
+- **Override de Exercícios (Obrigatório):** Todo post técnico exige `## Exercícios` focado em exploração prática de parâmetros e experimentos no Jupyter (variar `eta`, trocar ativações, testar limites), seguindo [formatacao-avancada.md](../blog-posts/references/formatacao-avancada.md).
 - **Diagramas Mermaid:** Seguir [formatacao-avancada.md](../blog-posts/references/formatacao-avancada.md).
 - **Meta de Extensão:** Média de **2.500 a 3.500 palavras** por post, calibrada pela densidade do capítulo.
 
@@ -37,16 +43,18 @@ Herda integralmente voz, antipadrões, ritmo, invariantes e validação (`script
 ## 2. Princípios Pedagógicos ("Castelo de Tijolos")
 
 1. **Construcionismo (Construir -> Quebrar -> Consertar -> Construir):** Use o Jupyter Notebook e o módulo PyTorch como "objeto para pensar com". Construa uma peça funcional, quebre-a intencionalmente nos testes de limite e exercícios (ex.: subir `eta` até divergir, remover não linearidade no XOR, provocar *data leakage*), diagnostique pelo *debugging* e consolide um tijolo mais sólido.
-2. **Zero Saltos Mágicos:** Nunca pule simplificações algébricas ou idiomatismos como se fossem óbvios. Toda compressão (absorver o bias como $w_0 \cdot 1$, usar $X W^T$, `log-sum-exp`, `/ sqrt(d_k)` ou reparametrização) deve ser aberta passo a passo no Jupyter antes da forma compacta.
-3. **Um Problema por Post:** Não misture conceitos grandes (Softmax e Gradiente Descendente têm posts próprios). Priorize **o porquê da tecnologia** sobre dedução formal de livro-texto; matemática entra apenas quando destrava a implementação em PyTorch.
-4. **Imutabilidade dos Tijolos Assentados:** Módulos de capítulos já publicados (`cap_XX_...`) são estáveis. Não quebre assinaturas antigas retroativamente; versões evoluídas nascem no capítulo novo.
-5. **Fluxo Jupyter -> Módulo -> `pytest`:** Experimente célula a célula em `exploracao.ipynb`, consolide em `codigo.py` (exposto via `__init__.py` para importação nos capítulos seguintes) e valide invariantes e shapes em `test_cap_XX.py` via `pytest`.
+2. **Lente Epistemológica e Biológica ("Embedding Pessoal"):** Antes ou no meio do código, ancore conceitos abstratos em comportamentos biológicos, físicos ou cotidianos usando callouts azuis `> [!NOTE] Embedding Pessoal: ...` (1 a 2 parágrafos curtos que iluminam o código sem virar tratado filosófico). Sempre discuta a analogia escolhida com o autor antes de cravar.
+3. **Zero Saltos Mágicos:** Nunca pule simplificações algébricas ou idiomatismos como se fossem óbvios. Toda compressão (absorver o bias como $w_0 \cdot 1$, usar $X W^T$, `log-sum-exp`, `/ sqrt(d_k)` ou reparametrização) deve ser aberta passo a passo no Jupyter antes da forma compacta.
+4. **Um Problema por Post:** Não misture conceitos grandes (Softmax e Gradiente Descendente têm posts próprios). Priorize **o porquê da tecnologia** sobre dedução formal de livro-texto; matemática entra apenas quando destrava a implementação em PyTorch.
+5. **Imutabilidade dos Tijolos Assentados:** Módulos de capítulos já publicados (`cap_XX_...`) são estáveis. Não quebre assinaturas antigas retroativamente; versões evoluídas nascem no capítulo novo.
+6. **Fluxo Jupyter -> Módulo -> `pytest`:** Experimente célula a célula em `exploracao.ipynb`, consolide em `codigo.py` (exposto via `__init__.py` para importação nos capítulos seguintes) e valide invariantes e shapes em `test_cap_XX.py` via `pytest`.
 
 ---
 
-## 3. Roteiro sob Demanda
+## 3. Referências sob Demanda
 
-O roteiro completo (7 fases, 41 capítulos) está em [references/roteiro.md](references/roteiro.md).
+- **Roteiro completo (Post 0 + 13 Fases / 98 capítulos + 9 Extras):** [references/roteiro.md](references/roteiro.md)
+- **Mapa Epistemológico e Catálogo de Analogias ("Embedding Pessoal"):** [references/lente-epistemologica.md](references/lente-epistemologica.md)
 
 > [!TIP] Eficiência de Tokens e Anti-Bleed
-> **Não leia o roteiro inteiro.** Inspecione apenas o intervalo de linhas do Capítulo X em `references/roteiro.md` e transforme os tópicos do roteiro em prosa natural (sem copiar listas simétricas para o post).
+> **Não leia os arquivos de referência inteiros.** Inspecione apenas o intervalo de linhas do Capítulo/Fase correspondente em `references/roteiro.md` e `references/lente-epistemologica.md` e transforme os tópicos em prosa natural (sem copiar listas simétricas para o post).
