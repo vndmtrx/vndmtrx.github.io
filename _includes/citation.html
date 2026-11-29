@@ -35,6 +35,18 @@
   {%- assign cite_key_slug = file_slug | replace: "-", "_" -%}
   {%- assign bib_key = "rolim" | append: cite_year | append: "_" | append: cite_key_slug -%}
   {%- assign bib_filename = "rolim-" | append: cite_year | append: "-" | append: file_slug | append: ".bib" -%}
+  {%- assign mod_abnt = nil -%}
+  {%- if page.modified_date -%}
+    {%- assign pub_ymd = page.date | date: "%Y-%m-%d" -%}
+    {%- assign mod_ymd = page.modified_date | date: "%Y-%m-%d" -%}
+    {%- if mod_ymd != pub_ymd -%}
+      {%- assign mod_year = page.modified_date | date: "%Y" -%}
+      {%- assign mod_month_idx = page.modified_date | date: "%-m" | minus: 1 -%}
+      {%- assign mod_month = abnt_months[mod_month_idx] -%}
+      {%- assign mod_day = page.modified_date | date: "%-d" -%}
+      {%- assign mod_abnt = mod_day | append: " " | append: mod_month | append: " " | append: mod_year -%}
+    {%- endif -%}
+  {%- endif -%}
 {%- endif -%}
 
 {%- assign now_year = site.time | date: "%Y" -%}
@@ -49,7 +61,7 @@
     <div class="citation-header">
       <span class="citation-label">Para atribuição em contextos acadêmicos, cite este trabalho como (ABNT)</span>
     </div>
-    <pre class="citation-pre"><code id="citation-plain-code">{%- if is_serie -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong> [Série de Tutoriais]. Vndmtrx, {{ cite_year }}. Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- elsif page.series -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong>. Série {{ page.series | escape }}. Vndmtrx, {{ cite_day }} {{ cite_month }} {{ cite_year }}. Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- else -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong>. Vndmtrx, {{ cite_day }} {{ cite_month }} {{ cite_year }}. Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- endif -%}</code></pre>
+    <pre class="citation-pre"><code id="citation-plain-code">{%- if is_serie -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong> [Série de Tutoriais]. Vndmtrx, {{ cite_year }}. Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- elsif page.series -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong>. Série {{ page.series | escape }}. Vndmtrx, {{ cite_day }} {{ cite_month }} {{ cite_year }}.{%- if mod_abnt %} Atualizado em: {{ mod_abnt }}.{%- endif %} Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- else -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong>. Vndmtrx, {{ cite_day }} {{ cite_month }} {{ cite_year }}.{%- if mod_abnt %} Atualizado em: {{ mod_abnt }}.{%- endif %} Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- endif -%}</code></pre>
   </div>
 
   <div class="citation-block">
@@ -73,6 +85,9 @@
 {%- endif %}
   year          = { {{- cite_year -}} },
   month         = { {{- cite_month -}} },
+{%- if mod_abnt %}
+  note          = {Atualizado em: {{ mod_abnt }}},
+{%- endif %}
   url           = { {{- cite_url -}} },
   urlaccessdate = { {{- fallback_access -}} }
 }</code></pre>
