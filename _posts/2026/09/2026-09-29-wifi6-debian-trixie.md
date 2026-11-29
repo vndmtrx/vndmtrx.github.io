@@ -11,6 +11,7 @@ permalink: /posts/wifi6-debian-trixie/
 category: Artigos
 tags: [Debian, Linux, Wi-Fi 6, hostapd, nftables]
 math: true
+cite: true
 ---
 
 Existe uma ilusão vendida pelas interfaces gráficas modernas de que transformar o computador em ponto de acesso sem fio é um clique e pronto. Você abre o painel da distribuição, clica em "Criar Hotspot", inventa uma senha qualquer e espera que funcione. Na melhor das hipóteses, sobe uma rede WPA2 capenga; na pior, a interface congela, o NetworkManager se perde sozinho e você não faz ideia do que deu errado.

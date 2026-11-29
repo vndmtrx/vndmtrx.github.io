@@ -13,6 +13,7 @@ redirect_from:
 tags: [Programação, Programação Funcional, Elixir]
 series: Aprendendo Elixir
 category: Tutoriais
+cite: true
 ---
 
 Neste segundo post da série *Aprendendo Elixir*, vamos organizar projetos maiores em arquitetura modular com uma estrutura guarda-chuva (chamada *Umbrella* pelo ecossistema). A proposta é dividir o sistema em múltiplas aplicações menores, focadas e coesas, desenvolvidas, testadas e integradas dentro do mesmo repositório sob o comando do Mix. Esse modelo segue a separação de responsabilidades, facilitando a manutenção e a escalabilidade do código.

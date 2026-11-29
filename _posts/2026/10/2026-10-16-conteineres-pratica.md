@@ -14,6 +14,7 @@ tags: [Docker, Contêineres, Linux, DevOps]
 series: Contêineres de Cabo a Rabo
 category: Tutoriais
 mermaid: true
+cite: true
 ---
 
 Na primeira parte desta série, a gente abriu o capô do kernel Linux e viu que contêineres não são máquinas virtuais: são processos comuns isolados por *namespaces*, limitados em hardware por *cgroups* v2 e servidos por camadas montadas via *OverlayFS*. Chegamos a empacotar tudo isso num script em shell de cinquenta linhas capaz de rodar um ambiente funcional do zero.

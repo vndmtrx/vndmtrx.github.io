@@ -11,6 +11,7 @@ category: Tutoriais
 tags: [PyTorch, Python, Docker, Machine Learning, Inteligência Artificial]
 series: Mente Latente
 mermaid: true
+cite: true
 ---
 
 No capítulo anterior, percorremos oitenta anos de história do Aprendizado de Máquina, do neurônio lógico de 1943 aos modelos fundacionais contemporâneos. História dá mapa e vocabulário, mas ninguém aprende a construir redes neurais lendo linha do tempo. A partir de agora a teoria desce para a bancada: vamos montar o laboratório oficial da série, entender por que o PyTorch existe, rodar nosso primeiro código tensorial com gráfico e medir quanto tempo o nosso hardware realmente leva para fazer conta.

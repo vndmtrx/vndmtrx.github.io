@@ -13,6 +13,7 @@ redirect_from:
 tags: [Spring Boot, Java, DevOps, Linux]
 series: Spring Boot Tutorial
 category: Tutoriais
+cite: true
 ---
 
 E se de repente a gente decidisse escrever um tutorial de Spring Boot? Pois é, eu decidi começar essa seara de estudo do framework pela parte que ninguém liga, mas que geralmente é a que quebra tudo quando não é feito do jeito certo: o ambiente de desenvolvimento. Parece bobo, mas sem ele sólido desde o começo, o resto vira dor de cabeça infinita.

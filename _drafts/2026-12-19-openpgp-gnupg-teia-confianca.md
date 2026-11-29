@@ -12,6 +12,7 @@ tags: [Criptografia, Segurança, OpenPGP, GnuPG, Linux]
 series: Criptografia na Prática
 mermaid: true
 published: false
+cite: true
 ---
 
 Durante os quatro primeiros capítulos desta série, vivemos sob o império da autoridade centralizada: aprendemos como a hierarquia do X.509 valida caminhos de confiança ({% include post-ref.html ref_id="pki-fundamentos" text="Parte 1" %}), montamos autoridades operacionais no terminal com OpenSSL ({% include post-ref.html ref_id="pki-laboratorio-openssl" text="Parte 2" %}), enfrentamos o desafio da revogação e rotação ({% include post-ref.html ref_id="pki-operacao" text="Parte 3" %}) e automatizamos a emissão declarativa com o CFSSL da Cloudflare ({% include post-ref.html ref_id="pki-automacao-cfssl" text="Parte 4" %}).

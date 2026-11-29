@@ -12,6 +12,7 @@ tags: [Criptografia, Segurança, PKI, OpenSSL]
 series: Criptografia na Prática
 mermaid: true
 published: false
+cite: true
 ---
 
 Nos capítulos anteriores desta série, construímos a base da nossa infraestrutura: no {% include post-ref.html ref_id="pki-fundamentos" text="primeiro post" %}, desvendamos a gramática do padrão X.509 e os algoritmos de validação de caminho; no {% include post-ref.html ref_id="pki-laboratorio-openssl" text="segundo post" %}, montamos um laboratório com Autoridade Certificadora em duas camadas, emitindo certificados para os servidores `php-01` e `db-01` e gerando credenciais de acesso mútuo (mTLS) para a nossa equipe.

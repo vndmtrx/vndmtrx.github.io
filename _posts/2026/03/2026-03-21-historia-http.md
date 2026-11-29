@@ -10,6 +10,7 @@ ref_id: evolucao-http
 permalink: /posts/evolucao-http/
 tags: [Web, Internet, Redes, História]
 category: Artigos
+cite: true
 ---
 
 A história do protocolo HTTP e da World Wide Web anda junta desde a fundação. Nascido no CERN, o HTTP evoluiu mantendo sua simplicidade enquanto ganhava flexibilidade para os cenários modernos da Web. Pensado no início para trocar documentos entre universidades, hoje carrega vídeo em alta resolução e sustenta quase todo Web Service em circulação (REST, RPC ou SOAP).

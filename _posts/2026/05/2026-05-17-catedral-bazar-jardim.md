@@ -10,6 +10,7 @@ ref_id: catedral-bazar-jardim
 permalink: /posts/catedral-bazar-jardim/
 tags: [Programação, Engenharia de Software, Inteligência Artificial, Opinião]
 category: Ensaios
+cite: true
 ---
 
 A forma como descrevemos o desenvolvimento de software diz muito sobre como escolhemos construí-lo. Por muito tempo, tentamos nos convencer de que éramos engenheiros erguendo estruturas imutáveis de concreto e aço, seguindo plantas rígidas e previsíveis. Mas quem vive o dia a dia do código sabe que essa caixa de ferramentas não dá conta da realidade: somos, na verdade, algo muito diferente disso.

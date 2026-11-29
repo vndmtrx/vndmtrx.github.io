@@ -14,6 +14,7 @@ tags: [Docker, Contêineres, Linux, Troubleshooting]
 series: Contêineres de Cabo a Rabo
 category: Tutoriais
 mermaid: true
+cite: true
 ---
 
 Sexta-feira, ambiente de produção. O alerta do sistema de monitoramento dispara com a delicadeza de uma sirene de ataque aéreo: um dos serviços centrais da infraestrutura parou de responder, a réplica caiu sumariamente com status de falha e o orquestrador subiu um contêiner substituto no lugar para estancar a sangria. 

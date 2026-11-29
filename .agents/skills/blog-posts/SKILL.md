@@ -56,7 +56,7 @@ ref_id: identificador-unico-imutavel # Chave semântica única usada em post-ref
 permalink: /posts/slug-curto/ # Avulsos: /posts/<slug>/ | Séries: /tutoriais/<trilha>/<slug>/
 category: Tutoriais # Tutoriais | Artigos | Ensaios | Crônicas
 tags: [Tag1, Tag2]
-# Opcionais: series | redirect_from | math: true | mermaid: true | published: false
+# Opcionais: series | redirect_from | cite: true | math: true | mermaid: true | published: false
 ---
 ```
 

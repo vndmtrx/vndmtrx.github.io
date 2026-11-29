@@ -13,6 +13,7 @@ redirect_from:
 tags: [Programação, Programação Funcional, Elixir, Engenharia de Software]
 series: Aprendendo Elixir
 category: Tutoriais
+cite: true
 ---
 
 Se tivéssemos que apontar uma única característica que define como é programar em Elixir, seria o **pattern matching**. Esse recurso vai muito além da atribuição tradicional que conhecemos em outras linguagens: ele molda a forma como pensamos e estruturamos o código.

@@ -12,6 +12,7 @@ tags: [Criptografia, Segurança, PKI, OpenSSL]
 series: Criptografia na Prática
 mermaid: true
 published: false
+cite: true
 ---
 
 Quando publiquei o guia sobre {% include post-ref.html ref_id="certificados-ssh" text="certificados de autenticação no OpenSSH" %}, eu fiz questão de colocar um aviso bem chamativo logo nos primeiros parágrafos: certificados SSH não são X.509 (e a gente deveria agradecer aos deuses do Unix por isso todos os dias). Naquele momento, fugir do assunto foi pura autodefesa. O ecossistema do OpenSSH foi esperto o bastante pra criar um formato binário enxuto, sem firula, sem árvores genealógicas de CAs intermediárias e sem carregar o fardo jurássico dos comitês de telecomunicações dos anos 1980. Só que eu deixei uma promessa no ar: uma hora a gente teria que encarar a temida sopa de letrinhas do X.509 de frente (ASN.1, DER, PEM, CSR, SAN, EKU e todo aquele zoológico de extensões que faz sysadmin veterano chorar em posição fetal).

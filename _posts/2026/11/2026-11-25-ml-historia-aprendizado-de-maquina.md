@@ -14,6 +14,7 @@ category: Tutoriais
 tags: [História da IA, Deep Learning, Machine Learning, Inteligência Artificial]
 series: Mente Latente
 mermaid: true
+cite: true
 ---
 
 Quando alguém decide estudar Inteligência Artificial hoje, a sensação é a de cair de paraquedas no meio de uma festa que começou há oitenta anos. Todo mundo fala de *Transformers*, *LoRA*, *Grokking*, *Diffusion* e *RLHF* como se essas coisas tivessem brotado prontas do chão em 2022. Quem tenta acompanhar pegando um tutorial aleatório de PyTorch normalmente acaba copiando blocos prontos de código sem fazer ideia de por que existe um `zero_grad()`, por que uma rede precisa de não linearidade ou por que trocamos recorrência por atenção.

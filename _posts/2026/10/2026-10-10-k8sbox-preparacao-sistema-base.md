@@ -14,6 +14,7 @@ tags: [Kubernetes, Ansible, DevOps, Infraestrutura, Linux]
 series: Kubernetes in a Box
 category: Tutoriais
 mermaid: true
+cite: true
 ---
 
 Uma VM AlmaLinux recém-saída do `vagrant up` é um ótimo servidor genérico: quieta, previsível e configurada para aplicações comuns. Ela não repassa pacotes entre interfaces, não deixa o firewall inspecionar o tráfego das pontes de rede, convive com swap sem remorso e nem sequer conhece os nomes das outras máquinas do laboratório. Para quem vai virar nó de Kubernetes, cada uma dessas características é um problema que precisa ser resolvido.

@@ -12,6 +12,7 @@ tags: [Criptografia, Segurança, PKI, CFSSL]
 series: Criptografia na Prática
 mermaid: true
 published: false
+cite: true
 ---
 
 Ao longo dos três primeiros posts desta série, construímos e operamos uma Autoridade Certificadora completa utilizando estritamente os utilitários nativos do OpenSSL: entendemos os fundamentos do X.509 ({% include post-ref.html ref_id="pki-fundamentos" text="Parte 1" %}), montamos a hierarquia de duas camadas no laboratório ({% include post-ref.html ref_id="pki-laboratorio-openssl" text="Parte 2" %}) e navegamos pelos ciclos operacionais de revogação, rotação e transição pós-quântica ({% include post-ref.html ref_id="pki-operacao" text="Parte 3" %}).

@@ -13,6 +13,7 @@ redirect_from:
 tags: [SSH, Redes, Segurança, Infraestrutura]
 series: OpenSSH na Prática
 category: Tutoriais
+cite: true
 ---
 
 SSH é daquelas ferramentas que todo mundo na área de infra tem na ponta da língua: `ssh usuario@servidor`, entra, faz o que tem que fazer, sai. Simples, confiável, onipresente.

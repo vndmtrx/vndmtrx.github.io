@@ -10,6 +10,7 @@ ref_id: refatorando-calculo
 permalink: /posts/refatorando-calculo/
 tags: [Educação, Faculdade, Matemática, Opinião]
 category: Ensaios
+cite: true
 ---
 
 Eu desisti de fazer faculdade de Matemática por causa de cálculo, e garanto que não foi por falta de interesse na disciplina como um todo. Pelo contrário: matemática discreta, teoria de números, teoria de conjuntos, axiomas de Peano, a incompletude de Gödel, a cardinalidade de infinitos e a hipótese do continuum sempre me fascinaram de um jeito quase obsessivo. Eu lia sobre essas estruturas por puro prazer, porque achava bonito ver cada peça lógica se encaixar com elegância. O problema era quando chegava em cálculo: ali a matéria virava um muro intransponível de regras mecânicas, e durante muitos anos eu me convenci de que a limitação era só minha.

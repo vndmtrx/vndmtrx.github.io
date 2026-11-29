@@ -10,6 +10,7 @@ ref_id: 12-factor-app-pesadelos-e-pratica
 permalink: /posts/12-factor-app-pesadelos-e-pratica/
 tags: [DevOps, Engenharia de Software, Arquitetura, Infraestrutura]
 category: Artigos
+cite: true
 ---
 
 Se você trabalha com desenvolvimento ou infraestrutura há tempo suficiente, certamente guarda na memória um sistema que te dava calafrios. Aquele monstro sagrado da empresa que ninguém tinha coragem de reiniciar numa sexta-feira. Aquele software cujo processo de deploy parecia um ritual de invocação medieval, com quinze passos manuais, três rezas e uma oferenda aos deuses do hipervisor.

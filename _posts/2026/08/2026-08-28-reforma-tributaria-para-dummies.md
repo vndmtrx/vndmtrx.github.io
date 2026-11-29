@@ -10,6 +10,7 @@ ref_id: reforma-tributaria-python
 permalink: /posts/reforma-tributaria-python/
 tags: [Python, Programação, Sociedade, Opinião]
 category: Artigos
+cite: true
 ---
 
 Eu sou de infra: mantenho servidores de pé, redes rodando e deploys silenciosos. Python pra mim é chave de fenda pra desmontar um conceito e enxergar a quem a máquina serve.

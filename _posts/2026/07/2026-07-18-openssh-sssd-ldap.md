@@ -13,6 +13,7 @@ redirect_from:
 tags: [SSH, Linux, Segurança, Infraestrutura]
 series: OpenSSH na Prática
 category: Tutoriais
+cite: true
 ---
 
 No post anterior sobre Certificados SSH, encerramos com uma confissão honesta: certificados resolvem brilhantemente a **autenticação** e a **autorização** na camada do protocolo, mas não criam contas de usuário no sistema operacional por mágica. Você ainda precisava de "algo" para garantir que as role accounts (`deploy`, `db_admin`, `db_readonly`) existissem no `/etc/passwd` de cada servidor. Naquele momento, eu mencionei "LDAP/SSSD" quase como um feitiço sussurrado no final da frase, prometendo que o assunto renderia um post dedicado.

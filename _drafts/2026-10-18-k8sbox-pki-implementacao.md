@@ -12,6 +12,7 @@ tags: [Kubernetes, Ansible, PKI, Seguranca, Linux]
 series: Kubernetes in a Box
 published: false
 mermaid: true
+cite: true
 ---
 
 No post anterior, cobrimos o desenho arquitetural da PKI do Kubernetes: a necessidade de autenticação mútua (mTLS) entre processos, a divisão em três autoridades certificadoras intermediárias, a integração de metadados X.509 com o RBAC e o ciclo de vida intencionalmente curto de 30 dias para os certificados do laboratório.

@@ -12,6 +12,7 @@ tags: [Criptografia, Segurança, OpenSSL, Linux]
 series: Criptografia na Prática
 mermaid: true
 published: false
+cite: true
 ---
 
 No {% include post-ref.html ref_id="pki-fundamentos" text="primeiro capítulo desta série" %}, desossamos a teoria do X.509: entendemos a árvore genealógica das autoridades certificadoras, a gramática do ASN.1 por trás dos arquivos PEM, o zoológico de extensões e por que mandar a Root CA no bundle do seu servidor web é um atestado solene de desperdício de banda.

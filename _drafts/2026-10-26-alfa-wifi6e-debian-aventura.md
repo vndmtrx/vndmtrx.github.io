@@ -10,6 +10,7 @@ permalink: /posts/alfa-wifi6e-debian-aventura/
 category: Artigos
 tags: [Debian, Wi-Fi 6, Redes, Hardware, nftables]
 published: false
+cite: true
 ---
 
 Quem acompanhou {% include post-ref.html ref_id="wifi6-debian-trixie" text="quando tentei domar o firmware da Intel no Debian" %} sabe que o subsistema sem fio do Linux tem um talento especial para nos manter humildes. Naquela tentativa, a plaquinha interna AX211 bateu o pé com travas de frequência e me empurrou para uma conexão capenga de 2.4 GHz em 20 MHz. O rádio funcionou, claro, mas com o gostinho agridoce de navegar na velocidade da banda larga de quinze anos atrás.

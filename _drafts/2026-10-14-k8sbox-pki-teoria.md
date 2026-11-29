@@ -12,6 +12,7 @@ tags: [Kubernetes, PKI, Seguranca, Criptografia, Devops]
 series: Kubernetes in a Box
 published: false
 mermaid: true
+cite: true
 ---
 
 No post anterior, preparamos o sistema base das nossas VMs AlmaLinux: desativamos o swap, carregamos os módulos do kernel e ajustamos as variáveis de rede no sysctl. Com as máquinas padronizadas na faixa privada `172.24.0.0/24`, o próximo passo na construção do cluster é definir a identidade de cada serviço.

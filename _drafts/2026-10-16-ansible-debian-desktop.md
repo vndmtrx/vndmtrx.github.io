@@ -9,6 +9,7 @@ ref_id: ansible-debian-desktop
 permalink: /posts/ansible-debian-desktop/
 tags: [Linux, Debian, Ansible, DevOps]
 category: Tutoriais
+cite: true
 ---
 
 Formatar o computador sempre começa com uma sensação maravilhosa de tela limpa e termina, invariavelmente, num pesadelo de três dias. Você senta na cadeira jurando que em vinte minutos vai estar com o ambiente pronto para programar. Quatro horas depois, você ainda está caçando chaves GPG na internet, brigando com repositórios que mudaram de nome, tentando lembrar quais extensões do GNOME deixavam sua barra utilizável e instalando compiladores na mão porque o sistema operacional veio pelado.

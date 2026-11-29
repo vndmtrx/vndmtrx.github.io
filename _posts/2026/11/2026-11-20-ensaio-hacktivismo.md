@@ -10,6 +10,7 @@ ref_id: ensaio-hacktivismo
 permalink: /posts/ensaio-hacktivismo/
 category: Ensaios
 tags: [Segurança, Hacktivismo, Engenharia Social, Ciberguerra, Conhecimento Livre]
+cite: true
 ---
 
 Outro dia eu estava jogando conversa fora com um colega sobre gente que embarca de cabeça em teoria da conspiração. No meio da risada, ele soltou uma frase que ficou martelando na minha cabeça: "tenho que falar que é brincadeira, né, vai que tem gente que realmente acredita em QAnon". A fala era pra ser só piada, mas me puxou pra um buraco de coelho.

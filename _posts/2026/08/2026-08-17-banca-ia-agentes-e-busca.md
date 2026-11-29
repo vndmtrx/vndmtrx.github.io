@@ -10,6 +10,7 @@ ref_id: banca-ia-agentes-e-busca
 permalink: /posts/banca-ia-agentes-e-busca/
 tags: [Inteligência Artificial, Algoritmos, Faculdade, Opinião]
 category: Ensaios
+cite: true
 ---
 
 Hoje mais tarde tenho aula de Tópicos em Inteligência Artificial, e o professor inventou uma dinâmica que coloca minha ansiedade em órbita: bancas avaliadoras feitas pelos próprios alunos. Um grupo vai pra frente defender o tema da semana; outro senta na primeira fila com a missão ingrata de arguir, avaliar e fingir pleno controle da vida acadêmica.
