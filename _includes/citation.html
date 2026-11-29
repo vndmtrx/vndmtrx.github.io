@@ -1,0 +1,156 @@
+{%- assign is_serie = false -%}
+{%- if page.layout == "serie" -%}
+  {%- assign is_serie = true -%}
+{%- endif -%}
+
+{%- assign abnt_months = "jan.,fev.,mar.,abr.,maio,jun.,jul.,ago.,set.,out.,nov.,dez." | split: "," -%}
+
+{%- if is_serie -%}
+  {%- assign serie_key = page.series_key -%}
+  {%- assign serie_data = site.data.series[serie_key] -%}
+  {%- assign cite_title = serie_data.title | default: page.title -%}
+  {%- assign serie_posts_sorted = site.posts | where: "series", cite_title | sort: "date" -%}
+  {%- assign latest_post = serie_posts_sorted | last -%}
+  {%- if latest_post -%}
+    {%- assign cite_year = latest_post.date | date: "%Y" -%}
+    {%- assign cite_month_idx = latest_post.date | date: "%-m" | minus: 1 -%}
+    {%- assign cite_month = abnt_months[cite_month_idx] -%}
+    {%- assign cite_day = latest_post.date | date: "%-d" -%}
+  {%- else -%}
+    {%- assign cite_year = site.time | date: "%Y" -%}
+    {%- assign cite_month_idx = site.time | date: "%-m" | minus: 1 -%}
+    {%- assign cite_month = abnt_months[cite_month_idx] -%}
+    {%- assign cite_day = site.time | date: "%-d" -%}
+  {%- endif -%}
+  {%- assign cite_key_slug = serie_key | default: page.slug | replace: "-", "_" -%}
+  {%- assign bib_key = "rolim" | append: cite_year | append: "_trilha_" | append: cite_key_slug -%}
+  {%- assign bib_filename = "rolim-" | append: cite_year | append: "-trilha-" | append: serie_key | append: ".bib" -%}
+{%- else -%}
+  {%- assign cite_title = page.title -%}
+  {%- assign cite_year = page.date | date: "%Y" -%}
+  {%- assign cite_month_idx = page.date | date: "%-m" | minus: 1 -%}
+  {%- assign cite_month = abnt_months[cite_month_idx] -%}
+  {%- assign cite_day = page.date | date: "%-d" -%}
+  {%- assign file_slug = page.ref_id | default: page.slug -%}
+  {%- assign cite_key_slug = file_slug | replace: "-", "_" -%}
+  {%- assign bib_key = "rolim" | append: cite_year | append: "_" | append: cite_key_slug -%}
+  {%- assign bib_filename = "rolim-" | append: cite_year | append: "-" | append: file_slug | append: ".bib" -%}
+{%- endif -%}
+
+{%- assign now_year = site.time | date: "%Y" -%}
+{%- assign now_month_idx = site.time | date: "%-m" | minus: 1 -%}
+{%- assign now_month = abnt_months[now_month_idx] -%}
+{%- assign now_day = site.time | date: "%-d" -%}
+{%- assign fallback_access = now_day | append: " " | append: now_month | append: " " | append: now_year -%}
+{%- assign cite_url = page.url | absolute_url -%}
+
+<section class="post-citation" id="post-citation" aria-label="Como citar este conteúdo">
+  <div class="citation-block">
+    <div class="citation-header">
+      <span class="citation-label">Para atribuição em contextos acadêmicos, cite este trabalho como (ABNT)</span>
+    </div>
+    <pre class="citation-pre"><code id="citation-plain-code">{%- if is_serie -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong> [Série de Tutoriais]. Vndmtrx, {{ cite_year }}. Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- elsif page.series -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong>. Série {{ page.series | escape }}. Vndmtrx, {{ cite_day }} {{ cite_month }} {{ cite_year }}. Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- else -%}ROLIM, Eduardo Nascimento de Souza. <strong>{{ cite_title | escape }}</strong>. Vndmtrx, {{ cite_day }} {{ cite_month }} {{ cite_year }}. Disponível em: &lt;{{ cite_url }}&gt;. Acesso em: <span class="citation-access-date">{{ fallback_access }}</span>.{%- endif -%}</code></pre>
+  </div>
+
+  <div class="citation-block">
+    <div class="citation-header">
+      <span class="citation-label">Citação BibTeX (ABNT / abntex2)</span>
+      <button type="button" class="citation-download-btn" id="citation-download-btn" data-filename="{{ bib_filename | escape }}" title="Baixar arquivo .bib">
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span>Baixar .bib</span>
+      </button>
+    </div>
+    <pre class="citation-pre"><code id="citation-bibtex-code">@misc{ {{- bib_key -}},
+  author        = {Rolim, Eduardo Nascimento de Souza},
+  title         = &#123;&#123;{{ cite_title | escape }}&#125;&#125;,
+{%- if is_serie %}
+  howpublished  = {Vndmtrx --- Série de Tutoriais},
+{%- else %}
+  howpublished  = {Vndmtrx},
+{%- endif -%}
+{%- if page.series %}
+  series        = { {{- page.series -}} },
+{%- endif %}
+  year          = { {{- cite_year -}} },
+  month         = { {{- cite_month -}} },
+  url           = { {{- cite_url -}} },
+  urlaccessdate = { {{- fallback_access -}} }
+}</code></pre>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var ABNT_MONTHS = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+
+    function formatAbntToday() {
+      var d = new Date();
+      return d.getDate() + ' ' + ABNT_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    function updateAccessDates() {
+      var today = formatAbntToday();
+      document.querySelectorAll('.citation-access-date').forEach(function (el) {
+        el.textContent = today;
+      });
+      var bibEl = document.getElementById('citation-bibtex-code');
+      if (bibEl) {
+        bibEl.textContent = bibEl.textContent.replace(/urlaccessdate\s*=\s*\{[^}]*\}/, 'urlaccessdate = {' + today + '}');
+      }
+    }
+
+    function positionBeforeReferences() {
+      var citation = document.getElementById('post-citation');
+      if (!citation) return;
+      var content = document.querySelector('.e-content');
+      if (!content) return;
+
+      var anchor = null;
+      var headings = content.querySelectorAll('h2, h3');
+      for (var i = 0; i < headings.length; i++) {
+        var id = (headings[i].id || '').toLowerCase();
+        var txt = (headings[i].textContent || '').trim().toLowerCase();
+        if (id === 'referências' || id === 'referencias' || txt === 'referências' || txt === 'referencias') {
+          anchor = headings[i];
+          break;
+        }
+      }
+      if (!anchor) {
+        anchor = content.querySelector('.footnotes');
+      }
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(citation, anchor);
+      }
+    }
+
+    function bindDownload() {
+      var btn = document.getElementById('citation-download-btn');
+      var bibEl = document.getElementById('citation-bibtex-code');
+      if (!btn || !bibEl) return;
+      btn.addEventListener('click', function () {
+        var text = bibEl.textContent.replace(/\n?$/, '\n');
+        var blob = new Blob([text], { type: 'application/x-bibtex;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = btn.getAttribute('data-filename') || 'citation.bib';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    function initCitation() {
+      updateAccessDates();
+      positionBeforeReferences();
+      bindDownload();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCitation);
+    } else {
+      initCitation();
+    }
+  })();
+</script>

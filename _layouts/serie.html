@@ -36,6 +36,12 @@ layout: base
             <i class="fab fa-github" aria-hidden="true"></i> Repositório
           </a>
         {%- endif -%}
+
+        {%- unless page.cite == false -%}
+          <a href="#post-citation" class="serie-badge serie-badge-cite">
+            <i class="fas fa-quote-right" aria-hidden="true"></i> Citar
+          </a>
+        {%- endunless -%}
       </div>
     </hgroup>
   </header>
@@ -115,3 +121,7 @@ layout: base
     {%- endif -%}
   </div>
 </section>
+
+{%- unless page.cite == false -%}
+  {%- include citation.html -%}
+{%- endunless -%}

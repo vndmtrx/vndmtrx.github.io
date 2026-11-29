@@ -3,9 +3,43 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
+  {%- if page.layout == "post" -%}
+    <meta name="author" content="Eduardo Nascimento de Souza Rolim">
+    <meta property="article:author" content="Eduardo Nascimento de Souza Rolim">
+  {%- endif -%}
   <link rel="stylesheet" href="{{ '/assets/css/pico.min.css' | relative_url }}">
   <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {%- feed_meta -%}
+
+  {%- if page.layout == "post" and page.cite -%}
+    <meta name="citation_title" content="{{ page.title | escape }}">
+    <meta name="citation_author" content="Rolim, Eduardo Nascimento de Souza">
+    <meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">
+    <meta name="citation_online_date" content="{{ page.date | date: '%Y/%m/%d' }}">
+    <meta name="citation_fulltext_html_url" content="{{ page.url | absolute_url }}">
+    <meta name="citation_journal_title" content="{{ site.title | escape }}">
+    <meta name="citation_language" content="{{ site.lang | default: 'pt-BR' }}">
+    {%- if page.subtitle or page.description -%}
+      <meta name="citation_abstract" content="{{ page.subtitle | default: page.description | escape }}">
+    {%- endif -%}
+  {%- elsif page.layout == "serie" and page.cite != false -%}
+    {%- assign s_meta = site.data.series[page.series_key] -%}
+    {%- assign s_title = s_meta.title | default: page.title -%}
+    {%- assign s_posts = site.posts | where: "series", s_title | sort: "date" -%}
+    {%- assign s_latest = s_posts | last -%}
+    <meta name="citation_title" content="{{ s_title | escape }}">
+    <meta name="citation_author" content="Rolim, Eduardo Nascimento de Souza">
+    {%- if s_latest -%}
+      <meta name="citation_publication_date" content="{{ s_latest.date | date: '%Y/%m/%d' }}">
+      <meta name="citation_online_date" content="{{ s_latest.date | date: '%Y/%m/%d' }}">
+    {%- endif -%}
+    <meta name="citation_fulltext_html_url" content="{{ page.url | absolute_url }}">
+    <meta name="citation_journal_title" content="{{ site.title | escape }}">
+    <meta name="citation_language" content="{{ site.lang | default: 'pt-BR' }}">
+    {%- if s_meta.description -%}
+      <meta name="citation_abstract" content="{{ s_meta.description | escape }}">
+    {%- endif -%}
+  {%- endif -%}
 
   {%- if page.math -%}
     <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">

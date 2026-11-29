@@ -35,6 +35,13 @@ layout: base
           <span class="meta-icon" aria-hidden="true">⏱️</span>
           <span>{{ read_minutes }} min de leitura</span>
         </span>
+        {%- if page.cite -%}
+        <span class="bullet-divider">•</span>
+        <a href="#post-citation" class="meta-item meta-cite-link">
+          <i class="fas fa-quote-right" aria-hidden="true"></i>
+          <span>Citar</span>
+        </a>
+        {%- endif -%}
       </div>
       {%- if page.author %}
       <div class="{% unless page.modified_date %}force-inline {% endunless %}post-authors">
@@ -87,6 +94,9 @@ layout: base
     </div>
     {%- endif -%}
     {{ content }}
+    {%- if page.cite -%}
+      {%- include citation.html -%}
+    {%- endif -%}
   </div>
 
   <div class="post-pix-box">
