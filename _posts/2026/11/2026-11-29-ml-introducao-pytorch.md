@@ -5,6 +5,7 @@ subtitle: "Montando a oficina da série Mente Latente com Docker e uv, rodando o
 author:
   - "Eduardo N. S. R."
 date: 2026-11-29 09:48:00 GMT-3
+modified_date: 2026-11-29 13:11:36 GMT-3
 ref_id: ml-introducao-pytorch
 permalink: /tutoriais/mente-latente/introducao-pytorch/
 category: Tutoriais
@@ -14,18 +15,20 @@ mermaid: true
 cite: true
 ---
 
-No capítulo anterior, percorremos oitenta anos de história do Aprendizado de Máquina, do neurônio lógico de 1943 aos modelos fundacionais contemporâneos. História dá mapa e vocabulário, mas ninguém aprende a construir redes neurais lendo linha do tempo. A partir de agora a teoria desce para a bancada: vamos montar o laboratório oficial da série, entender por que o PyTorch existe, rodar nosso primeiro código tensorial com gráfico e medir quanto tempo o nosso hardware realmente leva para fazer conta.
+No capítulo anterior, percorremos oitenta anos de história do Aprendizado de Máquina, do neurônio lógico de 1943 aos modelos fundacionais contemporâneos. História dá mapa e vocabulário, mas ninguém aprende a construir redes neurais lendo linha do tempo. A partir de agora a teoria desce para a bancada. Vamos montar o laboratório oficial da série, entender por que o PyTorch existe, rodar nosso primeiro código tensorial com gráfico e medir quanto tempo o nosso hardware realmente leva para fazer conta.
 
 > [!NOTE] Nota da Série
 > Este é o **Capítulo 01** da série **Mente Latente**, em que construímos o Aprendizado de Máquina tijolo por tijolo com PyTorch. Todo o código, notebook exploratório e testes automatizados deste post vivem na pasta `cap_01_introducao/` do [repositório oficial da série](https://github.com/vndmtrx/mente_latente).
 
-Se você ainda não leu o {% include post-ref.html ref_id="ml-historia-aprendizado-de-maquina" text="panorama histórico do Post 0" %}, vale deixar aberto em outra aba como mapa. Antes de instalar qualquer pacote, vale alinhar uma decisão prática que vai economizar horas de dor de cabeça nos próximos capítulos: como organizar código de experimento sem cair nos dois extremos clássicos de quem estuda ML. De um lado, existe o notebook gigante de oitocentas células que só funciona se você rodar a célula 14 antes da 9 e nunca mais reiniciar o kernel. Do outro, existe a tentação de escrever um mini-framework cheio de abstrações antes mesmo de entender um produto escalar. Não vamos fazer nenhum dos dois.
+Se você ainda não leu o {% include post-ref.html ref_id="ml-historia-aprendizado-de-maquina" text="panorama histórico do Post 0" %}, vale deixar aberto em outra aba como mapa.
+
+Antes de instalar qualquer pacote, precisamos resolver uma escolha prática que economiza horas de dor de cabeça nos próximos capítulos: como organizar código de experimento sem cair nos dois extremos clássicos de quem estuda ML. De um lado, existe o notebook gigante de oitocentas células que só funciona se você rodar a célula 14 antes da 9 e nunca mais reiniciar o kernel. Do outro, existe a tentação de escrever um mini-framework cheio de abstrações antes mesmo de entender um produto escalar. Não vamos fazer nenhum dos dois.
 
 {% include toc.html %}
 
 ## O que o PyTorch realmente resolve
 
-Python é uma linguagem fantástica para expressar ideias científicas rapidamente, mas tem um defeito estrutural quando o assunto é cálculo numérico intensivo: cada número em uma lista Python comum é um objeto completo na memória, com ponteiro, contador de referências e checagem dinâmica de tipo a cada volta de um laço `for`. Somar duzentos mil números em uma lista Python obriga o interpretador a fazer duzentos mil despachos dinâmicos, um por um.
+Python é uma linguagem fantástica para expressar ideias científicas sem cerimônia, mas carrega um defeito estrutural quando o assunto é cálculo numérico pesado. Cada número em uma lista Python comum é um objeto completo na memória, com ponteiro, contador de referências e checagem dinâmica de tipo a cada volta de um laço `for`. Somar duzentos mil números em uma lista obriga o interpretador a fazer duzentos mil despachos dinâmicos, um por um.
 
 É exatamente esse gargalo que o **PyTorch**[^1] resolve, apoiado por um núcleo escrito em C++, CUDA e bibliotecas otimizadas de álgebra linear (como MKL/oneDNN na CPU e cuBLAS na GPU). Quando você cria um tensor no PyTorch, os números ficam empacotados lado a lado em um bloco contíguo de memória com um tipo fixo (em geral `float32`). Uma única instrução em Python dispara um laço compilado que usa instruções vetoriais da CPU (SIMD) ou milhares de núcleos em paralelo na GPU.
 
@@ -34,19 +37,19 @@ Além do motor numérico, nosso laboratório se apoia em apenas quatro outras pe
 - **NumPy**[^2]: base numérica universal do ecossistema Python e ponte natural quando precisamos conversar com ferramentas de visualização ou dados tabulares.
 - **Matplotlib**[^3]: biblioteca de gráficos para enxergar curvas de erro, sinais, fronteiras de decisão e distribuições. Em Aprendizado de Máquina, olhar para o gráfico quase sempre revela um bug mais rápido do que olhar para mil linhas de log.
 - **JupyterLab**[^4]: nossa bancada interativa para testar hipóteses célula por célula, quebrar parâmetros e observar o resultado imediatamente.
-- **pytest**[^5]: nossa rede de segurança automatizada. Como os capítulos futuros vão importar funções escritas nos capítulos anteriores, cada módulo publicado ganha testes para garantir que um tijolo antigo nunca quebre silenciosamente.
+- **pytest**[^5]: nossa rede de segurança automatizada. Como os capítulos futuros vão importar funções escritas antes, cada módulo publicado ganha testes para garantir que uma base antiga nunca quebre sem aviso.
 
 ### Por que PyTorch e não NumPy puro, TensorFlow ou JAX
 
 Quem chega agora a uma série de Aprendizado de Máquina quase sempre traz duas perguntas legítimas: se o NumPy já resolve a lentidão dos laços Python usando C por baixo dos panos, por que precisamos do PyTorch? E, entre as bibliotecas de Deep Learning disponíveis hoje, por que escolher PyTorch em vez de TensorFlow/Keras ou JAX?
 
-A primeira resposta é direta. O NumPy é excelente para álgebra linear na CPU, mas para por aí: ele não roda em GPUs NVIDIA nem Apple Silicon e não possui motor de diferenciação automática embutido. No PyTorch, você ganha essas duas peças mantendo uma API bem parecida com a do NumPy. Muda o dispositivo para `cuda` quando o problema cresce e deixa o motor interno rastrear as derivadas necessárias para treinar redes neurais.
+Sobre o NumPy, a resposta é curta. Ele é excelente para álgebra linear na CPU, mas para por aí: não roda em GPUs NVIDIA nem Apple Silicon e não possui motor de diferenciação automática embutido. No PyTorch, você ganha essas duas peças mantendo uma API bem parecida com a do NumPy. Muda o dispositivo para `cuda` quando o problema cresce e deixa o motor interno rastrear as derivadas necessárias para treinar redes neurais.
 
 E a escolha do framework?
 
 O TensorFlow (com o Keras por cima) dominou a primeira onda industrial de Deep Learning, mas nasceu preso à ideia de montar grafos estáticos antes de executar qualquer conta, o que tornava a depuração árdua. Mesmo depois de adotar execução imediata na versão 2, o PyTorch já havia conquistado pesquisadores e engenheiros por um motivo simples: ele se comporta como Python de verdade. Você coloca um `print()` no meio do modelo, inspeciona o formato de um tensor em qualquer linha, usa `if` e `for` normais e depura com ferramentas comuns.
 
-Já o JAX é uma ferramenta fantástica, inspirada em programação funcional pura, com compilação XLA agressiva e excelente desempenho em larga escala. O preço dessa pureza funcional, porém, é uma curva inicial mais áspera: não há estado mutável implícito, o controle de sementes aleatórias exige passar chaves manualmente a cada passo e o estilo é menos intuitivo para quem está montando seus primeiros modelos do zero. Para aprender construindo tijolo por tijolo e ainda sair dominando a ferramenta padrão da indústria e da academia em 2026, o PyTorch é a escolha mais honesta.
+Já o JAX é uma ferramenta fantástica, inspirada em programação funcional pura, com compilação XLA agressiva e excelente desempenho em larga escala. O preço dessa pureza funcional, porém, é uma curva inicial mais áspera: não há estado mutável implícito e o controle de sementes aleatórias exige passar chaves manualmente a cada passo. Para quem está montando os primeiros modelos do zero e ainda quer sair dominando a ferramenta padrão da indústria e da academia em 2026, o PyTorch é a escolha mais honesta.
 
 ## A arquitetura do nosso laboratório
 
@@ -55,7 +58,7 @@ Cada capítulo da série no repositório `mente_latente` nasce como um pacote Py
 ```mermaid
 flowchart LR
     EXP["<b>1. Bancada</b><br>caderno.ipynb<br>Explorar e quebrar"]
-    MOD["<b>2. Tijolo</b><br>codigo.py<br>Funções reutilizáveis"]
+    MOD["<b>2. Módulo</b><br>codigo.py<br>Funções reutilizáveis"]
     TST["<b>3. Validação</b><br>test_cap_XX.py<br>pytest verde"]
 
     EXP --> MOD --> TST
@@ -65,7 +68,7 @@ flowchart LR
     class TST success;
 ```
 
-Repare no fluxo acima: o Jupyter serve para sujar as mãos, testar variações e visualizar gráficos. Quando entendemos o que funciona, consolidamos a lógica em `codigo.py`, travamos o comportamento esperado em `test_cap_01.py` e seguimos em frente sabendo que o próximo capítulo pode importar esse tijolo diretamente.
+Repare no fluxo acima: o Jupyter serve para sujar as mãos, testar variações e visualizar gráficos. Quando entendemos o que funciona, consolidamos a lógica em `codigo.py`, travamos o comportamento esperado em `test_cap_01.py` e seguimos em frente sabendo que o próximo capítulo pode importar esse código diretamente.
 
 ## Montando a bancada em minutos
 
@@ -100,7 +103,11 @@ docker compose up
 
 Na primeira execução, o Docker vai baixar a imagem e iniciar o servidor JupyterLab. Observe a saída do terminal: você verá uma URL parecida com `http://127.0.0.1:8888/lab?token=...`. Basta abrir esse endereço no navegador, entrar na pasta `work/cap_01_introducao/` e abrir o `caderno.ipynb` para começar a rodar os experimentos na hora (além do PyTorch, essa imagem herda do `scipy-notebook` e já traz NumPy, Pandas, SciPy, Matplotlib e Scikit-learn prontos).
 
-Vale entender dois detalhes dessa configuração antes de seguir. O primeiro é o mapeamento `.:/home/jovyan/work` na seção `volumes`: ele cria um espelho direto (*bind-mount*) da pasta do seu computador dentro do contêiner. Isso significa que o contêiner é totalmente descartável: se você derrubá-lo com `docker compose down`, nenhum notebook editado nem arquivo `.py` se perde, porque tudo continua salvo no seu disco local. O segundo é o `token` na URL do JupyterLab. Como um notebook consegue executar qualquer comando shell dentro do ambiente, o Jupyter exige essa chave aleatória por padrão para impedir que outra página aberta no seu navegador tente enviar código para a porta `8888`. Mantenha o token ativo em vez de desabilitar a autenticação por preguiça.
+Antes de seguir, vale entender dois detalhes desse compose.
+
+O primeiro é o mapeamento `.:/home/jovyan/work` na seção `volumes`: ele cria um espelho direto (*bind-mount*) da pasta do seu computador dentro do contêiner. Na prática, o contêiner vira descartável: se você derrubá-lo com `docker compose down`, nenhum caderno editado nem arquivo `.py` se perde, porque tudo continua salvo no seu disco local.
+
+O segundo detalhe é o `token` na URL do JupyterLab. Como um notebook consegue executar qualquer comando shell dentro do ambiente, o Jupyter exige essa chave aleatória por padrão para impedir que outra aba do navegador envie código para a porta `8888`. Mantenha o token ativo (por favor, não desabilite a autenticação por preguiça).
 
 Como o contêiner fica com o nome `torch`, você também pode abrir um terminal interativo dentro dele quando precisar (e, caso queira rodar a suíte `pytest` lá dentro, basta instalar o `pytest` uma vez):
 
@@ -131,7 +138,11 @@ Para boa parte dos capítulos iniciais da série (tensores, Perceptron, Regress�
 
 Se você prefere rodar fora de contêineres ou quer usar sua GPU NVIDIA localmente, adotamos o **`uv`**[^7] como gerenciador de ambiente e dependências do projeto. Ele substitui o combo lento de `python -m venv` + `pip install` por um único binário escrito em Rust que resolve e instala pacotes em poucos segundos, gerando um arquivo de trava (`uv.lock`) reproduzível.
 
-Quem já tentou configurar bibliotecas de Ciência de Dados no Linux conhece bem o motivo de não usar mais `pip install` solto. Em distribuições modernas como o Debian 13 e o Ubuntu atual, tentar instalar pacotes direto no Python do sistema bate de frente na proteção do PEP 668 (`error: externally-managed-environment`), criada para impedir que o `pip` quebre bibliotecas críticas gerenciadas pelo `apt`. Mesmo criando um `venv` manual com `requirements.txt`, surge outro problema clássico: o `requirements.txt` costuma listar apenas os pacotes principais sem travar toda a árvore de subdependências, abrindo espaço para incompatibilidades silenciosas entre versões de `numpy`, `matplotlib` e `torch` meses depois. O `conda` tentou resolver isso no passado, mas cobra o preço em instalações pesadas e resolução lenta. O par `pyproject.toml` + `uv.lock` entrega isolamento limpo, instalação rápida e a garantia real de que a sua máquina vai rodar as mesmas versões testadas aqui.
+Quem já tentou configurar bibliotecas de Ciência de Dados no Linux conhece bem o motivo de não usar mais `pip install` solto. Em distribuições modernas como o Debian 13 e o Ubuntu atual, tentar instalar pacotes direto no Python do sistema bate de frente na proteção do PEP 668 (`error: externally-managed-environment`), criada para impedir que o `pip` quebre bibliotecas críticas gerenciadas pelo `apt`.
+
+Criar um `venv` manual com `requirements.txt` também não resolve tudo.
+
+O `requirements.txt` costuma listar apenas os pacotes principais sem travar toda a árvore de subdependências, abrindo espaço para conflitos silenciosos entre versões de `numpy`, `matplotlib` e `torch` meses depois. O `conda` tentou domar esse caos no passado, mas cobra o preço em instalações pesadas e resolução lenta. O par `pyproject.toml` + `uv.lock` entrega isolamento limpo, instalação rápida e a garantia real de que a sua máquina vai rodar as mesmas versões testadas aqui.
 
 Para instalar o `uv` no Linux ou macOS:
 
@@ -200,7 +211,7 @@ print("shape:", c.shape, "| dtype:", c.dtype, "| device:", c.device)
 Rodando esse trecho no notebook (em uma máquina CPU-only), a saída aparece na hora:
 
 ```text
-c: tensor([11., 21., 31., 41.])
+c: tensor([ 11.,  41.,  91., 161.])
 shape: torch.Size([4]) | dtype: torch.float32 | device: cpu
 ```
 
@@ -235,9 +246,11 @@ Sem controle sobre isso, depurar vira um pesadelo.
 
 Você altera um parâmetro, o resultado piora um pouco e nunca sabe se a mudança foi ruim ou se deu apenas azar no sorteio daquela rodada. É para isso que serve a semente (*seed*). Computadores comuns não geram aleatoriedade verdadeira, e sim sequências pseudoaleatórias calculadas por fórmula a partir de um número inicial. Fixando `seed=42`, qualquer pessoa que rodar `gerar_sinal_ruidoso()` na própria máquina vai obter os mesmos duzentos pontos azuis da imagem abaixo.
 
-A diferença prática entre chamar o global `torch.manual_seed(42)` e criar um objeto `torch.Generator().manual_seed(42)` local é o isolamento. Alterar a semente global muda o estado aleatório do programa inteiro, criando acoplamento invisível entre funções que nem deveriam saber que a outra existe. Com um `Generator` local, nossa função se torna reproduzível e autossuficiente, o que também permite escrever testes automatizados rigorosos em `pytest` verificando igualdade exata de tensores. Vale apenas guardar uma ressalva realista para os posts futuros: mesmo com a mesma semente, cálculos pesados em CPU e em GPU podem divergir na última casa decimal por causa da ordem diferente com que somas de ponto flutuante são acumuladas em paralelo.
+A diferença prática entre chamar o global `torch.manual_seed(42)` e criar um objeto `torch.Generator().manual_seed(42)` local é o isolamento. Alterar a semente global muda o estado aleatório do programa inteiro, criando acoplamento invisível entre funções que nem deveriam saber que a outra existe. Com um `Generator` local, nossa função se torna reproduzível e autossuficiente, permitindo testes automatizados em `pytest` verificando igualdade exata de tensores.
 
-Ao passar `(x, y_limpo, y_ruidoso)` para `plotar_sinal(...)`, obtemos nosso primeiro gráfico gerado diretamente por tensores PyTorch convertidos para NumPy na hora de desenhar:
+Só vale uma ressalva para os posts futuros. Mesmo com a mesma semente, contas pesadas em CPU e GPU podem divergir na última casa decimal por causa da ordem diferente com que somas de ponto flutuante se acumulam em paralelo.
+
+Passando `(x, y_limpo, y_ruidoso)` para `plotar_sinal(...)`, sai o primeiro gráfico:
 
 ![Gráfico de uma curva senoidal vermelha contínua sobreposta por 200 pontos azuis dispersos com ruído gaussiano, gerado pelo módulo cap_01_introducao]({{ '/assets/images/posts/ml-cap-01-introducao/sinal_ruidoso.png' | relative_url }}){: .plot-invert }
 
@@ -245,7 +258,7 @@ Note que no `plotar_sinal` fazemos `x.detach().cpu().numpy()` antes de entregar 
 
 ## Nosso primeiro pytest verde
 
-Para fechar o ciclo da oficina, cada capítulo precisa provar que seu contrato básico funciona. No arquivo `cap_01_introducao/test_cap_01.py`, validamos o comportamento esperado das nossas funções: detecção de dispositivo, campos obrigatórios do resumo de ambiente, reprodutibilidade e `shape` do `gerar_sinal_ruidoso`, caso limite com `nivel_ruido=0.0`, salvamento do gráfico em disco e a estrutura do utilitário de medição de tempo.
+Para fechar o ciclo da oficina, cada capítulo precisa provar que seu contrato básico funciona. No arquivo `cap_01_introducao/test_cap_01.py`, validamos oito comportamentos essenciais: detecção de dispositivo, campos do resumo de ambiente, reprodutibilidade e `shape` do `gerar_sinal_ruidoso` (incluindo `nivel_ruido=0.0`), salvamento do gráfico em disco e estrutura do cronômetro.
 
 Rodando a suíte com `uv` (ou via `docker exec -it -w /home/jovyan/work torch pytest -v`):
 
@@ -270,7 +283,7 @@ Oito testes verdes. Com isso, o essencial do Capítulo 01 está completo: temos 
 
 ## Extra: coletando o baseline de hardware do laboratório
 
-Esta seção é opcional e não precisa ser destrinchada agora. Como vamos comparar tempos de execução em CPU e GPU ao longo dos posts futuros, deixei pronta em `cap_01_introducao/codigo.py` a função `executar_baseline_hardware()`, que já cuida de aquecimento (*warmup*) e sincronização de GPU nos bastidores (os detalhes de como GPU e memória funcionam ficam para posts futuros).
+Esta seção é opcional e não precisa ser destrinchada agora. Como vamos comparar tempos de CPU e GPU nos posts futuros, deixei pronta em `cap_01_introducao/codigo.py` a função `executar_baseline_hardware()`. Ela já cuida de aquecimento (*warmup*) e sincronização de GPU nos bastidores (os detalhes de GPU e memória ficam para mais adiante).
 
 Para medir a sua própria máquina, basta chamar duas linhas no notebook `caderno.ipynb`:
 
@@ -285,7 +298,7 @@ baseline = executar_baseline_hardware()
 > 1. **Notebook (CPU-only):** Debian GNU/Linux 13 (trixie) nativo, Intel Core i7-11390H (4 threads PyTorch), PyTorch `2.15.0+cpu`.
 > 2. **Desktop com GPU:** Windows rodando **WSL2 com Debian 13 (trixie)**, AMD Ryzen 5 5500 (6 threads PyTorch) e **NVIDIA GeForce RTX 3070 (8 GiB VRAM)**, PyTorch `2.14.1+cu126`.
 
-A tabela abaixo resume a **mediana em milissegundos** (10 repetições após 2 rodadas de aquecimento) em três cargas representativas: uma operação vetorial simples (`a * b + c` em 200.000 números) e duas multiplicações de matrizes quadradas (`matmul`, a operação central de qualquer rede neural moderna):
+A tabela abaixo mostra a **mediana em milissegundos** (10 repetições após 2 rodadas de aquecimento) em três cargas representativas. A primeira é uma operação vetorial simples (`a * b + c` em 200.000 números); as outras duas são multiplicações de matrizes quadradas (`matmul`), o motor central de qualquer rede neural moderna:
 
 | Operação | Notebook CPU (i7-11390H) | Desktop CPU (Ryzen 5 5500, WSL2) | Desktop GPU (RTX 3070, WSL2 CUDA) | GPU vs Notebook CPU |
 | :--- | ---: | ---: | ---: | ---: |
@@ -300,11 +313,13 @@ Três conclusões práticas saltam aos olhos nesses números:
 2. **GPU não faz milagre em carga minúscula:** na operação element-wise de 200k elementos, a RTX 3070 baixou de 0,060 ms para 0,041 ms (apenas ~1,5x frente à CPU da mesma máquina). Quando a conta é muito pequena, o custo fixo de disparar um kernel na placa compete com o cálculo em si.
 3. **Quando a matriz cresce, o paralelismo da GPU muda a ordem de grandeza:** numa multiplicação `2048 x 2048` (cerca de 17 bilhões de operações de ponto flutuante por chamada), o notebook leva quase um quinto de segundo (186 ms), o Ryzen 5 5500 leva 55 ms e a RTX 3070 liquida o serviço em **1,57 ms** (quase **119x mais rápida** que o notebook).
 
-Por trás desses três comportamentos existe uma diferença física simples entre como uma CPU e uma GPU são desenhadas. Uma CPU moderna lembra um pequeno time de especialistas muito rápidos: poucos núcleos (quatro, seis, oito ou dezesseis), caches enormes e circuitos sofisticados de previsão de desvio feitos para minimizar a latência de tarefas sequenciais cheias de `if` e `else`, como rodar um sistema operacional ou um navegador. Já uma GPU lembra um estádio lotado com milhares de trabalhadores mais simples (a RTX 3070 reúne 5.888 núcleos CUDA). Cada núcleo individual é menos versátil do que um núcleo de CPU, mas todos eles executam a mesma operação aritmética ao mesmo tempo sobre pedaços diferentes de uma matriz gigante. A CPU otimiza **latência** (terminar uma tarefa complexa rápido); a GPU otimiza **vazão** (esmagar bilhões de contas simples em paralelo).
+Por trás desses números existe uma diferença física simples de arquitetura. Uma CPU moderna lembra um pequeno time de especialistas muito rápidos. São poucos núcleos (quatro, seis, oito ou dezesseis), caches enormes e circuitos de previsão de desvio feitos para tarefas sequenciais cheias de `if` e `else`, como rodar um sistema operacional ou um navegador. Já uma GPU lembra um estádio lotado com milhares de trabalhadores mais simples (a RTX 3070 reúne 5.888 núcleos CUDA). Todos eles executam a mesma operação aritmética ao mesmo tempo sobre fatias diferentes de uma matriz gigante.
 
-Existe ainda um segundo fator que explica por que a GPU não ganha em tudo: memória separada. A CPU conversa direto com a RAM do computador; a GPU só consegue processar dados que já estejam na própria VRAM. Mover um tensor pequeno da RAM para a VRAM pelo barramento PCIe, disparar o kernel na placa e trazer o resultado de volta cobra um pedágio fixo de dezenas de microssegundos. Em um vetor minúsculo, você gasta mais tempo no pedágio do que na conta. Em uma multiplicação de matrizes grande (onde o volume de contas cresce com o cubo do tamanho, enquanto a memória cresce apenas com o quadrado), o pedágio vira troco de bala perto da avalanche de cálculos paralelos.
+Em resumo: a CPU otimiza **latência**; a GPU otimiza **vazão**.
 
-Guardar essa tabela aqui serve como régua de referência para os posts futuros: você já sabe que pode acompanhar confortavelmente os primeiros capítulos em CPU no Docker, e também já enxerga na prática por que a GPU vai se tornar preciosa quando os modelos crescerem.
+Existe ainda um segundo fator que explica por que a GPU não ganha em tudo: memória separada. A CPU conversa direto com a RAM do computador, enquanto a GPU só processa dados que já estejam na própria VRAM. Mover um tensor pequeno da RAM para a VRAM pelo barramento PCIe, disparar o kernel na placa e trazer o resultado de volta cobra um pedágio fixo de dezenas de microssegundos. Em um vetor minúsculo, você gasta mais tempo no pedágio do que na conta. Em uma matriz grande (onde o volume de contas cresce com o cubo do tamanho, mas a memória cresce com o quadrado), esse pedágio vira troco de bala perto da avalanche de cálculos paralelos.
+
+Guardar essa tabela aqui serve como régua de referência para os posts futuros. Você já sabe que pode acompanhar os primeiros capítulos tranquilamente em CPU no Docker, e também enxerga na prática por que a GPU fica preciosa quando os modelos crescem.
 
 ## Exercícios
 
@@ -400,7 +415,7 @@ print(M.T)    # tensor([[1, 3], [2, 4]])
 
 Antes de fechar, um pequeno *mea culpa*: talvez este nosso Hello World não tenha sido tão simples quanto prometemos lá no início. Entre Docker, `uv`, detecção de dispositivo, gráfico com ruído gaussiano, testes em `pytest` e um extra com benchmark de GPU, acabamos montando uma oficina completa logo no primeiro dia. No fim das contas, essa quebra de expectativa joga a nosso favor: quase tudo o que apareceu aqui vai voltar o tempo todo nos posts futuros.
 
-Com a bancada pronta, no próximo capítulo abrimos o capô do objeto central de toda a biblioteca: **tensores no PyTorch**, seus tipos numéricos (`float32`, `int64`), dimensões (`ndim`, `shape`) e por que a forma como você organiza números na memória dita tudo o que uma rede neural consegue fazer.
+Com a bancada pronta, no próximo capítulo abrimos o capô do objeto central da biblioteca: **tensores no PyTorch**. Vamos olhar de perto tipos numéricos (`float32`, `int64`), dimensões (`ndim`, `shape`) e por que a forma de organizar números na memória dita o que uma rede neural consegue fazer.
 
 ## Referências
 
