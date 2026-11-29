@@ -53,41 +53,64 @@ layout: base
   </h2>
 
   <div class="serie-timeline">
-    {%- for post in serie_posts -%}
-    <article class="chapter-card">
-      <div class="chapter-number">{{ forloop.index }}</div>
-      <div class="chapter-content">
-        <div class="chapter-meta">
-          <time>{{ post.date | date: date_format }}</time>
-          <span class="bullet-divider">•</span>
-          <span class="status-tag status-published">PUBLICADO</span>
-        </div>
-        <h3 class="chapter-title">
-          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-        </h3>
-        {%- if post.subtitle -%}
-          <p class="chapter-subtitle">{{ post.subtitle | escape }}</p>
+    {%- if serie_data.parts -%}
+      {%- for item in serie_data.parts -%}
+        {%- assign post = nil -%}
+        {%- if item.ref_id -%}
+          {%- assign post = site.posts | where: "ref_id", item.ref_id | first -%}
         {%- endif -%}
-      </div>
-    </article>
-    {%- endfor -%}
-
-    {%- if serie_data.future_parts -%}
-      {%- for future in serie_data.future_parts -%}
-      <article class="chapter-card chapter-pending">
-        <div class="chapter-number">{{ future.part }}</div>
-        <div class="chapter-content">
-          <div class="chapter-meta">
-            <span>Capítulo {{ future.part }}</span>
-            <span class="bullet-divider">•</span>
-            <span class="status-tag status-pending">Em breve</span>
+        {%- if post -%}
+          <article class="chapter-card">
+            <div class="chapter-number">{{ item.part | default: forloop.index }}</div>
+            <div class="chapter-content">
+              <div class="chapter-meta">
+                <time>{{ post.date | date: date_format }}</time>
+                <span class="bullet-divider">•</span>
+                <span class="status-tag status-published">PUBLICADO</span>
+              </div>
+              <h3 class="chapter-title">
+                <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+              </h3>
+              {%- if post.subtitle -%}
+                <p class="chapter-subtitle">{{ post.subtitle | escape }}</p>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- else -%}
+          <article class="chapter-card chapter-pending">
+            <div class="chapter-number">{{ item.part }}</div>
+            <div class="chapter-content">
+              <div class="chapter-meta">
+                <span>Capítulo {{ item.part }}</span>
+                <span class="bullet-divider">•</span>
+                <span class="status-tag status-pending">Em breve</span>
+              </div>
+              <h3 class="chapter-title">{{ item.title | escape }}</h3>
+              {%- if item.subtitle -%}
+                <p class="chapter-subtitle">{{ item.subtitle | escape }}</p>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for post in serie_posts -%}
+        <article class="chapter-card">
+          <div class="chapter-number">{{ forloop.index }}</div>
+          <div class="chapter-content">
+            <div class="chapter-meta">
+              <time>{{ post.date | date: date_format }}</time>
+              <span class="bullet-divider">•</span>
+              <span class="status-tag status-published">PUBLICADO</span>
+            </div>
+            <h3 class="chapter-title">
+              <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            </h3>
+            {%- if post.subtitle -%}
+              <p class="chapter-subtitle">{{ post.subtitle | escape }}</p>
+            {%- endif -%}
           </div>
-          <h3 class="chapter-title">{{ future.title | escape }}</h3>
-          {%- if future.subtitle -%}
-            <p class="chapter-subtitle">{{ future.subtitle | escape }}</p>
-          {%- endif -%}
-        </div>
-      </article>
+        </article>
       {%- endfor -%}
     {%- endif -%}
   </div>
