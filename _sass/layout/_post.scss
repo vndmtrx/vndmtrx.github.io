@@ -166,8 +166,16 @@ article code {
   color: inherit;
   word-break: break-word;
   overflow-wrap: anywhere;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+/* Hashes/tokens contínuos longos sem delimitadores em texto justificado */
+article .e-content p code.code-break-all,
+article .e-content li code.code-break-all,
+article .post-content p code.code-break-all,
+article .post-content li code.code-break-all,
+.post-excerpt p code.code-break-all {
+  word-break: break-all;
 }
 article div.highlight,
 article figure.highlight,
