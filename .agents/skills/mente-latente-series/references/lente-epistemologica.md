@@ -9,7 +9,7 @@ Regra prática: **não leia este arquivo inteiro ao escrever um capítulo**. Con
 ## Fase 1 — A Base Numérica (Tensores)
 
 - **Gancho Epistemológico (A Redução Ontológica do Mundo):** Como traduzir a realidade contínua e bagunçada (luz, som, calor) em grades discretas de números (`float32`), e como a forma de olhar para um dado (`view` vs cópia) muda o que você enxerga sem alterar a matéria na memória.
-- **Cap 02 — O Mapa Topográfico e a Planilha (Tensores e `shape`):** Um tensor não é entidade mística; é uma forma de fatiar o mundo em coordenadas. Um escalar é a temperatura agora; um vetor é a temperatura ao longo do dia; uma matriz é a temperatura de várias cidades ao longo do dia; um tensor 4D é isso tudo ao longo de vários anos.
+- **Cap 02 — O Mapa Térmico e a Planilha (Tensores e `shape`):** Um tensor não é entidade mística; é uma forma de fatiar o mundo em coordenadas. Um escalar é a temperatura agora; um vetor é a temperatura ao longo do dia; uma matriz é a temperatura de várias cidades ao longo do dia; um tensor 4D é isso tudo ao longo de vários anos.
 - **Cap 04 — Olhar a Mesma Sala por Outra Janela (`view` vs `reshape`/cópia):** Quando você usa `view()`, os móveis (os números na RAM) não saem do lugar; você só mudou o ângulo de onde está olhando. Uma cópia muda os móveis de prédio.
 
 ---
