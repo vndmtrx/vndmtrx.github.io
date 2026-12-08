@@ -27,7 +27,7 @@ Se você ainda não passou pelo laboratório inicial, vale deixar aberto em outr
 
 Muita gente trava nos primeiros estudos de Deep Learning porque o material introdutório tenta parecer sofisticado antes da hora. Começa tratando tensores como se fossem entidades geométricas saídas de um seminário de relatividade geral e despeja cinquenta métodos de biblioteca na primeira página.
 
-Antes de abrir o terminal, vale alinhar três coisas sem enrolação.
+Antes de abrir o terminal, vale deixar alguns pontos claros.
 
 Começando pelo recado para qualquer físico ou matemático irritado lendo este texto: em Aprendizado de Máquina, a palavra "tensor" funciona como apelido prático para um **array multidimensional de números**. Não existe cálculo tensorial covariante nem transformação de coordenadas aqui. É uma grade numérica organizada em eixos, ponto.
 
