@@ -80,7 +80,8 @@ mente-latente:
       ref_id: ml-introducao-pytorch
       title: "Introdução ao PyTorch, Laboratório e Hello World"
     - part: 2
-      title: "Tensores no PyTorch: Criação, shape e dtype"
+      ref_id: ml-tensores-basico
+      title: "Entendendo os Tensores antes das Redes Neurais"
     - part: 3
       title: "Indexação, Slicing e Broadcasting"
     - part: 4
