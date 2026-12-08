@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /referencias.bib
+sitemap: false
+---
+{%- assign cite_posts = site.posts | where: "cite", true -%}
+{%- for post in cite_posts -%}
+{%- include bibtex_entry.html item=post -%}
+{%- unless forloop.last %}
+
+{% endunless -%}
+{%- endfor -%}

@@ -1,0 +1,64 @@
+{%- assign entry = include.item -%}
+{%- assign entry_is_serie = include.is_serie | default: false -%}
+{%- assign abnt_months = "jan.,fev.,mar.,abr.,maio,jun.,jul.,ago.,set.,out.,nov.,dez." | split: "," -%}
+{%- if entry_is_serie -%}
+  {%- assign s_key = entry.series_key -%}
+  {%- assign s_data = site.data.series[s_key] -%}
+  {%- assign e_title = include.cite_title | default: s_data.title | default: entry.title -%}
+  {%- assign s_posts = site.posts | where: "series", e_title | sort: "date" -%}
+  {%- assign s_latest = s_posts | last -%}
+  {%- assign ref_date = s_latest.date | default: site.time -%}
+  {%- assign e_year = ref_date | date: "%Y" -%}
+  {%- assign e_month_idx = ref_date | date: "%-m" | minus: 1 -%}
+  {%- assign e_month = abnt_months[e_month_idx] -%}
+  {%- assign key_slug = s_key | default: entry.slug | replace: "-", "_" -%}
+  {%- assign e_key = "rolim" | append: e_year | append: "_trilha_" | append: key_slug -%}
+  {%- assign e_mod = nil -%}
+{%- else -%}
+  {%- assign e_title = include.cite_title | default: entry.title -%}
+  {%- assign e_year = entry.date | date: "%Y" -%}
+  {%- assign e_month_idx = entry.date | date: "%-m" | minus: 1 -%}
+  {%- assign e_month = abnt_months[e_month_idx] -%}
+  {%- assign f_slug = entry.ref_id | default: entry.slug -%}
+  {%- assign key_slug = f_slug | replace: "-", "_" -%}
+  {%- assign e_key = "rolim" | append: e_year | append: "_" | append: key_slug -%}
+  {%- assign e_mod = nil -%}
+  {%- if entry.modified_date -%}
+    {%- assign pub_ymd = entry.date | date: "%Y-%m-%d" -%}
+    {%- assign mod_ymd = entry.modified_date | date: "%Y-%m-%d" -%}
+    {%- if mod_ymd != pub_ymd -%}
+      {%- assign mod_y = entry.modified_date | date: "%Y" -%}
+      {%- assign mod_m_idx = entry.modified_date | date: "%-m" | minus: 1 -%}
+      {%- assign mod_m = abnt_months[mod_m_idx] -%}
+      {%- assign mod_d = entry.modified_date | date: "%-d" -%}
+      {%- assign e_mod = mod_d | append: " " | append: mod_m | append: " " | append: mod_y -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign now_y = site.time | date: "%Y" -%}
+{%- assign now_m_idx = site.time | date: "%-m" | minus: 1 -%}
+{%- assign now_m = abnt_months[now_m_idx] -%}
+{%- assign now_d = site.time | date: "%-d" -%}
+{%- assign e_access = now_d | append: " " | append: now_m | append: " " | append: now_y -%}
+{%- assign e_url = entry.url | absolute_url -%}
+{%- assign ob = '{' | append: '{' -%}
+{%- assign cb = '}' | append: '}' -%}
+@misc{ {{- e_key -}},
+  author        = {Rolim, Eduardo Nascimento de Souza},
+  title         = {{ ob }}{{ e_title }}{{ cb }},
+{%- if entry_is_serie %}
+  howpublished  = {Vndmtrx --- Série de Tutoriais},
+{%- else %}
+  howpublished  = {Vndmtrx},
+{%- endif -%}
+{%- if entry.series %}
+  series        = { {{- entry.series -}} },
+{%- endif %}
+  year          = { {{- e_year -}} },
+  month         = { {{- e_month -}} },
+{%- if e_mod %}
+  note          = {Atualizado em: {{ e_mod }}},
+{%- endif %}
+  url           = { {{- e_url -}} },
+  urlaccessdate = { {{- e_access -}} }
+}

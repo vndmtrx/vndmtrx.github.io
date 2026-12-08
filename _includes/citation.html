@@ -72,25 +72,8 @@
         <span>Baixar .bib</span>
       </button>
     </div>
-    <pre class="citation-pre"><code id="citation-bibtex-code">@misc{ {{- bib_key -}},
-  author        = {Rolim, Eduardo Nascimento de Souza},
-  title         = &#123;&#123;{{ cite_title | escape }}&#125;&#125;,
-{%- if is_serie %}
-  howpublished  = {Vndmtrx --- Série de Tutoriais},
-{%- else %}
-  howpublished  = {Vndmtrx},
-{%- endif -%}
-{%- if page.series %}
-  series        = { {{- page.series -}} },
-{%- endif %}
-  year          = { {{- cite_year -}} },
-  month         = { {{- cite_month -}} },
-{%- if mod_abnt %}
-  note          = {Atualizado em: {{ mod_abnt }}},
-{%- endif %}
-  url           = { {{- cite_url -}} },
-  urlaccessdate = { {{- fallback_access -}} }
-}</code></pre>
+    {%- capture bibtex_raw -%}{%- include bibtex_entry.html item=page is_serie=is_serie cite_title=cite_title -%}{%- endcapture -%}
+    <pre class="citation-pre"><code id="citation-bibtex-code">{{ bibtex_raw | strip | escape }}</code></pre>
   </div>
 </section>
 
