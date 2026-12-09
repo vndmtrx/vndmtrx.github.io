@@ -8,7 +8,7 @@ date: 2026-10-14 20:00:00 GMT-3
 ref_id: k8sbox-pki-teoria
 permalink: /tutoriais/k8sbox/pki-teoria/
 category: Tutoriais
-tags: [Kubernetes, PKI, Seguranca, Criptografia, Devops]
+tags: [Kubernetes, PKI, Segurança, Criptografia, Devops, draft]
 series: Kubernetes in a Box
 published: false
 mermaid: true

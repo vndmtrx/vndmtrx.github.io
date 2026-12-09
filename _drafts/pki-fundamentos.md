@@ -8,7 +8,7 @@ date: 2026-10-24 10:00:00 GMT-3
 ref_id: pki-fundamentos
 permalink: /tutoriais/criptografia/pki-fundamentos/
 category: Tutoriais
-tags: [Criptografia, Segurança, PKI, OpenSSL]
+tags: [Criptografia, Segurança, PKI, OpenSSL, draft]
 series: Criptografia na Prática
 mermaid: true
 published: false

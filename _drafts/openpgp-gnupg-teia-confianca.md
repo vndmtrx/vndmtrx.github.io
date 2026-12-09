@@ -8,7 +8,7 @@ date: 2026-12-19 10:00:00 GMT-3
 ref_id: openpgp-gnupg-teia-confianca
 permalink: /tutoriais/criptografia/openpgp-gnupg-teia-confianca/
 category: Tutoriais
-tags: [Criptografia, Segurança, OpenPGP, GnuPG, Linux]
+tags: [Criptografia, Segurança, OpenPGP, GnuPG, Linux, draft]
 series: Criptografia na Prática
 mermaid: true
 published: false

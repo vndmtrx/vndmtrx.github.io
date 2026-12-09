@@ -8,7 +8,7 @@ date: 2026-11-21 10:00:00 GMT-3
 ref_id: pki-operacao
 permalink: /tutoriais/criptografia/pki-operacao/
 category: Tutoriais
-tags: [Criptografia, Segurança, PKI, OpenSSL]
+tags: [Criptografia, Segurança, PKI, OpenSSL, draft]
 series: Criptografia na Prática
 mermaid: true
 published: false

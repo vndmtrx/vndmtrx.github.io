@@ -7,7 +7,7 @@ author:
 date: 2026-10-16 14:45:00 GMT-3
 ref_id: ansible-debian-desktop
 permalink: /posts/ansible-debian-desktop/
-tags: [Linux, Debian, Ansible, DevOps]
+tags: [Linux, Debian, Ansible, DevOps, draft]
 category: Tutoriais
 cite: true
 ---

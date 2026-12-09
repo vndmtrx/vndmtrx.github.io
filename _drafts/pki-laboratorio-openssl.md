@@ -8,7 +8,7 @@ date: 2026-11-07 10:00:00 GMT-3
 ref_id: pki-laboratorio-openssl
 permalink: /tutoriais/criptografia/pki-laboratorio-openssl/
 category: Tutoriais
-tags: [Criptografia, Segurança, OpenSSL, Linux]
+tags: [Criptografia, Segurança, OpenSSL, Linux, draft]
 series: Criptografia na Prática
 mermaid: true
 published: false

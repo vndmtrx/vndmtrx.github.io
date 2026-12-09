@@ -8,7 +8,7 @@ date: 2026-12-05 10:00:00 GMT-3
 ref_id: pki-automacao-cfssl
 permalink: /tutoriais/criptografia/pki-automacao-cfssl/
 category: Tutoriais
-tags: [Criptografia, Segurança, PKI, CFSSL]
+tags: [Criptografia, Segurança, PKI, CFSSL, draft]
 series: Criptografia na Prática
 mermaid: true
 published: false

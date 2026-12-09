@@ -8,7 +8,7 @@ date: 2026-10-18 20:00:00 GMT-3
 ref_id: k8sbox-pki-implementacao
 permalink: /tutoriais/k8sbox/pki-implementacao/
 category: Tutoriais
-tags: [Kubernetes, Ansible, PKI, Seguranca, Linux]
+tags: [Kubernetes, Ansible, PKI, Segurança, Linux, draft]
 series: Kubernetes in a Box
 published: false
 mermaid: true

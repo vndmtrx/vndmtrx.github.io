@@ -1,0 +1,45 @@
+@startuml
+title BGP-in-a-Box: Topologia Completa (eBGP + iBGP Simétrico + IXP RS + Segurança)
+
+skinparam shadowing false
+skinparam defaultTextAlignment center
+left to right direction
+
+rectangle "**IXP Route Server (AS 65099)**\nrs-ix [**BIRD**] | OVS: br-ix (QoS: 1 Mbps)\n192.0.2.0/24 (Sem prepending de ASN)" as IX #FDEDEC
+
+package "Internet Simulada — Range Geral: 198.18.0.0/15 (P2P: 198.19.0.0/24)" #FFFDF5 {
+  rectangle "**AS 1 (65001)**\nRange: 198.18.1.0/24\nrtr-1a [**FRR**] ⇄ **iBGP** ⇄ rtr-1b [**FRR**]\n(next-hop-self | GW: 198.18.1.1)" as AS1 #D6EAF8
+
+  rectangle "**AS 4 (65004)**\nRange: 198.18.4.0/24\nrtr-4 [**FRR**]\nID: 198.18.4.1" as AS4 #FDEBD0
+  rectangle "**AS 3 (65003)**\nRange: 198.18.3.0/24\nrtr-3 [**BIRD**]\nID: 198.18.3.1" as AS3 #FDEBD0
+
+  rectangle "**AS 2 (65002)**\nRange: 198.18.2.0/24\nrtr-2a [**BIRD**] ⇄ **iBGP** ⇄ rtr-2b [**BIRD**]\n(next-hop-self | GW: 198.18.2.1)" as AS2 #D1F2EB
+}
+
+rectangle "**Rede A (LAN 1)**\n198.18.1.0/24\nOVS: br-lan-a\npc-a1 (.11) | pc-a2 (.12)" as RedeA #EBF5FB
+rectangle "**AS 5 — Atacante (65432)**\nExaBGP / BIRD\nTesta Hijack (198.18.1.0/24)\ne Bogon (192.168.0.0/16)" as AS5 #FADBD8
+rectangle "**Rede B (LAN 2)**\n198.18.2.0/24\nOVS: br-lan-b\npc-b1 (.11) | pc-b2 (.12)" as RedeB #E8F8F5
+
+' Trânsito principal (1a/2a -> AS4 | 1b/2b -> AS3)
+AS1 -- AS4 : "VLAN 14 (rtr-1a)\n198.19.0.2/31"
+AS1 -- AS3 : "VLAN 13 (rtr-1b)\n198.19.0.0/31"
+AS4 - AS3 : "VLAN 34\n198.19.0.4/31"
+AS4 -- AS2 : "VLAN 24 (rtr-2a)\n198.19.0.8/31"
+AS3 -- AS2 : "VLAN 23 (rtr-2b)\n198.19.0.6/31"
+
+' Backup via IXP Route Server
+AS1 .. IX : "192.0.2.1/24\n(rtr-1a - Backup)"
+IX .. AS2 : "192.0.2.2/24\n(rtr-2a - Backup)"
+
+' Alinhamento (LANs + Atacante)
+AS1 -left- RedeA
+AS3 -down- AS5 : "VLAN 35\n198.19.0.10/31"
+AS2 -left- RedeB
+
+legend bottom
+  **Host KVM / Libvirt:** 11 VMs Debian Trixie (rtr-1a, rtr-1b, rtr-2a, rtr-2b, rtr-3, rtr-4, rs-ix, as5-atk, pc-a1/a2, pc-b1/b2)
+  **iBGP Simétrico:** AS 1 (FRR) e AS 2 (BIRD) trocam rotas internas entre seus dois roteadores de borda (next-hop-self)
+  **Interoperabilidade:** **FRR** (rtr-1a, rtr-1b, rtr-4) | **BIRD** (rtr-2a, rtr-2b, rtr-3, rs-ix) | **ExaBGP** (AS 5)
+  **Segurança / Filtros:** AS 3 bloqueia anúncios não autorizados e *bogons* vindos do AS 5
+end legend
+@enduml
