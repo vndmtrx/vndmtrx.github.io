@@ -48,19 +48,30 @@ Então pensa assim: imagine que decidimos expandir nossa bancada meteorológica 
 
 Em uma amostra de dez medições, esse desperdício passa batido. Com cem mil leituras distintas, a fatura aparece na hora.
 
-Na função `comparar_memoria_1d()` do nosso módulo `cap_02_tensores_basico`, medimos esse cenário com cem mil valores diferentes (`[float(i) for i in range(100_000)]`) somados via `sys.getsizeof()`[^7] e deduplicação por `id()`. Esse cuidado importa: se testássemos `[0.0] * 100_000`, o Python apontaria todas as cem mil posições da lista para o mesmíssimo objeto `0.0` na memória e mascararia o custo verdadeiro de um conjunto de dados real.
-
-O que estamos vendo aqui é o uso direto do nosso módulo de apoio: funções como `comparar_memoria_1d()` moram em `cap_02_tensores_basico/codigo.py` dentro do repositório da série (o `caderno.ipynb` já ajusta o caminho na primeira célula, então rodar esse trecho solto fora do repositório clonado daria `ModuleNotFoundError`).
+Vamos medir esse cenário direto no terminal com cem mil valores diferentes (`[float(i) for i in range(100_000)]`), somando os bytes da lista via `sys.getsizeof()`[^7] e comparando com o tamanho do buffer no NumPy (`.nbytes`) e no PyTorch (`.element_size() * .numel()`). Criar cem mil floats distintos importa: se testássemos `[0.0] * 100_000`, o Python apontaria todas as cem mil posições da lista para o mesmíssimo objeto `0.0` na memória e mascararia o custo verdadeiro de um conjunto de dados real.
 
 ```python
-from cap_02_tensores_basico import comparar_memoria_1d
+import sys
+import numpy as np
+import torch
 
-mem = comparar_memoria_1d(100_000)
-print(f"Lista Python  : {mem['bytes_lista_python']:,} bytes")
-print(f"NumPy float32 : {mem['bytes_numpy_float32']:,} bytes")
-print(f"PyTorch f32   : {mem['bytes_tensor_float32']:,} bytes")
-print(f"Razão Lista/PT: {mem['fator_lista_vs_tensor']:.2f}x")
+n = 100_000
+lista = [float(i) for i in range(n)]
+bytes_lista = sys.getsizeof(lista) + sum(sys.getsizeof(x) for x in lista)
+
+arr_np = np.arange(n, dtype=np.float32)
+t_pt = torch.arange(n, dtype=torch.float32)
+
+bytes_np = arr_np.nbytes
+bytes_pt = t_pt.element_size() * t_pt.numel()
+
+print(f"Lista Python  : {bytes_lista:,} bytes")
+print(f"NumPy float32 : {bytes_np:,} bytes")
+print(f"PyTorch f32   : {bytes_pt:,} bytes")
+print(f"Razão Lista/PT: {bytes_lista / bytes_pt:.2f}x")
 ```
+
+No repositório da série (`cap_02_tensores_basico/codigo.py`), essa medição está encapsulada na função `comparar_memoria_1d()`, já fazendo deduplicação de objetos por `id()` para os testes automatizados.
 
 Rodando no laboratório, a diferença aparece em números redondos:
 
@@ -71,7 +82,7 @@ PyTorch f32   : 400,000 bytes
 Razão Lista/PT: 8.00x
 ```
 
-Três milhões e duzentos mil bytes contra quatrocentos mil. Cada `float` solto na lista consome 24 bytes de objeto mais 8 bytes de ponteiro na estrutura da lista (cerca de 32 bytes por leitura), enquanto o `np.ndarray` e o `torch.Tensor` em `float32` empacotam os mesmos cem mil números lado a lado em 4 bytes cada. Note também que `element_size() * nelement()` mede o bloco contíguo de dados numéricos; existe ainda um pequeno cabeçalho fixo do objeto Python/PyTorch em volta desse bloco, irrelevante quando falamos de milhares ou milhões de parâmetros.
+Três milhões e duzentos mil bytes contra quatrocentos mil. Cada `float` solto na lista consome 24 bytes de objeto mais 8 bytes de ponteiro na estrutura da lista (cerca de 32 bytes por leitura), enquanto o `np.ndarray` e o `torch.Tensor` em `float32` empacotam os mesmos cem mil números lado a lado em 4 bytes cada. Note também que `element_size() * numel()` mede o bloco contíguo de dados numéricos; existe ainda um pequeno cabeçalho fixo do objeto Python/PyTorch em volta desse bloco, irrelevante quando falamos de milhares ou milhões de parâmetros.
 
 ### A ponte zero-copy quando os dados vêm do NumPy
 
@@ -102,7 +113,7 @@ Tensor ligado   : tensor([20., 40., 60.])
 Tensor clonado  : tensor([10., 20., 30.])
 ```
 
-Mexemos apenas na variável `arr_np`, e `t_compartilhado` mudou junto. Não foi mágica nem cópia automática: os dois são duas janelas diferentes apontando para a mesma gaveta de memória RAM. Já `t_isolado` ganhou um bloco próprio graças ao `.clone()` e permaneceu intacto.
+Mexemos apenas na variável `arr_np`, e `t_compartilhado` mudou junto. Não foi mágica nem cópia automática: os dois são duas janelas diferentes apontando para a mesma gaveta de memória RAM. Já `t_isolado` ganhou um bloco próprio graças ao `.clone()` e permaneceu intacto. No módulo `cap_02_tensores_basico/codigo.py`, essa criação pareada fica representada pela função `criar_ponte_numpy()`.
 
 > [!CAUTION] Memória compartilhada não avisa antes de sobrescrever
 > A ponte via `torch.from_numpy()` e `.numpy()` só evita cópias na **CPU** (enviar dados para GPU sempre aloca memória separada na placa de vídeo). Na CPU, qualquer mutação no lugar, como `arr_np *= 2.0`, altera o tensor sem aviso. Repare também na diferença de atribuição: escrever `arr_np = arr_np * 2.0` cria um array novo em outro endereço e quebra o vínculo, enquanto `arr_np *= 2.0` escreve por cima da mesma gaveta. Na dúvida, chame `.clone()` na hora.
@@ -135,21 +146,21 @@ flowchart TD
     class D4 success;
 ```
 
-Olhe o que aconteceu de verdade no dia 13 de julho de 2026 antes mesmo de rodarmos qualquer função: em pleno inverno, Curitiba amanheceu gelada a `5.5 °C` e não passou de `15.3 °C` à tarde; Uberlândia manteve aquele meio-termo seco de `16.1 °C` a `24.1 °C`; enquanto Palmas atravessou o dia quente, indo de `22.0 °C` até `36.2 °C`. Quando carregamos `criar_grade_temperaturas()` a partir do JSON e inspecionamos cada nível com `descrever_tensor()`, enxergamos exatamente como o PyTorch empacota essa história em memória:
+Para ver essa escada saindo do papel e indo para a RAM, carregamos os dados reais das três estações com `criar_grade_temperaturas()` e inspecionamos diretamente `.shape`, `.ndim`, `.numel()` e `.element_size()` em cada nível:
 
 ```python
-from cap_02_tensores_basico import criar_grade_temperaturas, descrever_tensor
+from cap_02_tensores_basico import criar_grade_temperaturas
 
 grade = criar_grade_temperaturas()
 for nome, t in grade.items():
-    info = descrever_tensor(t)
+    bytes_totais = t.element_size() * t.numel()
     print(
-        f"{nome:>10} -> shape={str(info['shape']):<14} "
-        f"ndim={info['ndim']} numel={info['numel']:<4} bytes={info['bytes_totais']}"
+        f"{nome:>10} -> shape={str(tuple(t.shape)):<14} "
+        f"ndim={t.ndim} numel={t.numel():<4} bytes={bytes_totais}"
     )
 ```
 
-O que estamos fazendo aqui: `criar_grade_temperaturas()` lê o arquivo `dados_inmet_2026.json` do nosso pacote e devolve um dicionário com cinco recortes prontos (`escalar_0d` até `mes_4d`). Logo abaixo, o laço `for` percorre cada tensor e chama `descrever_tensor()`, outra função auxiliar que escrevemos no módulo para extrair `shape`, `ndim`, quantidade de elementos e bytes ocupados sem repetir `print` cinco vezes.
+O que estamos fazendo aqui: `criar_grade_temperaturas()` mora em `cap_02_tensores_basico/codigo.py` (o `caderno.ipynb` já ajusta o caminho de importação na primeira célula, então rodar esse trecho solto fora do repositório clonado daria `ModuleNotFoundError`), lê o arquivo `dados_inmet_2026.json` e devolve os cinco recortes prontos (`escalar_0d` até `mes_4d`). No código do repositório, essa inspeção de atributos também está agrupada na função auxiliar `descrever_tensor()` para reuso nos testes e nos próximos capítulos.
 
 Confira os números que saem do arquivo real:
 
@@ -169,7 +180,7 @@ Transformando a matriz `cidades_2d` de formato `(3, 24)` em imagem com `plotar_m
 
 ![Mapa de temperaturas 2D do INMET em 13 de julho de 2026 mostrando Curitiba, Uberlândia e Palmas ao longo de 24 horas]({{ '/assets/images/posts/ml-cap-02-tensores-basico/mapa_temperaturas_2d.png' | relative_url }}){: .plot-invert }
 
-Cada linha na horizontal corresponde ao eixo das cidades (Curitiba fria em azul no topo, Uberlândia amena no meio e Palmas vermelha embaixo); cada coluna na vertical registra a hora do dia no relógio de Brasília. Essa grade azul-e-vermelha vai servir de cobaia já já quando esmagarmos suas linhas e colunas por eixo.
+Cada linha na horizontal corresponde ao eixo das cidades: Curitiba fria em azul no topo (oscilando entre `5.5 °C` e `15.3 °C` naquele 13 de julho de inverno), Uberlândia amena no meio (`16.1 °C` a `24.1 °C`) e Palmas vermelha embaixo (`22.0 °C` a `36.2 °C`); cada coluna na vertical registra a hora do dia no relógio de Brasília. Essa grade azul-e-vermelha vai servir de cobaia já já quando esmagarmos suas linhas e colunas por eixo.
 
 ## Criando tensores do zero para testar a bancada
 
@@ -190,20 +201,33 @@ gerador = torch.Generator().manual_seed(42)
 
 zeros = torch.zeros((2, 3))
 uns = torch.ones((2, 3))
-aleatorio = torch.randn((2, 3), generator=gerador)
-molde = torch.zeros_like(aleatorio)
+uniforme = torch.rand((2, 3), generator=gerador)
+normal = torch.randn((2, 3), generator=gerador)
+molde = torch.zeros_like(normal)
 
-print("aleatorio:\n", aleatorio)
-print("molde zeros_like:\n", molde)
+print("zeros:\n", zeros)
+print("uns:\n", uns)
+print("uniforme (rand):\n", uniforme)
+print("normal (randn):\n", normal)
+print("molde (zeros_like):\n", molde)
 ```
 
-O `torch.zeros_like(aleatorio)` fecha o núcleo essencial: em vez de redigitar à mão o formato `(2, 3)`, o `dtype` e o dispositivo de `aleatorio`, você pede um tensor de zeros seguindo o mesmo molde. O mesmo vale para `ones_like` e `randn_like`.
+O `torch.zeros_like(normal)` fecha o núcleo essencial: em vez de redigitar à mão o formato `(2, 3)`, o `dtype` e o dispositivo de `normal`, você pede um tensor de zeros seguindo o mesmo molde. O mesmo vale para `ones_like` e `randn_like`.
 
 ```text
-aleatorio:
- tensor([[ 0.3367,  0.1288,  0.2345],
-        [ 0.2303, -1.1229, -0.1863]])
-molde zeros_like:
+zeros:
+ tensor([[0., 0., 0.],
+        [0., 0., 0.]])
+uns:
+ tensor([[1., 1., 1.],
+        [1., 1., 1.]])
+uniforme (rand):
+ tensor([[0.8823, 0.9150, 0.3829],
+        [0.9593, 0.3904, 0.6009]])
+normal (randn):
+ tensor([[ 1.1561,  0.3965, -2.4661],
+        [ 0.3623,  0.3765, -0.1808]])
+molde (zeros_like):
  tensor([[0., 0., 0.],
         [0., 0., 0.]])
 ```
@@ -249,7 +273,7 @@ print(medicoes.mean(), medicoes_convertidas.mean())
 # tensor(20.) tensor(20.)
 ```
 
-Outro erro comum aparece na ponte com o NumPy. Por padrão, `np.array([[1.0, 2.0]])` cria números em `float64` (8 bytes cada, padrão histórico da computação científica), enquanto tensores decimais do PyTorch, como `torch.ones((2, 1))`, nascem em `torch.float32` (4 bytes). Se convertermos esse array direto com `torch.from_numpy(...)`, o tensor mantém o `float64` original e dispara erro ao operar com pesos em `float32`:
+Outro erro comum aparece na ponte com o NumPy. Por padrão, `np.array([[1.0, 2.0]])` cria números em `float64` (8 bytes cada, padrão histórico da computação científica), enquanto tensores decimais do PyTorch, como `torch.ones((2, 1))`, nascem em `torch.float32` (4 bytes). Se convertermos esse array direto com `torch.from_numpy(...)`, o tensor mantém o `float64` original e dispara erro ao entrar em uma multiplicação matricial com pesos em `float32` (usando o operador `@`, que abriremos em detalhe na próxima seção):
 
 ```python
 import numpy as np
@@ -304,18 +328,18 @@ Existe outra distinção que salva horas de depuração futura quando começarmo
 Para enxergar a mecânica antes dos números, imagine duas matrizes `2 x 2` genéricas `[[a, b], [c, d]]` e `[[x, y], [z, w]]`. Com `*`, cada posição multiplica direto a sua vizinha na mesma coordenada (`[[a*x, b*y], [c*z, d*w]]`). Com `@`, cada linha da primeira matriz combina com cada coluna da segunda somando os produtos (`[[a*x + b*z, a*y + b*w], [c*x + d*z, c*y + d*w]]`). Agora veja isso rodando em código:
 
 ```python
-a = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
-b = torch.tensor([[2.0, 0.0], [1.0, 2.0]])
+m1 = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+m2 = torch.tensor([[2.0, 0.0], [1.0, 2.0]])
 
-print("a * b (elemento a elemento):\n", a * b)
-print("a @ b (produto matricial):\n", a @ b)
+print("m1 * m2 (elemento a elemento):\n", m1 * m2)
+print("m1 @ m2 (produto matricial):\n", m1 @ m2)
 ```
 
 ```text
-a * b (elemento a elemento):
+m1 * m2 (elemento a elemento):
  tensor([[2., 0.],
         [3., 8.]])
-a @ b (produto matricial):
+m1 @ m2 (produto matricial):
  tensor([[ 4.,  4.],
         [10.,  8.]])
 ```
@@ -333,15 +357,18 @@ A maior confusão costuma aparecer na hora de escolher entre `dim=0` e `dim=1`. 
 Em vez de decorar frases como "reduzir ao longo das linhas", use o **truque da tesoura no `shape`**: o número passado em `dim=` indica qual posição do `shape` a tesoura vai cortar fora.
 
 ```python
-from cap_02_tensores_basico import resumir_temperaturas_por_eixo
+cidades = grade["cidades_2d"]  # shape (3, 24), vindo de criar_grade_temperaturas()
 
-resumo = resumir_temperaturas_por_eixo(grade["cidades_2d"])
-print("Média geral (0D)       :", round(resumo["media_geral"].item(), 2))
-print("Média por cidade (d=1) :", resumo["media_por_cidade"].shape, resumo["media_por_cidade"])
-print("Média por hora (d=0)   :", resumo["media_por_hora"].shape)
+media_geral = cidades.mean()
+media_por_cidade = cidades.mean(dim=1)
+media_por_hora = cidades.mean(dim=0)
+
+print("Média geral (0D)       :", round(media_geral.item(), 2))
+print("Média por cidade (d=1) :", media_por_cidade.shape, media_por_cidade)
+print("Média por hora (d=0)   :", media_por_hora.shape)
 ```
 
-O que estamos vendo aqui: `resumir_temperaturas_por_eixo()` (também do nosso módulo `cap_02_tensores_basico`) apenas agrupa em um dicionário as três chamadas de `.mean()` sobre `cidades_2d`: global (0D), `dim=1` e `dim=0`.
+No módulo `cap_02_tensores_basico`, a função `resumir_temperaturas_por_eixo()` encapsula exatamente essas três chamadas (`.mean()`, `.mean(dim=1)` e `.mean(dim=0)`) para alimentar o gráfico e os testes automatizados.
 
 Veja o resultado real do dia 13 de julho de 2026:
 
@@ -533,7 +560,7 @@ print("Sem dtype explícito:", torch.from_numpy(amostras_padrao).dtype)  # torch
 
 **6. Orçamento de memória de um lote 4D de imagens RGB**
 
-Um lote de visão computacional costuma ter formato `(batch, canais, altura, largura)`. Crie três tensores zerados de formato `(32, 3, 64, 64)` (32 imagens RGB de 64 por 64 pixels) nos tipos `torch.float16`, `torch.float32` e `torch.float64`. Imprima `ndim`, `numel()` e os bytes totais do buffer (`element_size() * nelement()`) para cada um e confira a proporção entre os três.
+Um lote de visão computacional costuma ter formato `(batch, canais, altura, largura)`. Crie três tensores zerados de formato `(32, 3, 64, 64)` (32 imagens RGB de 64 por 64 pixels) nos tipos `torch.float16`, `torch.float32` e `torch.float64`. Imprima `ndim`, `numel()` e os bytes totais do buffer (`element_size() * numel()`) para cada um e confira a proporção entre os três.
 
 <details markdown="1">
 <summary>Ver resposta</summary>
@@ -546,7 +573,7 @@ lote_f32 = torch.zeros((32, 3, 64, 64), dtype=torch.float32)
 lote_f64 = torch.zeros((32, 3, 64, 64), dtype=torch.float64)
 
 for nome, lote in [("float16", lote_f16), ("float32", lote_f32), ("float64", lote_f64)]:
-    bytes_totais = lote.element_size() * lote.nelement()
+    bytes_totais = lote.element_size() * lote.numel()
     print(f"{nome} -> ndim={lote.ndim}, numel={lote.numel():,}, bytes={bytes_totais:,}")
 ```
 
