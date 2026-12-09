@@ -134,3 +134,10 @@ html[data-theme="dark"] .highlight {
   .lineno, .gl { color: v.$theme-dark-muted; } // Line Number
   .hll   { background-color: rgba(v.$theme-dark-yellow, 0.12); } // Marked-lines
 }
+
+/* Neutraliza falsos positivos (.err) do lexer Lean 3 do Rouge em blocos Lean 4 */
+.language-lean .highlight .err,
+html[data-theme="dark"] .language-lean .highlight .err {
+  color: inherit;
+  background-color: transparent;
+}

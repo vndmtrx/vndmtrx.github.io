@@ -7,18 +7,25 @@ pre.has-copy-btn {
   position: relative;
 }
 
-div.highlighter-rouge:hover button.code-copy-btn,
-div.highlighter-rouge:focus-within button.code-copy-btn,
-pre.has-copy-btn:hover button.code-copy-btn,
-pre.has-copy-btn:focus-within button.code-copy-btn {
+div.highlighter-rouge:hover .code-actions button,
+div.highlighter-rouge:focus-within .code-actions button,
+pre.has-copy-btn:hover .code-actions button,
+pre.has-copy-btn:focus-within .code-actions button {
   opacity: 1;
 }
 
-button.code-copy-btn {
+.code-actions {
   position: absolute;
   top: 0.45rem;
   right: 0.45rem;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+button.code-copy-btn,
+button.code-download-btn {
 
   display: inline-flex;
   align-items: center;
@@ -70,7 +77,7 @@ button.code-copy-btn {
   &:hover,
   &:focus-visible,
   &:active {
-    padding: 0.28rem 0.55rem;
+    padding: 0.35rem 0.55rem;
     color: var(--pico-primary-inverse);
     background-color: var(--pico-primary);
     border-color: var(--pico-primary);
@@ -90,7 +97,7 @@ button.code-copy-btn {
   &.is-copied:focus,
   &.is-copied:focus-visible,
   &.is-copied:active {
-    padding: 0.28rem 0.55rem;
+    padding: 0.35rem 0.55rem;
     color: var(--accent-green);
     background-color: var(--pico-card-background-color);
     border-color: var(--accent-green);
@@ -105,8 +112,18 @@ button.code-copy-btn {
   }
 }
 
+button.code-download-btn {
+  &:hover,
+  &:focus-visible,
+  &:active {
+    background-color: var(--accent-purple);
+    border-color: var(--accent-purple);
+  }
+}
+
 @media (hover: none) {
-  button.code-copy-btn {
+  button.code-copy-btn,
+  button.code-download-btn {
     opacity: 0.85;
   }
 }
