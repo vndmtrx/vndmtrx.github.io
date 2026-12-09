@@ -1,7 +1,24 @@
 {%- assign date_format = site.blog.date_format | default: "%d/%m/%Y às %H:%M" -%}
+{%- assign now_ts = site.time | date: "%s" | plus: 0 -%}
 {%- for post in include.posts -%}
+{%- assign post_ts = post.date | date: "%s" | plus: 0 -%}
+{%- assign status_label = nil -%}
+{%- assign status_class = nil -%}
+{%- if post.draft or post.path contains "_drafts/" -%}
+  {%- assign status_label = "RASCUNHO" -%}
+  {%- assign status_class = "status-draft" -%}
+{%- elsif post.published == false -%}
+  {%- assign status_label = "NÃO PUBLICADO" -%}
+  {%- assign status_class = "status-unpublished" -%}
+{%- elsif post_ts > now_ts -%}
+  {%- assign status_label = "FUTURO" -%}
+  {%- assign status_class = "status-future" -%}
+{%- endif -%}
 <article>
   <span class="post-meta">{{ post.date | date: date_format }}</span>
+  {%- if status_label -%}
+    <span class="post-status-badge {{ status_class }}">{{ status_label }}</span>
+  {%- endif -%}
   <h3 class="post-list-title">
     <a href="{{ post.url | relative_url }}">
       {{ post.title | escape }}

@@ -39,7 +39,6 @@
     background-color: rgba(v.$theme-light-orange, 0.16) !important;
     border-color: var(--accent-orange, v.$theme-light-orange) !important;
     color: color.scale(v.$theme-light-orange, $lightness: -15%) !important;
-    transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(v.$theme-light-orange, 0.15);
   }
 }
@@ -72,7 +71,6 @@ html[data-theme="dark"] .category-pill {
     background-color: rgba(128, 128, 128, 0.16) !important;
     border-color: var(--pico-primary) !important;
     color: var(--pico-primary-hover) !important;
-    transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   }
 }

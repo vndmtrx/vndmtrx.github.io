@@ -1,0 +1,190 @@
+<!-- Modal de Busca -->
+<div id="search-modal" class="search-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+  <div class="search-modal-card">
+    <div class="search-modal-header">
+      <div class="search-input-wrap">
+        <svg class="search-input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Buscar posts por título, tag ou resumo..." autocomplete="off" aria-label="Buscar posts" />
+      </div>
+      <button type="button" class="search-modal-close" onclick="closeSearchModal()" aria-label="Fechar busca">&times;</button>
+    </div>
+    <div id="search-results" class="search-results">
+      <p class="search-hint">Digite para buscar nos posts do blog. Atalho: <kbd>Ctrl</kbd> + <kbd>K</kbd></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var indexData = null;
+    var isLoading = false;
+    var modal = document.getElementById('search-modal');
+    var input = document.getElementById('search-input');
+    var resultsEl = document.getElementById('search-results');
+    var activeIndex = -1;
+
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadIndex() {
+      if (indexData !== null || isLoading) return Promise.resolve(indexData);
+      isLoading = true;
+      return fetch('{{ "/search.json" | relative_url }}')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          indexData = data.map(function (item) {
+            return {
+              raw: item,
+              title: normalize(item.title),
+              subtitle: normalize(item.subtitle),
+              tags: normalize((item.tags || []).concat(item.categories || []).join(' ')),
+              excerpt: normalize(item.excerpt)
+            };
+          });
+          isLoading = false;
+          return indexData;
+        })
+        .catch(function () {
+          isLoading = false;
+          resultsEl.innerHTML = '<p class="search-empty">Erro ao carregar o índice de busca.</p>';
+          return [];
+        });
+    }
+
+    function renderResults(query) {
+      var q = normalize(query).trim();
+      if (!q) {
+        resultsEl.innerHTML = '<p class="search-hint">Digite para buscar nos posts do blog. Atalho: <kbd>Ctrl</kbd> + <kbd>K</kbd></p>';
+        return;
+      }
+      if (!indexData) {
+        resultsEl.innerHTML = '<p class="search-hint">Carregando...</p>';
+        return;
+      }
+
+      var terms = q.split(/\s+/).filter(Boolean);
+      var scored = [];
+
+      indexData.forEach(function (entry) {
+        var score = 0;
+        var allMatch = terms.every(function (t) {
+          var matched = false;
+          if (entry.title.indexOf(t) !== -1) { score += 10; matched = true; }
+          if (entry.subtitle.indexOf(t) !== -1) { score += 6; matched = true; }
+          if (entry.tags.indexOf(t) !== -1) { score += 5; matched = true; }
+          if (entry.excerpt.indexOf(t) !== -1) { score += 2; matched = true; }
+          return matched;
+        });
+        if (allMatch && score > 0) {
+          scored.push({ item: entry.raw, score: score });
+        }
+      });
+
+      scored.sort(function (a, b) { return b.score - a.score; });
+
+      if (scored.length === 0) {
+        activeIndex = -1;
+        resultsEl.innerHTML = '<p class="search-empty">Nenhum post encontrado para "' + escapeHtml(query) + '".</p>';
+        return;
+      }
+
+      activeIndex = -1;
+      var countLabel = scored.length === 1 ? '1 resultado' : scored.length + ' resultados';
+      var html = '<div class="search-count">' + countLabel + '</div>' + scored.slice(0, 12).map(function (s) {
+        var p = s.item;
+        var meta = [p.date].concat(p.categories || []).filter(Boolean).join(' · ');
+        return (
+          '<a class="search-result-item" href="' + escapeHtml(p.url) + '">' +
+            '<div class="search-result-title">' + escapeHtml(p.title) + '</div>' +
+            (meta ? '<div class="search-result-meta">' + escapeHtml(meta) + '</div>' : '') +
+            (p.excerpt ? '<div class="search-result-excerpt">' + escapeHtml(p.excerpt) + '</div>' : '') +
+          '</a>'
+        );
+      }).join('');
+
+      resultsEl.innerHTML = html;
+    }
+
+    function updateActiveItem(items) {
+      items.forEach(function (el, idx) {
+        if (idx === activeIndex) {
+          el.classList.add('is-active');
+          el.scrollIntoView({ block: 'nearest' });
+        } else {
+          el.classList.remove('is-active');
+        }
+      });
+    }
+
+    window.openSearchModal = function () {
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      loadIndex().then(function () {
+        if (input.value) renderResults(input.value);
+      });
+      setTimeout(function () { input.focus(); }, 30);
+    };
+
+    window.closeSearchModal = function () {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      input.value = '';
+      renderResults('');
+    };
+
+    input.addEventListener('input', function () {
+      if (!indexData) {
+        loadIndex().then(function () { renderResults(input.value); });
+      } else {
+        renderResults(input.value);
+      }
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) window.closeSearchModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hidden) window.openSearchModal();
+        else window.closeSearchModal();
+        return;
+      }
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        window.closeSearchModal();
+        return;
+      }
+      var items = resultsEl.querySelectorAll('.search-result-item');
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % items.length;
+        updateActiveItem(items);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIndex = activeIndex <= 0 ? items.length - 1 : activeIndex - 1;
+        updateActiveItem(items);
+      } else if (e.key === 'Enter' && activeIndex >= 0 && items[activeIndex]) {
+        e.preventDefault();
+        items[activeIndex].click();
+      }
+    });
+  })();
+</script>
