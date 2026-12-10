@@ -1,11 +1,30 @@
 ---
 layout: base
 ---
-<article class="h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="h-entry">
+  {%- assign now_ts = site.time | date: "%s" | plus: 0 -%}
+  {%- assign post_ts = page.date | date: "%s" | plus: 0 -%}
+  {%- assign status_label = nil -%}
+  {%- assign status_class = nil -%}
+  {%- if page.draft or page.path contains "_drafts/" -%}
+    {%- assign status_label = "RASCUNHO" -%}
+    {%- assign status_class = "status-draft" -%}
+  {%- elsif page.published == false -%}
+    {%- assign status_label = "NÃO PUBLICADO" -%}
+    {%- assign status_class = "status-unpublished" -%}
+  {%- elsif post_ts > now_ts -%}
+    {%- assign status_label = "FUTURO" -%}
+    {%- assign status_class = "status-future" -%}
+  {%- endif -%}
+  {%- if status_label -%}
+  <div class="post-status-ribbon {{ status_class }}" aria-label="Status do post: {{ status_label }}">
+    <span class="post-status-ribbon-band">{{ status_label }}</span>
+  </div>
+  {%- endif -%}
   <header class="post-header text-center">
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    <h1 class="post-title p-name">{{ page.title | escape }}</h1>
     {%- if page.subtitle -%}
-    <p class="post-subtitle">{{ page.subtitle | escape }}</p>
+    <p class="post-subtitle p-summary">{{ page.subtitle | escape }}</p>
     {%- endif -%}
     <div class="post-meta">
       {%- assign date_format = site.blog.date_format | default: "%b %-d, %Y" -%}
@@ -13,7 +32,7 @@ layout: base
       <div>
         <span class="meta-item" title="Publicado em">
           <span class="meta-icon" aria-hidden="true">📅</span>
-          <time class="dt-published" datetime="{{ pdate }}" itemprop="datePublished">
+          <time class="dt-published" datetime="{{ pdate }}">
             {{ pdate | date: date_format }}
           </time>
         </span>
@@ -22,7 +41,7 @@ layout: base
         {%- assign mdate = page.modified_date | date_to_xmlschema %}
         <span class="meta-item" title="Atualizado em">
           <span class="meta-icon" aria-hidden="true">🔄</span>
-          <time class="dt-modified" datetime="{{ mdate }}" itemprop="dateModified">
+          <time class="dt-updated" datetime="{{ mdate }}">
             {{ mdate | date: date_format }}
           </time>
         </span>
@@ -46,8 +65,7 @@ layout: base
       {%- if page.author %}
       <div class="{% unless page.modified_date %}force-inline {% endunless %}post-authors">
         {%- for author in page.author %}
-        <span itemprop="author" itemscope itemtype="http://schema.org/Person">
-          <span class="p-author h-card" itemprop="name">{{ author }}</span></span>
+        <span class="p-author h-card">{{ author }}</span>
         {%- if forloop.last == false %}, {% endif -%}
         {% endfor %}
       </div>
@@ -56,7 +74,7 @@ layout: base
     <div class="post-taxonomies">
       {%- if page.category -%}
       {%- assign cat_slug = page.category | slugify: "latin" -%}
-      <a href="{{ '/categorias/' | append: cat_slug | append: '/' | relative_url }}" class="category-pill" title="Categoria: {{ page.category }}">
+      <a href="{{ '/categorias/' | append: cat_slug | append: '/' | relative_url }}" class="category-pill p-category" title="Categoria: {{ page.category }}">
         <i class="fas fa-folder-open" aria-hidden="true"></i>
         <span>{{ page.category }}</span>
       </a>
@@ -64,7 +82,7 @@ layout: base
       {%- if page.tags and page.tags.size > 0 -%}
         {%- for tag in page.tags -%}
         {%- assign tag_slug = tag | slugify: "latin" -%}
-        <a href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}" class="tag-pill" title="Tag: {{ tag }}">
+        <a href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}" class="tag-pill p-category" title="Tag: {{ tag }}">
           <i class="fas fa-tag" aria-hidden="true"></i>
           <span>{{- tag -}}</span>
         </a>
@@ -73,7 +91,7 @@ layout: base
     </div>
   </header>
 
-  <div class="e-content" itemprop="articleBody">
+  <div class="e-content">
     {%- if page.series -%}
     {%- assign series_data = nil -%}
     {%- for s_entry in site.data.series -%}
