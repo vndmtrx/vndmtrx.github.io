@@ -1,3 +1,5 @@
+@use "../components/floating-btn" as fab;
+
 /* ==========================================================================
    Cabeçalho Clássico (Restaurado do Minima)
    ========================================================================== */
@@ -89,88 +91,7 @@
 
 /* Botão Alternar Tema - Botão Flutuante (FAB) */
 .theme-toggle-btn {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 1000;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0 !important;
-  border-radius: 50% !important;
-  border: 1px solid var(--pico-muted-border-color) !important;
-  background-color: rgba(252, 252, 250, 0.88) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--accent-blue, #009eb3) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
-  cursor: pointer;
-  text-decoration: none;
-  outline: none !important;
-  overflow: hidden;
-  isolation: isolate;
-  transform: translateZ(0);
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  line-height: 1;
-
-  &:hover {
-    background-color: var(--pico-card-background-color) !important;
-    border-color: var(--accent-blue, #009eb3) !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16) !important;
-    outline: none !important;
-  }
-
-  &:focus,
-  &:focus-visible {
-    outline: none !important;
-    box-shadow: 0 0 0 2px var(--accent-blue, #009eb3) !important;
-  }
-
-  svg {
-    width: 20px;
-    height: 20px;
-    display: block;
-    pointer-events: none;
-    transition: transform 0.3s ease;
-  }
-}
-
-[data-theme="dark"] .theme-toggle-btn {
-  background-color: rgba(39, 40, 34, 0.88) !important;
-  border-color: var(--pico-muted-border-color) !important;
-  color: var(--accent-yellow, #e6db74) !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
-
-  &:hover {
-    background-color: var(--pico-card-background-color) !important;
-    border-color: var(--accent-yellow, #e6db74) !important;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65) !important;
-    outline: none !important;
-  }
-
-  &:focus,
-  &:focus-visible {
-    box-shadow: 0 0 0 2px var(--accent-yellow, #e6db74) !important;
-  }
-}
-
-@media (max-width: 576px) {
-  .theme-toggle-btn {
-    bottom: 1.25rem;
-    right: 1.25rem;
-    width: 38px;
-    height: 38px;
-
-    svg {
-      width: 18px;
-      height: 18px;
-    }
-  }
+  @include fab.floating-fab(1.5rem, 1.25rem);
 }
 
 /* Navegação e Hamburger Menu (Mobile/Desktop) */
@@ -205,7 +126,7 @@
   text-decoration: none;
 }
 
-@media screen and (min-width: 601px) {
+@media screen and (min-width: 769px) {
   .site-header-right .site-nav {
     margin-left: -8px; /* Compensa o padding-left do primeiro nav-item para equilibrar o gap visual */
   }
@@ -220,7 +141,7 @@
 }
 
 /* Modo Mobile - Ocultar nav-items e mostrar botão Hamburger */
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 768px) {
   .site-nav {
     position: static; /* Permite que o dropdown caia da borda do header */
   }

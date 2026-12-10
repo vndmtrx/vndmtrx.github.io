@@ -1,3 +1,5 @@
+@use "../components/floating-btn" as fab;
+
 /* Ajustes de Layout para o Blog */
 body {
   display: flex;
@@ -273,4 +275,54 @@ img.plot-invert {
 }
 html[data-theme="dark"] img.plot-invert {
   filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* 8. Conforto de leitura no Mobile */
+@media (max-width: 768px) {
+  article {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    padding-inline: 1.1rem;
+  }
+
+  article p,
+  article li {
+    line-height: 1.75;
+  }
+
+  article p {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.heading-anchor {
+  margin-left: 0.45rem;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--pico-muted-color);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--pico-primary);
+    opacity: 1;
+    text-decoration: none;
+  }
+}
+
+.e-content h2:hover .heading-anchor,
+.e-content h3:hover .heading-anchor,
+.e-content h2:focus-within .heading-anchor,
+.e-content h3:focus-within .heading-anchor {
+  opacity: 1;
+}
+
+.back-to-top-btn {
+  @include fab.floating-fab(calc(1.5rem + 42px + 0.65rem), calc(1.25rem + 38px + 0.6rem));
+
+  &[hidden] {
+    display: none;
+  }
 }

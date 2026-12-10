@@ -16,7 +16,9 @@
 @use "components/mermaid";
 @use "components/reading-progress";
 @use "components/code-copy";
+@use "components/search";
 @use "components/citation";
+@use "components/post-status-ribbon";
 
 // Layout Estrutural da Página
 @use "layout/header";

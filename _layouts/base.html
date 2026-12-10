@@ -14,14 +14,16 @@
 
     {%- include footer.html -%}
 
-    <button type="button" id="theme-toggle" class="theme-toggle-btn theme-toggle" title="Alternar tema" aria-label="Alternar tema">
+    <button type="button" id="theme-toggle" class="theme-toggle-btn theme-toggle" title="Alternar tema (Alt+T)" aria-label="Alternar tema">
       <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
         <path id="theme-icon-path"></path>
       </svg>
     </button>
 
     {%- include pix-modal.html -%}
+    {%- include search-modal.html -%}
     {%- include code-copy.html -%}
+    {%- include qol.html -%}
 
     {%- if jekyll.environment == "production" -%}
       <script data-goatcounter="https://vndmtrx.goatcounter.com/count"

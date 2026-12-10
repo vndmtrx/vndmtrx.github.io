@@ -1,0 +1,132 @@
+@use "../base/variables" as v;
+
+/* ==========================================================================
+   Tarja diagonal de status do post (--drafts, --unpublished, --future)
+   ========================================================================== */
+
+.post-status-ribbon {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.post-status-ribbon-band {
+  position: absolute;
+  top: 32px;
+  right: -42px;
+  width: 200px;
+  padding: 0.35rem 0;
+  transform: rotate(45deg);
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Tema Claro */
+.post-status-ribbon.status-draft .post-status-ribbon-band {
+  color: v.$theme-light-orange;
+  background-color: rgba(v.$theme-light-orange, 0.12);
+  border-top: 1px solid rgba(v.$theme-light-orange, 0.35);
+  border-bottom: 1px solid rgba(v.$theme-light-orange, 0.35);
+}
+
+.post-status-ribbon.status-unpublished .post-status-ribbon-band {
+  color: v.$theme-light-red;
+  background-color: rgba(v.$theme-light-red, 0.12);
+  border-top: 1px solid rgba(v.$theme-light-red, 0.35);
+  border-bottom: 1px solid rgba(v.$theme-light-red, 0.35);
+}
+
+.post-status-ribbon.status-future .post-status-ribbon-band {
+  color: v.$theme-light-cyan;
+  background-color: rgba(v.$theme-light-cyan, 0.12);
+  border-top: 1px solid rgba(v.$theme-light-cyan, 0.35);
+  border-bottom: 1px solid rgba(v.$theme-light-cyan, 0.35);
+}
+
+/* Tema Escuro (Monokai) */
+html[data-theme="dark"] .post-status-ribbon-band {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .post-status-ribbon.status-draft .post-status-ribbon-band {
+  color: v.$theme-dark-orange;
+  background-color: rgba(v.$theme-dark-orange, 0.15);
+  border-top: 1px solid rgba(v.$theme-dark-orange, 0.38);
+  border-bottom: 1px solid rgba(v.$theme-dark-orange, 0.38);
+}
+
+html[data-theme="dark"] .post-status-ribbon.status-unpublished .post-status-ribbon-band {
+  color: v.$theme-dark-red;
+  background-color: rgba(v.$theme-dark-red, 0.15);
+  border-top: 1px solid rgba(v.$theme-dark-red, 0.38);
+  border-bottom: 1px solid rgba(v.$theme-dark-red, 0.38);
+}
+
+html[data-theme="dark"] .post-status-ribbon.status-future .post-status-ribbon-band {
+  color: v.$theme-dark-cyan;
+  background-color: rgba(v.$theme-dark-cyan, 0.15);
+  border-top: 1px solid rgba(v.$theme-dark-cyan, 0.38);
+  border-bottom: 1px solid rgba(v.$theme-dark-cyan, 0.38);
+}
+
+/* ==========================================================================
+   Badge de status na listagem de posts (post-list)
+   ========================================================================== */
+
+.post-status-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.post-status-badge.status-draft {
+  color: v.$theme-light-orange;
+  background-color: rgba(v.$theme-light-orange, 0.1);
+  border: 1px solid rgba(v.$theme-light-orange, 0.3);
+}
+
+.post-status-badge.status-unpublished {
+  color: v.$theme-light-red;
+  background-color: rgba(v.$theme-light-red, 0.1);
+  border: 1px solid rgba(v.$theme-light-red, 0.3);
+}
+
+.post-status-badge.status-future {
+  color: v.$theme-light-cyan;
+  background-color: rgba(v.$theme-light-cyan, 0.1);
+  border: 1px solid rgba(v.$theme-light-cyan, 0.3);
+}
+
+html[data-theme="dark"] .post-status-badge.status-draft {
+  color: v.$theme-dark-orange;
+  background-color: rgba(v.$theme-dark-orange, 0.14);
+  border: 1px solid rgba(v.$theme-dark-orange, 0.35);
+}
+
+html[data-theme="dark"] .post-status-badge.status-unpublished {
+  color: v.$theme-dark-red;
+  background-color: rgba(v.$theme-dark-red, 0.14);
+  border: 1px solid rgba(v.$theme-dark-red, 0.35);
+}
+
+html[data-theme="dark"] .post-status-badge.status-future {
+  color: v.$theme-dark-cyan;
+  background-color: rgba(v.$theme-dark-cyan, 0.14);
+  border: 1px solid rgba(v.$theme-dark-cyan, 0.35);
+}
