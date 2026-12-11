@@ -5,7 +5,7 @@ subtitle: "Como joguei fora o tema padrão do GitHub Pages, eliminei CDNs extern
 author:
   - "Eduardo N. S. R."
 date: 2026-09-13 20:00:00 GMT-3
-modified_date: 2026-11-24 19:27:44 GMT-3
+modified_date: 2026-12-10 18:45:00 GMT-3
 ref_id: lanternagem-blog
 permalink: /posts/lanternagem-blog/
 tags: [Web, CSS, Jekyll, Minimalismo]
@@ -459,6 +459,24 @@ Finished in 12.34 seconds
 
 Cento e quatro páginas estáticas compiladas, duzentos e oitenta e sete links internos auditados e quarenta e um arquivos com sumários e âncoras validados em profundidade com zero falhas. A nova arquitetura estava oficialmente homologada e pronta para produção.
 
+## Melhorias de Qualidade de Vida
+
+Casa arrumada não significa casa parada. Meses depois da reforma principal, voltei para a oficina para resolver aqueles pequenos atritos do dia a dia que só aparecem quando você realmente usa o próprio site.
+
+A primeira pendência era a busca. Em um arquivo que já passa da centena de posts, depender de `Ctrl+F` na página de arquivo era primitivo demais. Implementei uma busca 100% client-side acionada por `Ctrl+K` (ou `Cmd+K` no macOS), alimentada por um `search.json` minificado em uma única linha para não inflar o payload. O modal exibe a contagem de resultados em tempo real, aceita navegação completa pelo teclado (`ArrowUp`, `ArrowDown`, `Enter` e `Escape`) e limpa o campo e a lista automaticamente ao fechar.
+
+Rápida, local e sem uma única chamada para servidor externo.
+
+Nos cantos da tela, os botões flutuantes `#theme-toggle` (que agora também responde ao atalho `Alt+T`) e `#back-to-top` viviam vidas separadas, cada um com suas próprias regras de posicionamento e sombra. Unifiquei os dois em um mixin SCSS compartilhado (`_sass/components/_floating-btn.scss`). Agora ambos dividem exatamente o mesmo alinhamento, sombras, elevação sutil no `:hover` e um anel de foco restrito ao `:focus-visible`, evitando aquela borda azul feia quando alguém clica com o mouse.
+
+Dentro dos artigos longos, faltava um jeito prático de compartilhar uma seção específica sem ter que abrir o inspetor de elementos para pescar o `id` do título. Adicionei âncoras `#` discretas nos cabeçalhos `h2` e `h3` dos posts: basta passar o mouse e clicar no símbolo para copiar o link direto daquela seção para a área de transferência.
+
+Sem atrito, sem malabarismo.
+
+Também mexi nos blocos de código. Todo bloco já tinha o botão **Copiar**, mas quando o trecho representa um arquivo de configuração inteiro (como um `Dockerfile` ou um manifesto YAML), faz sentido poder baixar o arquivo pronto. Em vez de poluir todo bloco de duas linhas com um botão extra, restringi o botão **Baixar** apenas aos blocos que declaram explicitamente o atributo `data-filename`.
+
+Por fim, o QR Code do modal **Apoie** ganhou um tratamento de peso: converti a imagem raster antiga para um `assets/images/pix-qrcode.svg` vetorial com `loading="lazy"`. Fica nítido em qualquer tela Retina e só é carregado se você realmente abrir o modal.
+
 ## Conclusão e o prazer do jardim digital
 
 Existe uma satisfação indescritível e genuína em abrir o próprio blog no navegador e conhecer o motivo de cada pixel desenhado na tela. Saber exatamente por que cada margem foi posicionada daquela forma, entender por que cada família tipográfica foi escolhida e ter a certeza de que nenhuma requisição secreta está sendo feita pelas costas do leitor para servidores de publicidade ou telemetria é uma forma rara de paz de espírito.
@@ -467,7 +485,7 @@ Este blog deixou de ser um inquilino assustado morando de favor em um tema gené
 
 Há uma importância quase terapêutica em cuidar do seu espaço digital como quem cuida de um jardim (afinal de contas, como já defendi por aqui, não somos todos jardineiros de software [^7]?).
 
-Se você ficou curioso para ver como todos esses elementos visuais se comportam juntos na prática, convido você a visitar o nosso laboratório vivo no {% include post-ref.html ref_id="showcase" text="Showcase de Elementos & Design System" %}. Lá você encontrará a escala tipográfica completa, os cinco tipos de callouts personalizados, as amostras de código em múltiplas linguagens de programação, as matrizes matemáticas do KaTeX e os detalhes expansíveis reunidos em uma única página de testes.
+Se você ficou curioso para ver como todos esses elementos visuais se comportam juntos na prática, convido você a visitar o nosso laboratório vivo no {% include post-ref.html ref_id="showcase" text="Showcase de Elementos & Design System" %}. E se quiser acompanhar a linha do tempo completa de tudo que já entrou no chassi do blog desde a primeira versão, ela está documentada no {% include post-ref.html ref_id="changelog" text="Changelog & Notas de Lançamento" %}.
 
 A casa está arrumada. O chassi está calibrado. As ferramentas estão no lugar.
 
