@@ -5,6 +5,7 @@ subtitle: "Do KV Cache às skills progressivas: por que sua cota de tokens derre
 author:
   - "Eduardo N. S. R."
 date: 2026-12-16 16:30:00 GMT-3
+modified_date: 2026-12-23 21:28:01 GMT-3
 ref_id: antigravity-tokens-contexto-skills
 permalink: /posts/anatomia-prompt-antigravity/
 category: Artigos
@@ -19,7 +20,7 @@ Quando você olha a barra de uso depois de uma maratona dessas, a primeira reaç
 > [!NOTE] Continuação de uma conversa anterior
 > Quem acompanhou o {% include post-ref.html ref_id="ensaio-sobre-dois-cegos" text="Ensaio sobre dois cegos" %} já sabe como essa conversa funciona por aqui: eu não uso agente para apertar um botão e cuspir texto pronto, mas para trabalhar a quatro mãos em sessões de *sparring* onde a decisão editorial continua comigo. O que aquele ensaio não mostrava era a fatura técnica desse método quando você sai da teoria e passa três dias seguidos batendo bola com o modelo dentro do terminal.
 
-Abaixo, percorro essa mecânica de baixo para cima: da física do *KV Cache* e do carregamento progressivo de *skills* até os comandos de higiene, a matemática de cotas, o papel da psicologia em revisões adversariais e a autópsia real desses três dias.
+Abaixo, percorro essa mecânica de baixo para cima: da física do *KV Cache* e do carregamento progressivo de *skills* até os comandos de higiene, a matemática de cotas, o papel da psicologia em revisões adversariais, a autópsia real desses três dias e o que mudou na prática com o Antigravity 2.0.
 
 {% include toc.html %}
 
@@ -103,6 +104,8 @@ Com a casa arrumada, faltava cortar a repetição entre as séries do blog. Padr
 
 Menos instrução fixa significa menos tokens pagos por turno e menos ruído competindo pela atenção do modelo.
 
+A mesma lógica vale para servidores **MCP** (*Model Context Protocol*). No meu fluxo, por exemplo, uso um MCP conectado ao Overleaf para ler, editar e compilar projetos LaTeX direto da conversa, sem ficar copiando arquivo de um lado para o outro. O ganho de produtividade é real, mas existe um detalhe que pouca gente olha: cada servidor MCP habilitado injeta definições de ferramentas no contexto (ou exige carregamento sob demanda). Conectar quinze MCPs "só para ter" cobra o mesmo imposto fixo por turno que uma *skill* monolítica.
+
 ## Como funcionam os comandos de higiene no Antigravity
 
 Mesmo com *skills* enxutas, uma conversa longa vai engordar. Entender o que cada *slash command* faz na janela de contexto evita tanto o desperdício quanto a perda de qualidade.
@@ -126,9 +129,15 @@ Fora a compactação, o resto dos comandos acompanha o ritmo natural de uma sess
 
 Antes de tocar no código ou no texto, `/grill-me`[^6] e `/plan`[^7] evitam retrabalho antes da primeira edição. O `/grill-me` força o agente a entrevistar você uma pergunta por vez até matar ambiguidades de escopo, trocando 30 turnos caros lá na frente por 4 ou 5 respostas rápidas no início. Em paralelo, o `/plan` trava qualquer edição de arquivo até o agente pesquisar o *workspace* e entregar um plano técnico (`implementation_plan.md`) para sua aprovação.
 
-Na hora de executar tarefas longas e autônomas, o `/goal` ativa um *stop hook* de auditoria contínua que impede o agente de encerrar sem comprovar com evidências que cada item foi validado. Funciona bem para objetivos fechados; em alvos vagos, é convite para queimar cota rodando em círculos.
+Depois do plano fechado, entram os comandos de execução e verificação.
+
+Na hora de executar tarefas longas e autônomas, o `/goal` ativa um *stop hook* de auditoria contínua que impede o agente de encerrar sem comprovar com evidências que cada item foi validado. Funciona bem para objetivos fechados; em alvos vagos, é convite para queimar cota rodando em círculos. Quando o projeto tem interface web, o `/browser`[^19] fecha esse ciclo rodando o navegador embutido para testar fluxos como usuário real, capturar telas e corrigir erros sem você precisar ficar colando *stack trace* do Chrome no chat (só lembre que capturas e logs de navegador também engordam a janela).
 
 Com a sessão já andando, dois atalhos impedem que ela descarrile. Se o trabalho pede frentes paralelas independentes, o `/teamwork` coordena múltiplos agentes em um quadro compartilhado (com *workspaces* próprios quando precisam editar sem conflito). Já se você só quer tirar uma dúvida lateral sem estragar o fio da meada, o `/btw`[^8] cria um *fork* somente leitura da conversa atual, consulta os arquivos necessários e responde sem gravar nada de volta no histórico principal, preservando a janela e o cache da thread original.
+
+E nem tudo se resolve com comando de barra.
+
+Fora dos comandos, três hábitos simples fora do chat economizam mais cota do que qualquer truque de prompt. O primeiro é consolidar requisitos e definição de "pronto" em um único pedido em vez de mandar mensagens picadas (ou deixar prompts enfileirados), porque cada mensagem extra força o reprocessamento da janela inteira. O segundo é subir servidores locais manualmente no terminal (`npm run dev`, servidor Jekyll, o que for) em vez de gastar turnos pedindo isso ao agente. O terceiro é partir de um *scaffolding* ou template base salvo em disco em projetos novos, evitando o gasto imprevisível de deixar a IA montar estrutura inicial de pastas do zero.
 
 E quando a sessão termina, o `/learn` evita que você repita as mesmas correções no dia seguinte: ele transforma aprendizados recorrentes em regras permanentes, desde que você direcione esse material para arquivos de referência sob demanda ou scripts de lint em vez de empilhar peso morto de volta no `SKILL.md` raiz.
 
@@ -141,6 +150,8 @@ O segundo peso nessa conta é a escolha do modelo. Na família do Antigravity[^1
 Por cima do modelo entra o comando `/effort`[^15], que regula quanto tempo o agente pensa antes de responder em cinco degraus oficiais: `low`, `medium`, `high`, `xhigh` (Extra-high) e `max`. Todo esse raciocínio interno entra na fatura como output, a coluna mais cara por token.
 
 Para sessões iterativas de revisão técnica ou documentação seguindo *skills* bem definidas, rodar em `medium` (como no `Gemini 4 Hydrogen Medium`) costuma ser o ponto ideal: você tem aderência às regras sem queimar milhares de *thinking tokens* a cada ajuste fino. Subir para `high` ou `xhigh` faz sentido para desenhar uma arquitetura difícil ou caçar um bug sutil, de preferência numa conversa curta e separada, nunca alternando de modelo no meio de uma thread gigante.
+
+Se a ideia for combinar um modelo forte para planejar com um modelo leve para executar sem destruir o *KV Cache* da conversa principal, o caminho limpo não é ficar trocando o seletor de modelo na mão: é usar o modo **Orchestrator**[^16]. Nele, você define um modelo planejador (como o `Gemini 4 Neon`) e um executor leve (como o `Gemini 4 Hydrogen`) em contextos isolados, agora também com `/effort` ajustável em `medium`. O planejador decide e revisa; o executor faz o trabalho braçal e só devolve o controle se travar.
 
 > [!NOTE] Sobre estas contas
 > Esses multiplicadores (e o peso equivalente da autópsia mais abaixo) são contas minhas a partir da documentação pública de preços e *caching*, não uma régua oficial do Antigravity. Valores, *tiers* e limites de cota mudam sem aviso.
@@ -171,15 +182,19 @@ Delegar para subagentes (ou usar o modo Orchestrator[^16] e `/swarm`[^17]) **dim
 
 Já em sessões de revisão iterativa ou construção conjunta, orquestrar subagentes costuma sair pela culatra. Se você está numa conversa de 60 ou 80 mensagens curtas discutindo arquitetura, testando argumentos ou ajustando um texto, cada subagente invocado paga de novo o custo base de *system prompt*, *skills* e contexto mínimo, além do *overhead* de coordenação entre eles. Nesses casos, conversa direta e enxuta (com `/compact` nos marcos certos) funciona melhor.
 
-### Como encaixar /boost e /swarm sem queimar cota
+### Como encaixar /boost, /swarm e /run-workflow sem queimar cota
 
-Quando o problema pede força bruta multiagente, o Antigravity oferece duas ferramentas bem distintas que não devem ser confundidas.
+Quando o problema pede força bruta multiagente, o Antigravity oferece três ferramentas bem distintas que não devem ser confundidas.
 
 O `/boost`[^18] foi desenhado para **problema difícil, não amplo**: ele ativa um *pipeline* de raciocínio profundo em três fases para bugs difíceis, *race conditions*, otimização algorítmica ou refatorações muito acopladas. Um worker inicial investiga ou implementa, workers seguintes tentam quebrar e corrigir a própria solução rodando testes reais, e o orquestrador faz a verificação final. Vale o custo extra quando uma passada única já falhou ou quando o risco de regressão silenciosa é alto (disponível em planos pagos).
 
-No outro extremo, o `/swarm`[^17] ataca **trabalho amplo que divide limpo**. Ele transforma sua conversa em um coordenador que fatia a tarefa em workers nomeados (`@parser`, `@api-tests`, `@docs`), adiciona um `@verifier` para revisar diffs e rodar testes, e coordena tudo em um quadro compartilhado. Workers ociosos entram em estado `Waiting` sem gastar tokens até serem mencionados, mas cada worker ativo é um agente completo rodando em paralelo, então o consumo de cota dispara se você soltar um enxame para tarefas pequenas.
+No outro extremo, o `/swarm`[^17] ataca **trabalho amplo que divide limpo**. Ele transforma sua conversa em um coordenador que fatia a tarefa em workers nomeados (`@parser`, `@api-tests`, `@docs`), cada um isolado no próprio `git worktree`, adiciona um `@verifier` adversarial para revisar diffs e rodar testes, e coordena tudo em um quadro compartilhado. Workers ociosos entram em estado `Waiting` sem gastar tokens até serem mencionados, mas cada worker ativo é um agente completo rodando em paralelo, então o consumo de cota dispara se você soltar um enxame para tarefas pequenas.
 
-No dia a dia, `/boost` resolve um nó técnico duro em poucos arquivos acoplados; `/swarm` paraleliza frentes independentes com isolamento de *workspace*. Para iteração contínua em um único documento ou módulo, fique na thread única.
+Entre os dois extremos existe um meio-termo bem mais previsível.
+
+Com o **`/run-workflow`** (e os *Dynamic Workflows*[^20]), em vez de coordenar agentes por conversa em um quadro compartilhado, o plano de orquestração vira um script Python rodando em um *runtime* embutido. Serve como luva para rotinas paralelas repetíveis (como rodar em paralelo um auditor de segurança, um revisor de acessibilidade e um gerador de testes) sem pagar o *overhead* de coordenação livre de um enxame completo.
+
+No dia a dia, `/boost` resolve um nó técnico duro em poucos arquivos acoplados; `/swarm` paraleliza frentes independentes com isolamento de *workspace*; `/run-workflow` automatiza pipelines paralelos repetíveis em código. Para iteração contínua em um único documento ou módulo, fique na thread única.
 
 ## Psicologia aplicada ao prompt na skill dialética
 
@@ -252,10 +267,23 @@ Para não precisar pensar na teoria inteira no meio do expediente, vale deixar e
 | Vai ficar um bom tempo longe do PC | Salvar estado em disco e rodar `/compact` | O TTL do *KV Cache* vai expirar na pausa; compactar antes evita pagar *prefill* cheio na volta |
 | Dúvida rápida no meio de uma tarefa | Usar `/btw` em vez de perguntar no chat | Faz um *fork* somente leitura e não polui o histórico nem o cache da thread principal |
 | Escopo aberto ou cheio de ambiguidades | `/grill-me` seguido de `/plan` | Troca 30 turnos de retrabalho com contexto inchado por 4 ou 5 perguntas secas no início |
-| Revisão iterativa ou trabalho conjunto | Thread única em modelo rápido + `medium` | Aproveita o *KV Cache* contínuo sem pagar *thinking tokens* exagerados a cada ajuste fino |
+| Vários ajustes ligados à mesma entrega | Consolidar tudo em um único prompt | Evita mensagens picadas ou enfileiradas que forçam reprocessamento da janela inteira |
+| Subir servidor local ou iniciar projeto novo | Rodar no terminal e partir de *scaffolding* | Poupa tokens em tarefa puramente mecânica e elimina variação no setup inicial |
+| Revisão iterativa ou trabalho conjunto | Thread única em modelo rápido + `medium` (ou `Orchestrator`) | Aproveita o *KV Cache* contínuo sem pagar *thinking tokens* exagerados nem quebrar cache trocando modelo |
 | Nó técnico duro (bug, concorrência, algoritmo) | Manter base leve e disparar `/boost` | Dá um tiro focado de raciocínio profundo com testes, sem ficar alternando modelo no prompt |
+| Rotinas paralelas repetíveis (auditoria, testes) | Usar `/run-workflow` (*Dynamic Workflows*) | Orquestra subagentes em código Python com menos *overhead* que um enxame conversacional |
 | Várias frentes independentes em paralelo | Usar `/swarm` (ou subagentes) | Isola leituras pesadas em contextos descartáveis e coordena workers com verificação |
 | Terminou a entrega e mudou de assunto | Abrir conversa nova | Zera o histórico acumulado e impede carregar centenas de milhares de tokens inúteis |
+
+## O que o Antigravity 2.0 muda na prática (e o que continua igual)
+
+Desde que comecei a usar a safra mais recente do Antigravity (o redesenho que a comunidade apelidou de Antigravity 2.0), quatro recursos entraram de verdade no meu dia a dia e tiraram atrito concreto do fluxo: o **controle remoto no celular**[^21] (usando o novo app de Android integrado às sessões do PC para acompanhar tarefas e mandar comandos longe da mesa), o **`/browser`** embutido, os **servidores MCP** (como o do Overleaf) e o **modo de voz** com Gemini Live[^22] para bater bola falando e injetar o contexto direto na conversa.
+
+Outras mudanças seguem a mesma direção de reduzir fricção de entrada: o layout **Knowledge Work**[^23] esconde terminal, *diffs* e *worktrees* para quem está pesquisando ou escrevendo (mas roda exatamente o mesmo agente, *skills* e MCPs por baixo, muda só a casca), e a importação de plugins[^24] facilita trazer setups prontos de ferramentas como Claude Code, Codex ou Cursor sem começar do zero.
+
+Só que vale manter o pé no chão.
+
+Nenhum desses recursos revoga a física do *KV Cache*. Pelo contrário: cada nova superfície que facilita jogar informação para dentro da sessão (transcrições de voz, capturas de tela do `/browser`, respostas longas de MCPs, comandos disparados do celular no meio de uma thread antiga) é também um novo vetor para inchar a janela se você baixar a guarda. A ferramenta ficou bem mais confortável de operar; a disciplina de escopo, `/compact` e código determinístico fora do prompt continua valendo do mesmo jeito.
 
 ## O que muda no fluxo a partir daqui
 
@@ -287,3 +315,9 @@ No fim, trabalhar bem com o Antigravity (ou com qualquer *harness* agêntico mod
 [^16]: **Orchestrator** {*Google Antigravity Docs*} ([Link](https://antigravity.google/docs/models/#orchestrator))
 [^17]: **Swarm (/swarm)** {*Google Antigravity Docs*} ([Link](https://antigravity.google/docs/swarm/))
 [^18]: **Boost deep reasoning (/boost)** {*Google Antigravity Docs*} ([Link](https://antigravity.google/docs/boost/))
+[^19]: **Browser command (/browser)** {*Google Antigravity Docs*} ([Link](https://antigravity.google/docs/commands/browser/))
+[^20]: **Dynamic workflows** {*Google Antigravity Docs*} ([Link](https://antigravity.google/docs/dynamic-workflows/))
+[^21]: **Remote control** {*Google Antigravity Docs*} ([Link](https://antigravity.google/docs/remote-control/))
+[^22]: **Voice mode in Antigravity** {*Google Antigravity Blog*} ([Link](https://antigravity.google/blog/antigravity-voice-mode))
+[^23]: **Antigravity for Knowledge Work** {*Google Antigravity Blog*} ([Link](https://antigravity.google/blog/antigravity-for-knowledge-work))
+[^24]: **Plugins** {*Google Antigravity Docs*} ([Link](https://antigravity.google/docs/plugins/))
