@@ -8,16 +8,16 @@ date: 2026-11-07 10:00:00 GMT-3
 ref_id: pki-laboratorio-openssl
 permalink: /tutoriais/criptografia/pki-laboratorio-openssl/
 category: Tutoriais
-tags: [Criptografia, Segurança, OpenSSL, Linux, draft]
+tags: [Criptografia, Segurança, OpenSSL, Linux]
 series: Criptografia na Prática
 mermaid: true
 published: false
 cite: true
 ---
 
-No {% include post-ref.html ref_id="pki-fundamentos" text="primeiro capítulo desta série" %}, desossamos a teoria do X.509: entendemos a árvore genealógica das autoridades certificadoras, a gramática do ASN.1 por trás dos arquivos PEM, o zoológico de extensões e por que mandar a Root CA no bundle do seu servidor web é um atestado solene de desperdício de banda.
+Teoria de X.509 no papel é uma coisa; fazer o OpenSSL obedecer sem cuspir erro críptico de ASN.1 às duas da manhã é outra história. Até aqui, desossamos a árvore genealógica das autoridades certificadoras, a gramática binária por trás dos arquivos PEM, o zoológico de extensões e por que mandar a Root CA no bundle do servidor web é um atestado solene de desperdício de banda.
 
-O recreio acabou.
+Se você ainda não passou pelo {% include post-ref.html ref_id="pki-fundamentos" text="primeiro capítulo desta série" %}, vale dar uma passada lá antes. Daqui pra frente é terminal puro.
 
 Chegou a hora de abrir o terminal Linux e construir uma Infraestrutura de Chaves Públicas corporativa completa em duas camadas (Root offline e Intermediária operacional) usando só os utilitários nativos do OpenSSL: emitiremos certificados com SAN para servidores, crachás mTLS para a equipe, instalaremos a âncora no sistema operacional e reproduziremos os erros clássicos de verificação que derrubam produção.
 
@@ -503,7 +503,7 @@ O utilitário `update-ca-certificates`[^5] lê o arquivo, valida a sintaxe e cri
 A partir deste instante, qualquer aplicação que consulte a Trust Store padrão do sistema operacional aceitará os certificados emitidos pela nossa intermediária de forma 100% transparente.
 
 > [!NOTE] Equivalência com Certificados SSH
-> Compare esse mecanismo com o post de SSH: adicionar a Root CA em `/usr/local/share/ca-certificates/` equivale exatamente a adicionar a diretiva `@cert-authority *.example.com ssh-ed25519 AAAAC3...` no arquivo `known_hosts` do OpenSSH. Em ambos os casos, você instala uma âncora confiável uma única vez; a partir daí, centenas de servidores novos são aceitos automaticamente sem alertas de confirmação.
+> Compare esse mecanismo com o {% include post-ref.html ref_id="certificados-ssh" text="post de certificados SSH" %}: adicionar a Root CA em `/usr/local/share/ca-certificates/` equivale exatamente a adicionar a diretiva `@cert-authority *.example.com ssh-ed25519 AAAAC3...` no arquivo `known_hosts` do OpenSSH. Em ambos os casos, você instala uma âncora confiável uma única vez; a partir daí, centenas de servidores novos são aceitos automaticamente sem alertas de confirmação.
 
 ## Passo 6: mTLS na Prática (Hands-on no Terminal)
 

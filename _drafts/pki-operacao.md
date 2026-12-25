@@ -8,18 +8,20 @@ date: 2026-11-21 10:00:00 GMT-3
 ref_id: pki-operacao
 permalink: /tutoriais/criptografia/pki-operacao/
 category: Tutoriais
-tags: [Criptografia, Segurança, PKI, OpenSSL, draft]
+tags: [Criptografia, Segurança, PKI, OpenSSL]
 series: Criptografia na Prática
 mermaid: true
 published: false
 cite: true
 ---
 
-Nos capítulos anteriores desta série, construímos a base da nossa infraestrutura: no {% include post-ref.html ref_id="pki-fundamentos" text="primeiro post" %}, desvendamos a gramática do padrão X.509 e os algoritmos de validação de caminho; no {% include post-ref.html ref_id="pki-laboratorio-openssl" text="segundo post" %}, montamos um laboratório com Autoridade Certificadora em duas camadas, emitindo certificados para os servidores `php-01` e `db-01` e gerando credenciais de acesso mútuo (mTLS) para a nossa equipe.
-
 Com certificados válidos nas mãos, tudo parece resolvido. Os serviços conversam por túneis criptografados, o navegador exibe a conexão segura e o tráfego interno flui protegido.
 
-No entanto, em segurança da informação, a emissão é apenas a etapa inaugural. O teste real de uma PKI acontece no ciclo de vida: quando uma chave privada é comprometida em um laptop extraviado, quando um certificado atinge o prazo de expiração, quando a própria autoridade intermediária precisa ser substituída ou quando precisamos auditar se nenhuma autoridade pública emitiu certificados falsos para o nosso domínio.
+Até aqui, construímos a base da nossa infraestrutura: no {% include post-ref.html ref_id="pki-fundamentos" text="primeiro post" %}, desvendamos a gramática do padrão X.509 e os algoritmos de validação de caminho; no {% include post-ref.html ref_id="pki-laboratorio-openssl" text="segundo post" %}, montamos um laboratório com Autoridade Certificadora em duas camadas, emitindo certificados para os servidores `php-01` e `db-01` e gerando credenciais de acesso mútuo (mTLS) para a nossa equipe.
+
+Só que emitir é a parte fácil.
+
+Em segurança da informação, o teste real de uma PKI acontece no ciclo de vida: quando uma chave privada é comprometida em um laptop extraviado, quando um certificado atinge o prazo de expiração, quando a própria autoridade intermediária precisa ser substituída ou quando precisamos auditar se nenhuma autoridade pública emitiu certificados falsos para o nosso domínio.
 
 Agora atacamos o lado operacional da criptografia: vamos simular o comprometimento da credencial do Antônio, revogar o acesso via CRL e OCSP, entender a virada para certificados de validade curta, ver como o protocolo ACME automatiza esse ciclo, dissecar o Certificate Transparency e testar no terminal os algoritmos pós-quânticos (PQC) do OpenSSL 3.5 LTS.
 
@@ -695,7 +697,7 @@ No próximo post ({% include post-ref.html ref_id="pki-automacao-cfssl" text="PK
 
 [^5]: **DST Root CA X3 Expiration** {*Let's Encrypt Documentation*} ([Link](https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/))
 
-[^6]: **DigiNotar Compromise Investigation Report** {*Fox-IT / Rijksoverheid*} ([Link](https://www.rijksoverheid.nl/documenten/rapporten/2012/06/18/black-tulip-update))
+[^6]: **DigiNotar Compromise Investigation (Black Tulip)** {*Wikipedia / Fox-IT Summary*} ([Link](https://en.wikipedia.org/wiki/DigiNotar))
 
 [^7]: **Chrome's Plan to Distrust Symantec Certificates** {*Google Security Blog*} ([Link](https://security.googleblog.com/2017/09/chromes-plan-to-distrust-symantec.html))
 
@@ -707,4 +709,4 @@ No próximo post ({% include post-ref.html ref_id="pki-automacao-cfssl" text="PK
 
 [^11]: **NIST Releases First 3 Finalized Post-Quantum Encryption Standards (FIPS 203, FIPS 204, FIPS 205)** {*NIST News*} ([Link](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards))
 
-[^12]: **GPGSM - The GnuPG S/MIME Tool** {*GnuPG Documentation*} ([Link](https://gnupg.org/documentation/manuals/gnupg/gpgsm.html))
+[^12]: **Invoking GPGSM - The GnuPG S/MIME Tool** {*GnuPG Documentation*} ([Link](https://www.gnupg.org/documentation/manuals/gnupg/Invoking-GPGSM.html))

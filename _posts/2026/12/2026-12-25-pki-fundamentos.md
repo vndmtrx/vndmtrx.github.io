@@ -4,20 +4,19 @@ title: "PKI com OpenSSL, Parte 1 - Fundamentos"
 subtitle: "Tudo aquilo que o certificado SSH deixou de fora: a sopa de letrinhas finalmente explicada"
 author:
   - "Eduardo N. S. R."
-date: 2026-10-24 10:00:00 GMT-3
+date: 2026-12-25 00:00:00 GMT-3
 ref_id: pki-fundamentos
 permalink: /tutoriais/criptografia/pki-fundamentos/
 category: Tutoriais
-tags: [Criptografia, Segurança, PKI, OpenSSL, draft]
+tags: [Criptografia, Segurança, PKI, OpenSSL]
 series: Criptografia na Prática
 mermaid: true
-published: false
 cite: true
 ---
 
-Quando publiquei o guia sobre {% include post-ref.html ref_id="certificados-ssh" text="certificados de autenticação no OpenSSH" %}, eu fiz questão de colocar um aviso bem chamativo logo nos primeiros parágrafos: certificados SSH não são X.509 (e a gente deveria agradecer aos deuses do Unix por isso todos os dias). Naquele momento, fugir do assunto foi pura autodefesa. O ecossistema do OpenSSH foi esperto o bastante pra criar um formato binário enxuto, sem firula, sem árvores genealógicas de CAs intermediárias e sem carregar o fardo jurássico dos comitês de telecomunicações dos anos 1980. Só que eu deixei uma promessa no ar: uma hora a gente teria que encarar a temida sopa de letrinhas do X.509 de frente (ASN.1, DER, PEM, CSR, SAN, EKU e todo aquele zoológico de extensões que faz sysadmin veterano chorar em posição fetal).
+Quando escrevi sobre certificados de autenticação no OpenSSH, eu fiz questão de colocar um aviso bem chamativo logo nos primeiros parágrafos: certificados SSH não são X.509 (e a gente deveria agradecer aos deuses do Unix por isso todos os dias). Naquele momento, fugir do assunto foi pura autodefesa. O ecossistema do OpenSSH foi esperto o bastante pra criar um formato binário enxuto, sem firula, sem árvores genealógicas de CAs intermediárias e sem carregar o fardo jurássico dos comitês de telecomunicações dos anos 1980. Só que eu deixei uma promessa no ar: uma hora a gente teria que encarar a temida sopa de letrinhas do X.509 de frente (ASN.1, DER, PEM, CSR, SAN, EKU e todo aquele zoológico de extensões que faz sysadmin veterano chorar em posição fetal).
 
-Pois é. Esse dia chegou. Acabou o recreio.
+Pois é. Esse dia chegou. Acabou o recreio (se você ainda não leu o guia sobre {% include post-ref.html ref_id="certificados-ssh" text="certificados de autenticação no OpenSSH" %}, vale deixar aberto em outra aba para ir comparando).
 
 Goste você ou não dessa complexidade quase bizantina, o X.509 é o que impede a internet de virar uma feira livre de impersonação. Se você abre o app do banco no celular, espeta dois microsserviços conversando via mTLS, assina imagem de contêiner ou assiste os componentes do seu cluster Kubernetes trocarem telemetria, você está pisando no asfalto quente da Infraestrutura de Chaves Públicas (PKI). E quando essa engrenagem emperra às 23h de uma sexta-feira porque alguém esqueceu um certificado intermediário de pé quebrado no meio do caminho, não adianta rezar: você precisa saber exatamente o que está acontecendo ali dentro.
 

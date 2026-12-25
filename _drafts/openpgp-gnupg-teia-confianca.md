@@ -8,16 +8,16 @@ date: 2026-12-19 10:00:00 GMT-3
 ref_id: openpgp-gnupg-teia-confianca
 permalink: /tutoriais/criptografia/openpgp-gnupg-teia-confianca/
 category: Tutoriais
-tags: [Criptografia, Segurança, OpenPGP, GnuPG, Linux, draft]
+tags: [Criptografia, Segurança, OpenPGP, GnuPG, Linux]
 series: Criptografia na Prática
 mermaid: true
 published: false
 cite: true
 ---
 
-Durante os quatro primeiros capítulos desta série, vivemos sob o império da autoridade centralizada: aprendemos como a hierarquia do X.509 valida caminhos de confiança ({% include post-ref.html ref_id="pki-fundamentos" text="Parte 1" %}), montamos autoridades operacionais no terminal com OpenSSL ({% include post-ref.html ref_id="pki-laboratorio-openssl" text="Parte 2" %}), enfrentamos o desafio da revogação e rotação ({% include post-ref.html ref_id="pki-operacao" text="Parte 3" %}) e automatizamos a emissão declarativa com o CFSSL da Cloudflare ({% include post-ref.html ref_id="pki-automacao-cfssl" text="Parte 4" %}).
+Em toda infraestrutura baseada em X.509, a premissa de segurança é a mesma: existe uma entidade soberana (a Autoridade Certificadora Raiz) em quem todo mundo concorda em confiar. Se a Root CA disser que um certificado pertence ao servidor `db-01` ou ao operador João, a rede inteira aceita a afirmação como verdade absoluta.
 
-Em todos esses cenários, a premissa de segurança é a mesma: existe uma entidade soberana (a Autoridade Certificadora Raiz) em quem todo mundo concorda em confiar. Se a Root CA disser que um certificado pertence ao servidor `db-01` ou ao operador João, a rede inteira aceita a afirmação como verdade absoluta.
+Foi sob esse império da autoridade centralizada que trabalhamos nos quatro primeiros capítulos desta série: aprendemos como a hierarquia do X.509 valida caminhos de confiança ({% include post-ref.html ref_id="pki-fundamentos" text="Parte 1" %}), montamos autoridades operacionais no terminal com OpenSSL ({% include post-ref.html ref_id="pki-laboratorio-openssl" text="Parte 2" %}), enfrentamos o desafio da revogação e rotação ({% include post-ref.html ref_id="pki-operacao" text="Parte 3" %}) e automatizamos a emissão declarativa com o CFSSL da Cloudflare ({% include post-ref.html ref_id="pki-automacao-cfssl" text="Parte 4" %}).
 
 Mas o que acontece quando você não quer (ou não pode) depender de uma autoridade central?
 
@@ -529,14 +529,14 @@ Ao longo de cinco posts densos, percorremos os modelos fundamentais de confianç
 
 Não existe um modelo vencedor absoluto: cada arquitetura resolveu um trade-off operacional diferente.
 - Quando você precisa autenticar daemons distribuídos e microsserviços com controle centralizado rígido, o **X.509 automatizado via CFSSL ou Ansible** é o rei indiscutível.
-- Quando você precisa dar acesso de shell para engenheiros em centenas de VMs sem dor de cabeça de revogação, os **Certificados SSH** são imbatíveis.
+- Quando você precisa dar acesso de shell para engenheiros em centenas de VMs sem dor de cabeça de revogação, os {% include post-ref.html ref_id="certificados-ssh" text="Certificados SSH" %} são imbatíveis.
 - E quando você precisa assinar seu código, proteger comunicações sem intermediários e manter o controle irrevogável da sua identidade criptográfica, o **OpenPGP** continua sendo a fortaleza definitiva.
 
 Com este encerramento da série **Criptografia na Prática**, temos a base conceitual e operacional completa para os desafios de infraestrutura que virão pela frente em nossos clusters e servidores.
 
 ## Referências
 
-[^1]: **Why Do You Need PGP? (Phil Zimmermann, 1991)** {*Phil Zimmermann Official Site*} ([Link](https://www.philzimmermann.com/EN/essays/WhyI涵WrotePGP.html))
+[^1]: **Why Do You Need PGP? (Phil Zimmermann, 1991)** {*Phil Zimmermann Official Site*} ([Link](https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html))
 
 [^2]: **RFC 9580: OpenPGP (Crypto-Refresh)** {*IETF Datatracker*} ([Link](https://datatracker.ietf.org/doc/html/rfc9580))
 
@@ -544,7 +544,7 @@ Com este encerramento da série **Criptografia na Prática**, temos a base conce
 
 [^4]: **Ed25519: High-speed high-security signatures** {*Daniel J. Bernstein et al.*} ([Link](https://ed25519.cr.yp.to/))
 
-[^5]: **The OpenPGP Web of Trust Explained** {*Rubinstein / GnuPG Documentation*} ([Link](https://www.gnupg.org/gph/en/manual/x334.html))
+[^5]: **The GNU Privacy Handbook** {*GnuPG Documentation*} ([Link](https://www.gnupg.org/gph/en/manual.html))
 
 [^6]: **RFC 9580 §10: Web Key Directory (WKD)** {*IETF Datatracker*} ([Link](https://datatracker.ietf.org/doc/html/rfc9580#section-10))
 
