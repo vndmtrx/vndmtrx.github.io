@@ -39,6 +39,10 @@ O Chapéu Azul escolhe a postura pelo domínio técnico (padrão genérico: *Aud
 - 🧠 [Cético de IA](refs/posturas/cetico-ia.md): Soluções determinísticas e econômicas acima de inferência probabilística.
 - 📖 [Redator Didático](refs/posturas/redator-didatico.md): Clareza conceitual, ergonomia cognitiva e baixo atrito de manutenção (DX).
 - 👤 [Usuário do Mundo Real](refs/posturas/usuario-mundo-real.md): Usabilidade intuitiva, tolerância a erros e acessibilidade (UX).
+- ✍️ [Professor de Português](refs/posturas/professor-de-portugues.md): Vernacularidade, naturalidade idiomática, coesão gramatical e caça a "traduzês" e anomalias linguísticas.
+- 📚 [Professor de Literatura](refs/posturas/professor-de-literatura.md): Qualidade narrativa, progressão, domínio de estilo e prosa, e contenção de estereótipos e clichês.
+- 🔪 [Caçador de Slop](refs/posturas/cacador-de-slop.md): Detecção implacável de tiques de LLM em PT-BR (melodrama cinematográfico, falsas dicotomias `"não é X, é Y"`, clichês de IA e simetrias artificiais), respeitando a fronteira autoral.
+- 🎙️ [O Autor](refs/posturas/o-autor.md): Voz autoral do Eduardo — discernimento estético ("eu escreveria isso?"), posicionamento sem diplomacia, choque entre rigor técnico/erudição e deboche brasileiro.
 
 *Heurísticas sob demanda:* [DRY](refs/principios/dry-vs-aha.md) | [KISS/YAGNI](refs/principios/kiss-e-yagni.md) | [SOLID](refs/principios/solid.md) | [12-Factor](refs/principios/12-factor.md) | [Segurança/POLP](refs/principios/seguranca-polp.md).
 
