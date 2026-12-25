@@ -236,6 +236,19 @@ def validate_front_matter(fm: Dict[str, object], path: Optional[Path] = None) ->
     if "author" in fm and not isinstance(fm["author"], list):
         issues.append(Issue("ERRO", 1, "front-matter", "Campo 'author' deve ser lista YAML (ex.: - \"Eduardo N. S. R.\")."))
 
+    date_val = fm.get("date")
+    if isinstance(date_val, str):
+        m_time = re.search(r"\b(\d{2}):(\d{2}):(\d{2})\b", date_val)
+        if m_time and (m_time.group(2) == "00" or m_time.group(3) == "00"):
+            issues.append(
+                Issue(
+                    "ERRO",
+                    1,
+                    "date-time-round",
+                    f"Horario em 'date' deve ser sempre quebrado (minutos e segundos nunca zerados; encontrado: '{date_val}').",
+                )
+            )
+
     perm = fm.get("permalink")
     series = fm.get("series")
     if isinstance(series, str) and series and isinstance(perm, str):

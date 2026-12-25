@@ -51,7 +51,7 @@ title: "Título do Post"
 subtitle: "Tagline marcante que sintetiza o post"
 author:
   - "Eduardo N. S. R."
-date: YYYY-MM-DD HH:MM:SS GMT-3
+date: YYYY-MM-DD HH:MM:SS GMT-3 # Horário SEMPRE quebrado (minutos e segundos nunca inteiros/zerados, ex.: 10:17:43)
 ref_id: identificador-unico-imutavel # Chave semântica única usada em post-ref.html (nunca muda)
 permalink: /posts/slug-curto/ # Avulsos: /posts/<slug>/ | Séries: /tutoriais/<trilha>/<slug>/
 category: Tutoriais # Tutoriais | Artigos | Ensaios | Crônicas
