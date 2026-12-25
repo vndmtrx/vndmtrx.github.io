@@ -101,17 +101,20 @@
     .node.vs span {
       color: #1e293b !important;
     }
-    .node.key rect {
+    .node.key rect,
+    .node.key polygon {
       fill: #f1f5f9 !important;
       stroke: #64748b !important;
       stroke-width: 1.5px !important;
     }
-    .node.neutral rect {
+    .node.neutral rect,
+    .node.neutral polygon {
       fill: #ffffff !important;
-      stroke: var(--pico-muted-border-color) !important;
+      stroke: #94a3b8 !important;
       stroke-width: 1.5px !important;
     }
-    .node.failure rect {
+    .node.failure rect,
+    .node.failure polygon {
       fill: #fef2f2 !important;
       stroke: var(--accent-red) !important;
       stroke-width: 1.5px !important;
@@ -120,7 +123,8 @@
     .node.failure span {
       color: #991b1b !important;
     }
-    .node.info rect {
+    .node.info rect,
+    .node.info polygon {
       fill: #eff6ff !important;
       stroke: #3b82f6 !important;
       stroke-width: 1.5px !important;
@@ -129,7 +133,8 @@
     .node.info span {
       color: #1e40af !important;
     }
-    .node.warning rect {
+    .node.warning rect,
+    .node.warning polygon {
       fill: #fffbeb !important;
       stroke: #d97706 !important;
       stroke-width: 1.5px !important;
@@ -138,7 +143,8 @@
     .node.warning span {
       color: #92400e !important;
     }
-    .node.success rect {
+    .node.success rect,
+    .node.success polygon {
       fill: #f0fdf4 !important;
       stroke: var(--accent-green) !important;
       stroke-width: 1.5px !important;
@@ -146,6 +152,12 @@
     .node.success .label,
     .node.success span {
       color: #166534 !important;
+    }
+    .messageText {
+      paint-order: stroke !important;
+      stroke: var(--pico-card-background-color) !important;
+      stroke-width: 5px !important;
+      stroke-linejoin: round !important;
     }
     .cluster rect {
       fill: #f8fafc !important;
@@ -184,7 +196,8 @@
     .node.vs span {
       color: #f8f8f2 !important;
     }
-    .node.key rect {
+    .node.key rect,
+    .node.key polygon {
       fill: #34352f !important;
       stroke: #66d9ef !important;
       stroke-width: 1.5px !important;
@@ -193,16 +206,18 @@
     .node.key span {
       color: #f8f8f2 !important;
     }
-    .node.neutral rect {
+    .node.neutral rect,
+    .node.neutral polygon {
       fill: #1e1f1c !important;
-      stroke: var(--pico-muted-border-color) !important;
+      stroke: #64748b !important;
       stroke-width: 1.5px !important;
     }
     .node.neutral .label,
     .node.neutral span {
       color: #f8f8f2 !important;
     }
-    .node.failure rect {
+    .node.failure rect,
+    .node.failure polygon {
       fill: #3a1d28 !important;
       stroke: var(--accent-red) !important;
       stroke-width: 1.5px !important;
@@ -211,7 +226,8 @@
     .node.failure span {
       color: #ffb4c8 !important;
     }
-    .node.info rect {
+    .node.info rect,
+    .node.info polygon {
       fill: #1e293b !important;
       stroke: #60a5fa !important;
       stroke-width: 1.5px !important;
@@ -220,7 +236,8 @@
     .node.info span {
       color: #bfdbfe !important;
     }
-    .node.warning rect {
+    .node.warning rect,
+    .node.warning polygon {
       fill: #332415 !important;
       stroke: #fbbf24 !important;
       stroke-width: 1.5px !important;
@@ -229,7 +246,8 @@
     .node.warning span {
       color: #fde68a !important;
     }
-    .node.success rect {
+    .node.success rect,
+    .node.success polygon {
       fill: #1d3322 !important;
       stroke: var(--accent-green) !important;
       stroke-width: 1.5px !important;
@@ -237,6 +255,20 @@
     .node.success .label,
     .node.success span {
       color: #c9f5a2 !important;
+    }
+    .note {
+      fill: #332415 !important;
+      stroke: #fbbf24 !important;
+    }
+    .noteText,
+    .noteText tspan {
+      fill: #fde68a !important;
+    }
+    .messageText {
+      paint-order: stroke !important;
+      stroke: var(--pico-card-background-color) !important;
+      stroke-width: 5px !important;
+      stroke-linejoin: round !important;
     }
     .cluster rect {
       fill: #1e1f1c !important;
