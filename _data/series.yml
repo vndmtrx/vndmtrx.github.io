@@ -449,3 +449,43 @@ elixir:
   url: "/tutoriais/elixir/"
   icon: "fas fa-tint"
   description: "Anotações e conceitos práticos sobre a linguagem Elixir e a máquina virtual BEAM: imutabilidade, pattern matching expressivo e organização modular de projetos com Umbrella apps."
+
+ciclo-de-vida-ia:
+  title: "Ciclo de Vida de Software na Era da IA"
+  slug: "ciclo-de-vida-ia"
+  url: "/tutoriais/ciclo-de-vida-ia/"
+  icon: "fas fa-cogs"
+  total_planned: 10
+  repo: "https://github.com/vndmtrx/a-que-ponto-chegamos"
+  description: "Da história dos DLCs ao AI-DLC: aplicando DDD, SDD, BDD, CDD, TDD, EDD, Harness com Antigravity, Operations/DevOps/ODD e Engenharia de Software Seguro (STRIDE) na construção real do ledger de frota a-que-ponto-chegamos."
+  parts:
+    - part: 1
+      ref_id: aidlc-01-dlcs-ao-ai-dlc
+      title: "Do Cascata ao AI-DLC: por que programar com IA exige engenharia de verdade"
+    - part: 2
+      ref_id: aidlc-02-ddd-dominio
+      title: "DDD na prática: modelando o domínio antes de escrever código com IA"
+    - part: 3
+      ref_id: aidlc-03-sdd-especificacao
+      title: "SDD na prática: especificação viva antes do primeiro commit de código"
+    - part: 4
+      ref_id: aidlc-04-bdd-comportamento
+      title: "BDD na prática: comportamento verificável antes do primeiro teste"
+    - part: 5
+      ref_id: aidlc-05-cdd-contratos
+      title: "CDD na prática: contratos rígidos e paralelismo com agentes"
+    - part: 6
+      ref_id: aidlc-06-tdd-testes
+      title: "TDD na prática: o corrimão determinístico para código gerado por IA"
+    - part: 7
+      ref_id: aidlc-07-edd-evals
+      title: "EDD na prática: evals executáveis e regressão visual na era de IA"
+    - part: 8
+      ref_id: aidlc-08-harness-implementacao
+      title: "Harness na prática: orquestrando a obra e fechando o ciclo com IA"
+    - part: E1
+      ref_id: aidlc-e1-devops-odd
+      title: "Operations, DevOps e ODD: observabilidade e resiliência em produção"
+    - part: E2
+      ref_id: aidlc-e2-seguranca-stride
+      title: "Engenharia de Software Seguro: Threat Modeling e STRIDE no Ledger de Frota"
