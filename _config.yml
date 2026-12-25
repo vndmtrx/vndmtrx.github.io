@@ -41,7 +41,7 @@ gfm_admonitions:
 kramdown:
   input: GFM
   smart_quotes: ["apos", "apos", "quot", "quot"]
-  toc_levels: 2..3
+  toc_levels: 2..5
 
 pagination:
   enabled: true
