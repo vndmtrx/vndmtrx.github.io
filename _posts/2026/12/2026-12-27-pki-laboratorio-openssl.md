@@ -4,14 +4,13 @@ title: "PKI com OpenSSL, Parte 2 - Laboratório"
 subtitle: "Root offline, intermediária com rédea curta e mTLS de verdade, tudo no braço com openssl ca"
 author:
   - "Eduardo N. S. R."
-date: 2026-11-07 10:00:00 GMT-3
+date: 2026-12-27 15:07:23 GMT-3
 ref_id: pki-laboratorio-openssl
 permalink: /tutoriais/criptografia/pki-laboratorio-openssl/
 category: Tutoriais
 tags: [Criptografia, Segurança, OpenSSL, Linux]
 series: Criptografia na Prática
 mermaid: true
-published: false
 cite: true
 ---
 
@@ -35,28 +34,42 @@ Segundo, sobrevivência profissional. Em larga escala, você vai acabar usando H
 
 ```mermaid
 flowchart TD
-    subgraph OfflineZone["Zona Offline (Cofre / Mídia Desconectada)"]
-        RootKey["Chave Privada Root<br>(ECDSA P-384 / AES-256)"] --> RootCA["Example Root CA<br>(Autoassinada / 10 Anos)"]
+    subgraph OfflineZone["Zona Offline (Cofre)"]
+        RootKey["<b>Chave Root</b><br/>P-384 · AES-256"] --> RootCA["<b>Root CA</b><br/>Autoassinada · 10a"]
     end
 
-    subgraph OnlineZone["Zona Online (Bastion / Servidor de Infra)"]
-        RootCA -->|"Assina com pathlen:0 e nameConstraints"| IntermediateCA["Example Intermediate CA<br>(ECDSA P-384 / 3 Anos)"]
-        IntKey["Chave Privada Intermediate<br>(ECDSA P-384 / AES-256)"] --> IntermediateCA
+    subgraph OnlineZone["Zona Online (Infra)"]
+        direction LR
+        IntKey["<b>Chave Interm.</b><br/>P-384 · AES-256"] --> IntermediateCA["<b>Intermediate CA</b><br/>P-384 · 3a"]
     end
 
-    subgraph EndEntities["Folhas Finais (Serviços e Usuários)"]
-        IntermediateCA -->|"serverAuth"| Srv["Servidor Web: php-01<br>(ECDSA P-256 / 90 Dias)"]
-        IntermediateCA -->|"clientAuth"| Dev["Operador: João<br>(mTLS / PKCS#12 / 30 Dias)"]
-        IntermediateCA -->|"clientAuth"| QA["Pentester: Antônio<br>(mTLS / PKCS#12 / 30 Dias)"]
+    RootCA -->|"pathlen:0<br/>nameConstraints"| IntermediateCA
+
+    subgraph EndEntities["Folhas Finais"]
+        Srv["<b>php-01</b><br/>P-256 · 90d"]
+        Dev["<b>João (Dev)</b><br/>mTLS · 30d"]
+        QA["<b>Antônio (QA)</b><br/>mTLS · 30d"]
     end
 
+    IntermediateCA -->|"serverAuth"| Srv
+    IntermediateCA -->|"clientAuth"| Dev
+    IntermediateCA -->|"clientAuth"| QA
+
+    class RootKey,IntKey neutral;
     class RootCA key;
     class IntermediateCA warning;
     class Srv info;
     class Dev,QA success;
+
+    linkStyle 2 stroke:#f59e0b,stroke-width:2px;
+    linkStyle 3 stroke:#3b82f6,stroke-width:2px;
+    linkStyle 4,5 stroke:#22c55e,stroke-width:2px;
 ```
 
 A regra de ouro da nossa arquitetura é a segregação estrita: a Root CA emite um único certificado na vida (o da Intermediária) e volta na hora para o cofre offline. Toda emissão cotidiana de servidores e clientes fica sob responsabilidade exclusiva da Intermediária.
+
+> [!WARNING]
+> **Nota sobre o futuro das chaves públicas:** Neste laboratório usamos **ECDSA P-384** para as CAs e **ECDSA P-256** para os certificados folha, que continuam sendo o padrão prático mais seguro e compatível hoje. Porém, diante dos anúncios recentes do NIST para transição pós-quântica e de novas descobertas na área, escolhas baseadas em criptografia clássica de chave pública precisarão ser revisadas no futuro (inclusive com migração gradual para algoritmos como ML-DSA). Vou aprofundar esse cenário em um post futuro.
 
 ## A Arquitetura Física e os Arquivos de Configuração
 
@@ -157,6 +170,7 @@ nameConstraints = critical, permitted;DNS:.example.com, permitted;DNS:example.co
 [ crl_ext ]
 authorityKeyIdentifier=keyid:always
 ```
+{: data-filename="root.cnf"}
 
 Preste muita atenção na seção `[ v3_intermediate_ca ]`. É aqui que a mágica da segurança defensiva acontece:
 - `basicConstraints = critical, CA:true, pathlen:0`: O `pathlen:0` estipula que a autoridade intermediária pode assinar certificados para servidores e clientes finais, mas **NÃO pode criar outras CAs subordinadas** abaixo dela. Se alguém tentar criar uma sub-CA com ela, a cadeia quebra.
@@ -238,6 +252,7 @@ authorityInfoAccess = OCSP;URI:http://ocsp.example.com:2560
 [ crl_ext ]
 authorityKeyIdentifier=keyid:always
 ```
+{: data-filename="intermediate.cnf"}
 
 > [!WARNING] O Perigo Oculto de `copy_extensions = copyall`
 > Note que configuramos `copy_extensions = copy`. Isso instrui o OpenSSL a preservar extensões passadas na solicitação (como o `subjectAltName` vindo do CSR). Nunca, sob hipótese alguma, utilize `copy_extensions = copyall` em uma CA de produção. O modo `copyall` copia cegamente qualquer extensão que o solicitante injetar no CSR, permitindo que um usuário mal-intencionado mande um pedido contendo `basicConstraints = CA:TRUE` e transforme seu certificado comum de desenvolvedor em uma autoridade certificadora plena sem o seu consentimento.
@@ -517,7 +532,7 @@ $ openssl s_server -accept 8443 \
     -cert intermediate/certs/php-01.crt \
     -key intermediate/private/php-01.key \
     -CAfile intermediate/certs/ca-chain.pem \
-    -Verify 2 -www
+    -Verify 2 -verify_return_error -www
 ```
 
 Entendendo os parâmetros:
@@ -525,6 +540,7 @@ Entendendo os parâmetros:
 - `-cert` e `-key`: O certificado e a chave do servidor.
 - `-CAfile ca-chain.pem`: A lista de autoridades que o servidor aceita para autenticar os clientes que baterem à porta.
 - `-Verify 2`: Exige obrigatoriamente que o cliente apresente um certificado válido e interrompe o aperto de mão se a validação falhar.
+- `-verify_return_error`: Sem esta flag, o `s_server` apenas registra o erro de verificação no log e deixa a conexão seguir. Com ela, qualquer falha na validação do certificado do cliente aborta o handshake.
 - `-www`: Devolve uma página de diagnóstico com status TLS caso a conexão HTTP seja bem-sucedida.
 
 ### 2. Conectando com o Cliente do João
@@ -557,13 +573,14 @@ Acceptable client certificate CA names
 O canal mTLS foi estabelecido com louvor: criptografia ponta a ponta com autenticação mútua rigorosa baseada em chaves assimétricas.
 
 ### 3. Testando via cURL
-Também podemos validar a mesma transação com o utilitário `curl`:
+Também podemos validar a mesma transação com o utilitário `curl`. Diferente do `s_client`, o `curl` confere o hostname contra o SAN, e o nosso certificado só vale para `php-01.example.com` (e não para `localhost`). Por isso usamos `--resolve` para apontar esse nome para a máquina local, sem mexer no `/etc/hosts`:
 
 ```bash
-$ curl --cacert root/certs/root.crt \
+$ curl --resolve php-01.example.com:8443:127.0.0.1 \
+       --cacert root/certs/root.crt \
        --cert intermediate/certs/joao.crt \
        --key intermediate/private/joao.key \
-       https://localhost:8443/
+       https://php-01.example.com:8443/
 ```
 
 O `curl` processa a resposta perfeitamente, sem emitir um único aviso de erro.
@@ -689,12 +706,15 @@ $ openssl s_client -connect localhost:8443 \
 Na tela do servidor `s_server`, a tentativa de fraude é abatida imediatamente:
 
 ```text
-ERROR
-Verification error: unable to get local issuer certificate
-4048...:error:0A000086:SSL routines:tls_post_process_client_certificate:certificate verify failed
+depth=0 CN=antonio
+verify error:num=20:unable to get local issuer certificate
+40C7...:error:0A000086:SSL routines:tls_process_client_certificate:certificate verify failed:../ssl/statem/statem_srvr.c:3928:
 ```
 
-Como o certificado do Antônio não descende da cadeia configurada no `-CAfile ca-chain.pem` do servidor, o handshake é abortado antes que qualquer payload seja trafegado.
+Como o certificado do Antônio não descende da cadeia configurada no `-CAfile ca-chain.pem` do servidor, o handshake é abortado antes que qualquer payload seja trafegado. Isso só acontece porque subimos o servidor com `-verify_return_error`; sem a flag, o erro apareceria no log e a conexão seguiria normalmente.
+
+> [!NOTE] O cliente pode não ver o erro de imediato
+> No TLS 1.3, o cliente conclui o handshake antes de o servidor validar o certificado dele. Por isso o `s_client` do Antônio pode exibir `Verify return code: 0 (ok)` (esse código se refere à validação do servidor, não à do cliente). A prova da rejeição está no log do `s_server`, ou em uma tentativa posterior de ler ou escrever na conexão.
 
 ### Resumo Diagnóstico de Erros do OpenSSL Verify
 

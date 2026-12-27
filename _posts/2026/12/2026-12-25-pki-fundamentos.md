@@ -4,7 +4,8 @@ title: "PKI com OpenSSL, Parte 1 - Fundamentos"
 subtitle: "Tudo aquilo que o certificado SSH deixou de fora: a sopa de letrinhas finalmente explicada"
 author:
   - "Eduardo N. S. R."
-date: 2026-12-25 00:00:00 GMT-3
+date: 2026-12-25 00:13:47 GMT-3
+modified_date: 2026-12-27 15:07:23 GMT-3
 ref_id: pki-fundamentos
 permalink: /tutoriais/criptografia/pki-fundamentos/
 category: Tutoriais
@@ -576,7 +577,7 @@ Serviços de grande porte frequentemente consolidam dezenas de domínios sob a m
 
 **2. A Morte do Common Name na Prática**
 
-Gere um certificado autoassinado de teste onde o hostname `meu-servidor.local` seja colocado exclusivamente no campo `CN` do Subject DN, sem configurar nenhuma extensão `subjectAltName`. Em seguida, teste a verificação desse hostname pelo OpenSSL usando o parâmetro `-verify_hostname meu-servidor.local`. O que o verificador responde e por quê?
+Gere um certificado autoassinado de teste onde o hostname `meu-servidor.local` esteja no campo `CN` do Subject DN, mas a extensão `subjectAltName` liste apenas um outro nome (`outro-servidor.local`). Em seguida, teste a verificação desse hostname pelo OpenSSL usando o parâmetro `-verify_hostname meu-servidor.local`. O que o verificador responde e por quê?
 
 <details markdown="1">
 <summary>Ver resposta</summary>
@@ -584,28 +585,29 @@ Gere um certificado autoassinado de teste onde o hostname `meu-servidor.local` s
 Gerando um certificado com o padrão obsoleto da década de 1990:
 
 ```bash
-# Gerar certificado autoassinado contendo apenas CN, sem SAN
+# Gerar certificado autoassinado com o hostname no CN e um SAN diferente
 $ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
-    -keyout sem-san.key -out sem-san.crt -days 1 \
-    -subj "/CN=meu-servidor.local" 2>/dev/null
+    -keyout com-san.key -out com-san.crt -days 1 \
+    -subj "/CN=meu-servidor.local" \
+    -addext "subjectAltName = DNS:outro-servidor.local" 2>/dev/null
 
 # Testar a verificação de hostname segundo as normas modernas
-$ openssl verify -CAfile sem-san.crt -verify_hostname meu-servidor.local sem-san.crt
+$ openssl verify -CAfile com-san.crt -verify_hostname meu-servidor.local com-san.crt
 ```
 
-A resposta do terminal é categórica:
+A resposta do terminal:
 
 ```text
-CN = meu-servidor.local
-error 62 at 0 depth lookup: Hostname mismatch
-error sem-san.crt: verification failed
+CN=meu-servidor.local
+error 62 at 0 depth lookup: hostname mismatch
+error com-san.crt: verification failed
 ```
 
-Mesmo que o certificado seja a própria raiz confiável (`-CAfile sem-san.crt`) e o Subject exiba explicitamente `CN = meu-servidor.local`, o validador moderno do OpenSSL (em conformidade rigorosa com a RFC 6125 e a RFC 9525) recusa a conexão com `error 62: Hostname mismatch`. 
+Mesmo que o certificado seja a própria raiz confiável (`-CAfile com-san.crt`) e o Subject exiba explicitamente `CN=meu-servidor.local`, o OpenSSL recusa o nome com `error 62: hostname mismatch`. Já o nome que está no SAN passa: `openssl verify -CAfile com-san.crt -verify_hostname outro-servidor.local com-san.crt` retorna `OK`.
 
-Para validação de hostnames em TLS, clientes modernos ignoram o campo Common Name. Se a identidade não constar numa entrada `DNS:` ou `IP:` dentro do `subjectAltName`, a conexão é abortada na hora.
+A RFC 6125 e a RFC 9525 mandam validar a identidade do servidor contra as entradas `DNS:` e `IP:` do `subjectAltName`, e não contra o Common Name. Por compatibilidade com certificados antigos, o `openssl verify` ainda faz um *fallback* para o CN, mas **apenas quando o certificado não tem nenhuma entrada DNS no SAN**. Se você repetir o teste sem a extensão `subjectAltName`, o mesmo comando devolve `OK`. Por isso o exercício coloca um SAN diferente: assim o CN é ignorado, como fazem navegadores e clientes modernos. Em produção, nunca dependa do CN.
 
-*Para limpar os arquivos de teste: `rm -f sem-san.key sem-san.crt`.*
+*Para limpar os arquivos de teste: `rm -f com-san.key com-san.crt`.*
 
 </details>
 
