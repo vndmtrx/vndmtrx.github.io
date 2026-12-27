@@ -4,7 +4,7 @@ title: "ML :: Entendendo os Tensores antes das Redes Neurais"
 subtitle: "Um mergulho prático em memória, dimensões, tipos e eixos no PyTorch para ficar à vontade com o básico antes de encarar o primeiro modelo"
 author:
   - "Eduardo N. S. R."
-date: 2026-12-08 16:11:00 GMT-3
+date: 2026-12-08 16:11:23 GMT-3
 ref_id: ml-tensores-basico
 permalink: /tutoriais/mente-latente/tensores-basico/
 category: Tutoriais

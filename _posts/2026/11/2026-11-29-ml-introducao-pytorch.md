@@ -4,7 +4,7 @@ title: "ML :: Introdução ao PyTorch, Laboratório e Hello World"
 subtitle: "Montando a oficina da série Mente Latente com Docker e uv, rodando o primeiro tensor com gráfico, testes em pytest e baseline real em CPU e RTX 3070"
 author:
   - "Eduardo N. S. R."
-date: 2026-11-29 09:48:00 GMT-3
+date: 2026-11-29 09:48:17 GMT-3
 modified_date: 2026-11-29 13:11:36 GMT-3
 ref_id: ml-introducao-pytorch
 permalink: /tutoriais/mente-latente/introducao-pytorch/
