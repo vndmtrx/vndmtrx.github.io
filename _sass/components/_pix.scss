@@ -16,6 +16,10 @@ body.pix-modal-open {
   bottom: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  margin: 0;
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
@@ -29,7 +33,11 @@ body.pix-modal-open {
   padding: 1rem;
   box-sizing: border-box;
 
-  &.is-active {
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
     opacity: 1;
     visibility: visible;
 

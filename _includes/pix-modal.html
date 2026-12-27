@@ -1,6 +1,5 @@
 <!-- Modal do Pix / Apoie -->
-<div id="pix-modal-overlay" class="pix-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true"
-  aria-labelledby="pix-modal-title" onclick="handlePixOverlayClick(event)">
+<dialog id="pix-modal-overlay" class="pix-modal-overlay" aria-labelledby="pix-modal-title">
   <div class="pix-modal-dialog">
     <button type="button" class="pix-modal-close" onclick="closePixModal()" aria-label="Fechar">&times;</button>
 
@@ -34,72 +33,5 @@
       <p class="pix-modal-thanks">Se este post te ajudou de alguma forma, muito obrigado pelo apoio! ❤️</p>
     </div>
   </div>
-</div>
-
-<script>
-  function openPixModal() {
-    var modal = document.getElementById('pix-modal-overlay');
-    if (modal) {
-      modal.classList.add('is-active');
-      modal.setAttribute('aria-hidden', 'false');
-      document.documentElement.classList.add('pix-modal-open');
-      document.body.classList.add('pix-modal-open');
-    }
-  }
-
-  function closePixModal() {
-    var modal = document.getElementById('pix-modal-overlay');
-    if (modal) {
-      modal.classList.remove('is-active');
-      modal.setAttribute('aria-hidden', 'true');
-      document.documentElement.classList.remove('pix-modal-open');
-      document.body.classList.remove('pix-modal-open');
-    }
-  }
-
-  function handlePixOverlayClick(e) {
-    if (e.target.id === 'pix-modal-overlay') {
-      closePixModal();
-    }
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' || e.key === 'Esc') {
-      closePixModal();
-    }
-  });
-
-  function copyPixKey() {
-    var pixInput = document.getElementById('pix-key-input');
-    var copyBtn = document.getElementById('pix-copy-btn');
-    var copyIcon = document.getElementById('pix-copy-icon');
-    var copyText = document.getElementById('pix-copy-text');
-    if (!pixInput) return;
-
-    var textToCopy = pixInput.value;
-
-    function onCopied() {
-      if (copyBtn) copyBtn.classList.add('is-copied');
-      if (copyIcon) copyIcon.textContent = '✓';
-      if (copyText) copyText.textContent = 'Copiado!';
-
-      setTimeout(function () {
-        if (copyBtn) copyBtn.classList.remove('is-copied');
-        if (copyIcon) copyIcon.textContent = '📋';
-        if (copyText) copyText.textContent = 'Copiar';
-      }, 2500);
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(textToCopy).then(onCopied).catch(function () {
-        pixInput.select();
-        document.execCommand('copy');
-        onCopied();
-      });
-    } else {
-      pixInput.select();
-      document.execCommand('copy');
-      onCopied();
-    }
-  }
-</script>
+</dialog>
+<script defer src="{{ '/assets/js/pix-modal.js' | relative_url }}"></script>
