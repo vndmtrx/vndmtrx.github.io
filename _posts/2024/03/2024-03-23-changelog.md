@@ -2,8 +2,8 @@
 layout: post
 title: "Changelog & Notas de Lançamento"
 subtitle: "Registro cronológico das melhorias de layout, design system e qualidade de vida do blog"
-date: 2024-03-23 08:00:00 -0300
-modified_date: 2026-12-10 21:05:00 -0300
+date: 2024-03-23 08:00:00 GMT-3
+modified_date: 2026-12-10 21:05:00 GMT-3
 author:
   - "Eduardo N. S. R."
 ref_id: changelog

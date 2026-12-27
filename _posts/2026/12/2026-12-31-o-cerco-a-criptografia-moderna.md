@@ -4,7 +4,7 @@ title: "O Cerco à Criptografia Moderna"
 subtitle: "ETH, Riemann em Lean 4, NSA e o trimestre de 2026 que tirou o sono do pessoal da criptografia: o que realmente quebrou, o que é só pânico e o que fazer agora?"
 author:
   - "Eduardo N. S. R."
-date: 2026-12-29 10:17:43 GMT-3
+date: 2026-12-31 23:59:59 GMT-3
 ref_id: o-cerco-a-criptografia-moderna
 permalink: /posts/o-cerco-a-criptografia-moderna/
 category: Artigos
@@ -13,7 +13,7 @@ math: true
 mermaid: true
 ---
 
-Em novembro de 2026, o clima azedou de vez entre matemáticos e físicos teóricos. Gente que dedicou a carreira inteira a uma conjectura de 167 anos gravava vídeos abatida ou saía das discussões públicas, digerindo o baque de ver um problema histórico resolvido por uma máquina em questão de semanas. Mais do que espanto técnico, pesou a constatação seca de que o ritmo humano de pesquisa deixou de ser o gargalo da matemática.
+Este é o último post do blog em 2026, e eu confesso que não era bem assim que queria fechar o ano. Gosto de terminar dezembro com algum projeto divertido de homelab ou uma daquelas curiosidades de infraestrutura que dão vontade de abrir o terminal no feriado. Só que em novembro de 2026 o clima azedou de vez entre matemáticos e físicos teóricos. Gente que dedicou a carreira inteira a uma conjectura de 167 anos gravava vídeos abatida ou saía das discussões públicas, digerindo o baque de ver um problema histórico resolvido por uma máquina em questão de semanas. Mais do que espanto técnico, pesou a constatação seca de que o ritmo humano de pesquisa deixou de ser o gargalo da matemática.
 
 E Riemann foi só um dos cinco baques daquele trimestre.
 
@@ -646,6 +646,12 @@ O que acabou foi a margem de folga para deixar infraestrutura envelhecer sem man
 O RSA-1024 morreu na prática em setembro. O Chrome marcou 15 de março de 2027 para aposentar CAs públicas P-256. E a combinação de coleta antecipada (HNDL) com progresso matemático acelerado por IA significa que segredos de longa duração protegidos apenas por criptografia clássica de 256 bits não têm mais a garantia de vinte anos que tinham ontem.
 
 Ignore o apocalipse de linha do tempo e desconfie de alerta críptico de agência. Inventarie suas chaves, mate o legado fraco, ligue híbridos pós-quânticos onde já estão prontos e automatize a rotação antes que a próxima quebra apareça. Porque ela vai aparecer, e a diferença entre um incidente contido e um fim de semana inteiro no Slack é conseguir trocar sua cadeia de certificados em horas, sem depender de heroísmo às três da manhã.
+
+Se eu tiver que ser sincero neste último post do ano, fico dividido. Como alguém que se importa com privacidade e segurança, olho para o que vem pela frente e vejo tempos sombrios para a criptografia. A sensação de abrigo tranquilo que a matemática nos deu por décadas acabou, e defender sistemas vai ficar cada vez mais ingrato.
+
+Ao mesmo tempo, o meu lado nerd de computação não consegue fingir tristeza por tudo. Cada barreira que cai na teoria da complexidade e cada demonstração que sai do papel é um salto absurdo para a ciência. A gente celebra a descoberta com uma mão e corre para trocar as chaves do servidor com a outra.
+
+Pois, como diz o lema deste blog, se a criptografia fosse proibida, ~~fbzragr bf sbenf qn yrv grevnz cevinpvqnqr~~ somente os foras da lei teriam privacidade. Nós passamos décadas temendo o dia em que algum Estado tentaria proibir a matemática por decreto; o problema é que agora nem a própria criptografia está mais a salvo. Sem ela, o que sobra é um mundo de paredes de vidro. Bem-vindo a 2027.
 
 ## Referências
 
