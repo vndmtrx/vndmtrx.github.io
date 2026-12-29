@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/pico.min.css' | relative_url }}">
   <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- feed_meta -%}
+  <link type="text/plain" rel="author" href="{{ '/humans.txt' | relative_url }}" />
 
   {%- if page.layout == "post" and page.cite -%}
     <meta name="citation_title" content="{{ page.title | escape }}">

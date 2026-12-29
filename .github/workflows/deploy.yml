@@ -1,4 +1,4 @@
-name: Deploy Jekyll site to Pages
+name: Build and Deploy Site
 
 on:
   push:
@@ -26,23 +26,92 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
           cache-version: 0
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
       - name: Build with Jekyll
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: jekyll-site
+          path: _site
 
-  deploy:
+  deploy-cloudflare:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout (for functions/)
+        uses: actions/checkout@v7
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: jekyll-site
+          path: _site
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=vndmtrx
+
+  deploy-github-redirect:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Generate redirect site
+        run: |
+          mkdir -p redirect_site
+          cat << 'EOF' > redirect_site/index.html
+          <!DOCTYPE html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Este site mudou de endereço</title>
+            <meta name="robots" content="noindex">
+            <style>
+              body { font-family: system-ui, -apple-system, sans-serif; max-width: 600px; margin: 10vh auto; padding: 0 1.5rem; line-height: 1.6; color: #222; }
+              a { color: #0969da; }
+              code { background: #f4f4f4; padding: 0.15rem 0.35rem; border-radius: 4px; word-break: break-all; }
+            </style>
+          </head>
+          <body>
+            <h1>Esta página mudou</h1>
+            <p>O blog agora está em <a id="dest-link" href="https://vndmtrx.uai.udi.br/">https://vndmtrx.uai.udi.br/</a>.</p>
+            <p>Você será redirecionado automaticamente em <strong id="countdown">10</strong> segundos.</p>
+            <p><a id="now-link" href="https://vndmtrx.uai.udi.br/">Clique aqui para ir agora</a>.</p>
+            <script>
+              (function () {
+                var target = "https://vndmtrx.uai.udi.br" + window.location.pathname + window.location.search + window.location.hash;
+                document.getElementById("dest-link").href = target;
+                document.getElementById("dest-link").textContent = target;
+                document.getElementById("now-link").href = target;
+                var seconds = 10;
+                var el = document.getElementById("countdown");
+                var timer = setInterval(function () {
+                  seconds -= 1;
+                  if (seconds <= 0) {
+                    clearInterval(timer);
+                    window.location.replace(target);
+                  } else {
+                    el.textContent = seconds;
+                  }
+                }, 1000);
+              })();
+            </script>
+          </body>
+          </html>
+          EOF
+          cp redirect_site/index.html redirect_site/404.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: redirect_site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

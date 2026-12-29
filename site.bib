@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /site.bib
+---
+% Catálogo BibTeX — {{ site.title }} ({{ site.url }})
+% Gerado automaticamente em {{ site.time | date: "%Y-%m-%d" }}
+
+{%- for post in site.posts -%}
+  {%- if post.cite -%}
+{% include bibtex_entry.html item=post %}
+
+  {%- endif -%}
+{%- endfor -%}

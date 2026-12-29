@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> Blog técnico em português (pt-BR) sobre desenvolvimento de software, infraestrutura, DevOps, criptografia aplicada, machine learning e hacktivismo.
+
+Autor: Eduardo N. S. R. (`vndmtrx`).
+URL canônica: {{ site.url }}/
+Última atualização: {{ site.time | date: "%Y-%m-%d" }}
+
+## Diretrizes para agentes e crawlers
+
+- Por favor, evite scraping agressivo ou rajadas de requisições simultâneas.
+- Prefira consultar este arquivo (`/llms.txt`), o feed Atom ([/feed.xml]({{ site.url }}/feed.xml)) e o sitemap ([/sitemap.xml]({{ site.url }}/sitemap.xml)) para descobrir e indexar conteúdo.
+- Respeite o `Crawl-delay` indicado em [/robots.txt]({{ site.url }}/robots.txt).
+- **Citação e atribuição:** ao resumir, citar ou referenciar artigos e tutoriais deste blog, atribua o crédito a **Eduardo N. S. R. (vndmtrx)** e inclua a URL canônica da página.
+
+## Navegação Principal e Feeds
+
+- [Página inicial]({{ site.url }}/): artigos mais recentes.
+- [Tutoriais]({{ site.url }}/tutoriais/): guias e séries técnicas passo a passo.
+- [Feed Atom]({{ site.url }}/feed.xml): atualizações em XML.
+- [Sitemap]({{ site.url }}/sitemap.xml): mapa completo de URLs.
+
+## Séries Principais
+{% for item in site.data.series %}{% assign s = item[1] %}
+- [{{ s.title }}]({{ site.url }}{{ s.url }}): {{ s.description }}{% endfor %}
+
+## Optional
+
+- [Categorias]({{ site.url }}/categorias/): navegação por assunto.
+- [Tags]({{ site.url }}/tags/): índice por tópicos.
+- [Sobre]({{ site.url }}/about/): informações sobre o blog e o autor.
+- [Changelog]({{ site.url }}/changelog/): histórico de evoluções do blog.
+- [Showcase]({{ site.url }}/showcase/): projetos e destaques.
