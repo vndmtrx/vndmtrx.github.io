@@ -23,6 +23,10 @@ description: >
 
 # Build settings
 # --------------
+include:
+  - .well-known
+  - _headers
+
 # Plugins
 plugins:
  - jekyll-feed

@@ -1,0 +1,36 @@
+{
+  "subject": "acct:vndmtrx@tech.lgbt",
+  "aliases": [
+    "https://tech.lgbt/@vndmtrx",
+    "https://tech.lgbt/users/vndmtrx"
+  ],
+  "links": [
+    {
+      "rel": "http://webfinger.net/rel/profile-page",
+      "type": "text/html",
+      "href": "https://tech.lgbt/@vndmtrx"
+    },
+    {
+      "rel": "self",
+      "type": "application/activity+json",
+      "href": "https://tech.lgbt/users/vndmtrx"
+    },
+    {
+      "rel": "http://ostatus.org/schema/1.0/subscribe",
+      "template": "https://tech.lgbt/authorize_interaction?uri={uri}"
+    },
+    {
+      "rel": "https://w3id.org/fep/3b86/Create",
+      "template": "https://tech.lgbt/share?text={content}"
+    },
+    {
+      "rel": "https://w3id.org/fep/3b86/Object",
+      "template": "https://tech.lgbt/authorize_interaction?uri={object}"
+    },
+    {
+      "rel": "http://webfinger.net/rel/avatar",
+      "type": "image/jpeg",
+      "href": "https://media.tech.lgbt/accounts/avatars/112/982/870/473/731/128/original/b3230e5c98181f64.jpg"
+    }
+  ]
+}
