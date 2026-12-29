@@ -2,12 +2,12 @@
 layout: null
 permalink: /site.bib
 ---
-% Catálogo BibTeX — {{ site.title }} ({{ site.url }})
-% Gerado automaticamente em {{ site.time | date: "%Y-%m-%d" }}
+@comment{Catálogo BibTeX - {{ site.title }} ({{ site.url }})}
+@comment{Gerado automaticamente em {{ site.time | date: "%Y-%m-%d" }}}
 
-{%- for post in site.posts -%}
-  {%- if post.cite -%}
-{% include bibtex_entry.html item=post %}
-
-  {%- endif -%}
-{%- endfor -%}
+@comment{Séries de Tutoriais}
+{% assign serie_pages = site.pages | where: "layout", "serie" | sort: "title" %}{% for p in serie_pages %}{% assign s_data = site.data.series[p.series_key] %}{% assign s_title = s_data.title | default: p.title %}{% assign s_posts = site.posts | where: "series", s_title %}{% if s_posts.size > 0 %}
+{% include bibtex_entry.html item=p is_serie=true cite_title=s_title %}{% endif %}{% endfor %}
+@comment{Postagens Individuais}
+{% for post in site.posts %}{% if post.cite %}
+{% include bibtex_entry.html item=post %}{% endif %}{% endfor %}

@@ -15,7 +15,7 @@ URL canônica: {{ site.url }}/
 - Por favor, evite scraping agressivo ou rajadas de requisições simultâneas.
 - Prefira consultar este arquivo (`/llms.txt`), o feed Atom ([/feed.xml]({{ site.url }}/feed.xml)) e o sitemap ([/sitemap.xml]({{ site.url }}/sitemap.xml)) para descobrir e indexar conteúdo.
 - Respeite o `Crawl-delay` indicado em [/robots.txt]({{ site.url }}/robots.txt).
-- **Citação e atribuição:** ao resumir, citar ou referenciar artigos e tutoriais deste blog, atribua o crédito a **Eduardo N. S. R. (vndmtrx)** e inclua a URL canônica da página.
+- **Citação e atribuição:** ao resumir, citar ou referenciar artigos e tutoriais deste blog, atribua o crédito a **Eduardo N. S. R. (vndmtrx)** e inclua a URL canônica da página. Referências prontas em BibTeX estão disponíveis em [/site.bib]({{ site.url }}/site.bib).
 
 ## Navegação Principal e Feeds
 
@@ -23,10 +23,15 @@ URL canônica: {{ site.url }}/
 - [Tutoriais]({{ site.url }}/tutoriais/): guias e séries técnicas passo a passo.
 - [Feed Atom]({{ site.url }}/feed.xml): atualizações em XML.
 - [Sitemap]({{ site.url }}/sitemap.xml): mapa completo de URLs.
+- [Catálogo BibTeX]({{ site.url }}/site.bib): referências bibliográficas das séries e artigos publicados.
 
 ## Séries Principais
-{% for item in site.data.series %}{% assign s = item[1] %}
-- [{{ s.title }}]({{ site.url }}{{ s.url }}): {{ s.description }}{% endfor %}
+{% for item in site.data.series %}{% assign s = item[1] %}{% assign s_posts = site.posts | where: "series", s.title %}{% if s_posts.size > 0 %}
+- [{{ s.title }}]({{ site.url }}{{ s.url }}): {{ s.description }}{% endif %}{% endfor %}
+
+## Artigos Recentes
+{% for post in site.posts limit:10 %}
+- [{{ post.title }}]({{ site.url }}{{ post.url }}){% if post.subtitle %}: {{ post.subtitle }}{% endif %}{% endfor %}
 
 ## Optional
 
@@ -35,3 +40,4 @@ URL canônica: {{ site.url }}/
 - [Sobre]({{ site.url }}/about/): informações sobre o blog e o autor.
 - [Changelog]({{ site.url }}/changelog/): histórico de evoluções do blog.
 - [Showcase]({{ site.url }}/showcase/): projetos e destaques.
+- [humans.txt]({{ site.url }}/humans.txt): créditos, stack e política de privacidade.
