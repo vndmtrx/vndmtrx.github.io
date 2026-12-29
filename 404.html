@@ -58,7 +58,7 @@ permalink: /404.html
     border-radius: 6px;
     padding: 0;
     margin: 48px auto 0;
-    width: 100%;
+    width: calc(100% - 4px);
     max-width: 600px;
     height: 185px;
     overflow: hidden;
@@ -140,9 +140,24 @@ permalink: /404.html
     color: var(--dino-muted);
   }
   .controls-hint {
-    margin: 14px 0 44px;
-    font-size: 0.85rem;
+    margin: 14px 0 6px;
+    font-size: 0.75rem;
     color: var(--dino-muted);
+  }
+  .dino-404-repo {
+    margin: 0 0 24px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-wrap: balance;
+    color: var(--dino-muted);
+  }
+  .dino-404-repo a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dino-404-repo a:hover {
+    color: var(--dino);
   }
   .mobile-combat-controls {
     position: absolute;
@@ -218,9 +233,10 @@ permalink: /404.html
   <div class="controls-hint">
     Espaço/↑ pular • ↓ abaixar • ← defender • → atacar • QWER selecionar
   </div>
+  <div class="dino-404-repo">
+    Curtiu o Dino? Ele é baseado no código original do <a href="https://source.chromium.org/chromium/chromium/src/+/main:components/neterror/resources/dino_game/" target="_blank" rel="noopener noreferrer">Chromium</a> e mora em <a href="https://github.com/vndmtrx/t-rex-reloaded" target="_blank" rel="noopener noreferrer">vndmtrx/t-rex-reloaded</a>.
+  </div>
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
-  <p><a href="{{ '/' | relative_url }}">← Voltar para a página inicial</a></p>
 </div>
 
 <script type="module" src="/assets/404/index.js"></script>
