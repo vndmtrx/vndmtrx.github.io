@@ -43,13 +43,12 @@
   </g>
 
   <!-- Divisória vertical -->
-  <line x1="462" y1="125" x2="462" y2="516" stroke="#dee2e6" stroke-width="2" />
+  <line x1="462" y1="132" x2="462" y2="494" stroke="#dee2e6" stroke-width="2" />
 
   <!-- Identidade editorial (direita) -->
-  <text x="512" y="234" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell, sans-serif" font-size="120" font-weight="800" letter-spacing="-2" fill="#212529">Vndmtrx</text>
-  <rect x="512" y="260" width="165" height="5.5" rx="2.75" fill="#1dcaad" />
-  <text x="512" y="326" font-family="'Source Serif 4', Georgia, serif" font-size="40" font-style="italic" font-weight="400" fill="#6c757d">Vi Veri Vniversum Vivvs Vici</text>
-  <text x="512" y="393" font-family="'Source Serif 4', Georgia, serif" font-size="36" font-weight="500" fill="#343a40">Infraestrutura · Machine Learning</text>
-  <text x="512" y="440" font-family="'Source Serif 4', Georgia, serif" font-size="36" font-weight="500" fill="#343a40">Segurança · Hacktivismo</text>
-  <text x="512" y="510" font-family="'Source Code Pro', monospace" font-size="32" font-weight="500" fill="#007a8a">vndmtrx.github.io</text>
+  <text x="512" y="252" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell, sans-serif" font-size="120" font-weight="800" letter-spacing="-2" fill="#212529">Vndmtrx</text>
+  <rect x="512" y="280" width="165" height="5.5" rx="2.75" fill="#1dcaad" />
+  <text x="512" y="348" font-family="'Source Serif 4', Georgia, serif" font-size="40" font-style="italic" font-weight="400" fill="#6c757d">Vi Veri Vniversum Vivvs Vici</text>
+  <text x="512" y="416" font-family="'Source Serif 4', Georgia, serif" font-size="36" font-weight="500" fill="#343a40">Infraestrutura · Machine Learning</text>
+  <text x="512" y="464" font-family="'Source Serif 4', Georgia, serif" font-size="36" font-weight="500" fill="#343a40">Segurança · Hacktivismo</text>
 </svg>
