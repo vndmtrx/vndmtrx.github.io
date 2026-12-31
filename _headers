@@ -10,6 +10,11 @@
 /assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/labs/*
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+
 /.well-known/webfinger
   Content-Type: application/jrd+json; charset=utf-8
   Access-Control-Allow-Origin: *

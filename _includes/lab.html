@@ -1,0 +1,46 @@
+{%- assign lab_id = include.id -%}
+{%- assign lab_widget = include.widget | default: 'tensor-grid' -%}
+{%- assign lab_preset = include.preset | default: lab_id -%}
+{%- assign lab_title = include.title | default: 'Laboratório Interativo' -%}
+{%- assign lab_mode = include.mode | default: 'inline' -%}
+{%- assign lab_url = '/labs/' | append: lab_id | append: '/' | relative_url -%}
+{%- assign lab_badge = include.badge | default: 'LAB INTERATIVO' -%}
+
+<figure class="ml-lab-embed" data-lab-id="{{ lab_id | escape }}" data-lab-mode="{{ lab_mode | escape }}">
+  {%- if lab_mode == 'iframe' -%}
+    <div class="ml-lab-iframe-shell">
+      <div class="ml-lab-iframe-bar">
+        <span class="ml-lab-iframe-title">{{ lab_title | escape }}</span>
+        <a class="ml-lab-iframe-link" href="{{ lab_url }}" target="_blank" rel="noopener">Abrir página dedicada ↗</a>
+      </div>
+      <iframe
+        class="ml-lab-iframe"
+        src="{{ lab_url }}"
+        title="{{ lab_title | escape }}"
+        loading="lazy"
+        style="height: {{ include.height | default: '520px' }};">
+      </iframe>
+    </div>
+  {%- else -%}
+    <ml-lab
+      lab-id="{{ lab_id | escape }}"
+      widget="{{ lab_widget | escape }}"
+      preset="{{ lab_preset | escape }}"
+      title="{{ lab_title | escape }}"
+      badge="{{ lab_badge | escape }}"
+      standalone-url="{{ lab_url }}">
+      <div class="ml-lab-fallback">
+        <p class="ml-lab-fallback-title"><strong>{{ lab_title | escape }}</strong></p>
+        {%- if include.summary -%}
+          <p class="ml-lab-fallback-summary">{{ include.summary | escape }}</p>
+        {%- endif -%}
+        <p class="ml-lab-fallback-link">
+          <a href="{{ lab_url }}">Abrir laboratório interativo em tela dedicada ↗</a>
+        </p>
+      </div>
+    </ml-lab>
+  {%- endif -%}
+  {%- if include.caption -%}
+    <figcaption class="ml-lab-caption">{{ include.caption | escape }}</figcaption>
+  {%- endif -%}
+</figure>

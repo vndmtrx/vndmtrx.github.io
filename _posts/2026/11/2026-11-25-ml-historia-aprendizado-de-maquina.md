@@ -5,7 +5,7 @@ subtitle: "Do neurônio desenhado no papel em 1943 aos modelos fundacionais: o m
 author:
   - "Eduardo N. S. R."
 date: 2026-11-25 10:17:42 GMT-3
-modified_date: 2026-11-28 22:48:30 GMT-3
+modified_date: 2026-12-31 15:24:17 GMT-3
 ref_id: ml-historia-aprendizado-de-maquina
 permalink: /tutoriais/mente-latente/historia-aprendizado-de-maquina/
 redirect_from:
@@ -391,6 +391,7 @@ As regras do jogo para os próximos posts são simples:
 2. **Zero saltos mágicos:** toda simplificação (como o bias virando `w0 * 1`, a transposta `X @ W.T` ou o `log-sum-exp`) será aberta de forma explícita antes de virar uma linha compacta.
 3. **Construir -> Quebrar -> Consertar -> Construir:** seguindo o espírito construcionista de Seymour Papert, vamos quebrar nossos modelos de propósito (estourar `eta`, causar *Dying ReLU*, vazar dados) para aprender depurando.
 4. **Módulos reutilizáveis:** cada capítulo vira um pacote Python (`cap_01_introducao`, `cap_02_tensores_basico`...) testado com `pytest`, de onde os capítulos seguintes importam os tijolos que você mesmo construiu.
+5. **Laboratórios visuais no navegador:** nos capítulos em que enxergar a geometria ajuda a destravar o código (tensores, *broadcasting*, `stride`, neurônios, gradientes e atenção), você encontra experimentos interativos embutidos direto no texto (sem instalação, com opção de tela cheia) complementando o Jupyter.
 
 No próximo post (**Capítulo 01**), abrimos a caixa de ferramentas: vamos entender o papel do PyTorch, configurar nosso ambiente com `uv` e Docker/Jupyter e rodar nosso primeiro *Hello World* tensorial com `pytest` verde.
 

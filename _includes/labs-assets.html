@@ -1,0 +1,5 @@
+{%- assign lab_v = site.time | date: '%s' -%}
+<script defer src="{{ '/assets/js/labs/core/dados-inmet-dia.js' | relative_url }}?v={{ lab_v }}"></script>
+<script defer src="{{ '/assets/js/labs/core/tensor-grid-motor.js' | relative_url }}?v={{ lab_v }}"></script>
+<script defer src="{{ '/assets/js/labs/widgets/ml-lab-shell.js' | relative_url }}?v={{ lab_v }}"></script>
+<script defer src="{{ '/assets/js/labs/widgets/tensor-grid.js' | relative_url }}?v={{ lab_v }}"></script>

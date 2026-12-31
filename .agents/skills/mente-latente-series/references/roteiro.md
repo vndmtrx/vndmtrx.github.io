@@ -6,7 +6,7 @@ A série **Mente Latente** existe para construir, de forma lenta, orgânica e se
 
 Em vez de focar em deduções matemáticas formais de livro-texto, o enfoque matemático puro é deixado de lado em prol do **aprendizado por experimentação**: o objetivo é entender o problema que cada tecnologia resolve, abrir as simplificações práticas antes de compactá-las e seguir o construcionismo de Seymour Papert (*Construir -> Quebrar -> Consertar -> Construir*). A matemática formal aparece apenas quando estritamente necessária para destravar o código ou indicada em referências para aprofundamento.
 
-Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `caderno.ipynb` (bancada interativa no Jupyter), `codigo.py` + `__init__.py` (tijolos reutilizáveis pelos capítulos seguintes) e `test_cap_XX.py` (validação via `pytest`), além de exercícios práticos de exploração de parâmetros.
+Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `caderno.ipynb` (bancada interativa no Jupyter), `codigo.py` + `__init__.py` (tijolos reutilizáveis pelos capítulos seguintes) e `test_cap_XX.py` (validação via `pytest` — incluindo **testes oráculo** com `torch.allclose` contra a API oficial do PyTorch e casos de borda numéricos/de *shape* sempre que implementarmos uma primitiva do zero), além de exercícios práticos de exploração de parâmetros.
 
 ---
 
@@ -34,7 +34,7 @@ Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `cad
 
 ### Cap 04 — Memória e Hardware: `view`, `reshape`, `contiguous` e GPU (`cap_04_memoria_hardware`)
 - **Problema:** Entender quando uma operação copia memória ou só muda a "visão" dos dados.
-- **Conteúdo:** `stride`, `view` vs `reshape`, `contiguous()`, movimentação `.to(device)` e benchmark simples CPU vs GPU.
+- **Conteúdo:** `stride`, `view` vs `reshape`, `contiguous()`, cálculo de pegada de memória (`numel() * element_size()`) e custo de cópias implícitas, movimentação `.to(device)` e benchmark simples CPU vs GPU.
 
 ---
 
@@ -214,7 +214,7 @@ Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `cad
 
 ### Cap 44 — O Limite da MLP em Imagens (`cap_44_mlp_mnist`)
 - **Problema:** Achatar uma imagem 28×28 destrói a topologia espacial.
-- **Conteúdo:** Experimento com MLP no MNIST, contagem de parâmetros e sensibilidade a deslocamentos.
+- **Conteúdo:** Experimento com MLP no MNIST, contagem explícita de parâmetros e estimativa de FLOPs, e sensibilidade a deslocamentos.
 
 ### Cap 45 — Convolução 2D: Filtros e Bordas (`cap_45_conv2d`)
 - **Problema:** Detectar padrões locais independentemente da posição.
@@ -222,7 +222,7 @@ Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `cad
 
 ### Cap 46 — Stride, Padding e Canais 3D (`cap_46_stride_padding_canais`)
 - **Problema:** Controlar dimensões espaciais e entender múltiplos canais.
-- **Conteúdo:** Respondendo *"o filtro da 2ª camada não tem só 25 pesos?"* — geometria 3D de entrada/saída.
+- **Conteúdo:** Respondendo *"o filtro da 2ª camada não tem só 25 pesos?"* — geometria 3D de entrada/saída e confronto prático de parâmetros e FLOPs (MLP vs Conv2D).
 
 ### Cap 47 — Pooling e LeNet no MNIST (`cap_47_lenet`)
 - **Problema:** Reduzir dimensão espacial preservando informação relevante.
@@ -458,7 +458,7 @@ Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `cad
 
 ### Cap 98 — Escala e Inferência: *Mixed Precision*, *Gradient Accumulation* e Quantização (`cap_98_escala_quantizacao`)
 - **Problema:** Rodar treinos e inferência de modelos maiores em hardware comum.
-- **Conteúdo:** `bf16`/`fp16`, acumulação de gradientes e quantização (`int8`/`int4`).
+- **Conteúdo:** Orçamento prático de VRAM (pesos + gradientes + estados do AdamW + ativações), `bf16`/`fp16`, acumulação de gradientes e quantização (`int8`/`int4`).
 
 ---
 
@@ -466,8 +466,8 @@ Cada capítulo é um módulo Python importável (`cap_XX_<nome>/`) contendo `cad
 
 - **E1 — *Double Descent*:** quebrando o dogma da curva clássica em U.
 - **E2 — *Grokking*:** memorização vs generalização tardia em aritmética modular ($a + b \pmod p$) com *Weight Decay*.
-- **E3 — Anatomia LLaMA/Qwen:** `RMSNorm`, `SwiGLU` e `RoPE`.
-- **E4 — `KV Cache` na Prática:** acelerando geração autoregressiva de $O(n^2)$ para $O(n)$ por passo.
+- **E3 — Anatomia LLaMA/Qwen:** `RMSNorm`, `SwiGLU`, `RoPE` e **GQA (*Grouped-Query Attention*)**.
+- **E4 — `KV Cache` na Prática:** acelerando geração autoregressiva de $O(n^2)$ para $O(n)$ por passo, com orçamento de VRAM em bytes por token (e o ganho direto do GQA de E3).
 - **E5 — *Mixture of Experts* (MoE):** roteamento esparso escolhendo especialistas por token.
 - **E6 — Além da Atenção Quadrática:** *State Space Models* (SSMs / intuição do Mamba).
 - **E7 — Interpretabilidade Mecanística:** *Sparse Autoencoders* (SAEs) abrindo a caixa-preta de Transformers.

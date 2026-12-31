@@ -11,6 +11,7 @@ category: Tutoriais
 tags: [PyTorch, Broadcasting, Tensores, Machine Learning, Inteligência Artificial]
 series: Mente Latente
 mermaid: true
+labs: true
 cite: true
 published: false
 ---
@@ -95,6 +96,15 @@ print("Shape preservado:", destaque.shape)
 ```
 
 Onde a máscara é `True`, entra a temperatura original; onde é `False`, entra `NaN`, preservando o formato `(3, 24)`. No repositório, `filtrar_temperaturas_por_limiar()` reúne a máscara, a contagem, os valores 1D e o tensor de destaque em um único dicionário.
+
+{% include lab.html
+   id="cap03-slicing-mascaras"
+   widget="tensor-grid"
+   preset="cap03-slicing-mascaras"
+   badge="CAP 03 · INDEXAÇÃO"
+   title="Fatiamento (view) vs Máscara Booleana (cópia 1D) vs torch.where"
+   caption="Explore os três mecanismos sobre a grade cidades_2d (3 x 24) e compare shape de saída e compartilhamento de memória."
+   summary="Laboratório interativo comparando fatiamento [:, ini:fim:passo] (view 2D), máscara booleana > 30 °C ou [18, 25] °C (cópia achatada 1D) e torch.where (preserva a grade 3 x 24)." %}
 
 > [!TIP] Operadores lógicos em máscaras
 > Em tensores PyTorch, nunca use `and`, `or` ou `not` do Python puro (eles disparam `RuntimeError` porque o Python tenta converter o tensor inteiro em um único booleano). Use sempre `&` (E), `|` (OU) e `~` (NÃO) com parênteses em volta de cada comparação: `(cidades_2d >= 18.0) & (cidades_2d <= 25.0)`.
@@ -191,6 +201,15 @@ tensor([[11., 12., 13.],
 ```
 
 Você queria somar dois vetores de 3 elementos e receber 3 números (`[11, 22, 33]`). O PyTorch alinhou `(3, 1)` com `(1, 3)` pela direita, viu `1` encontrando `3` nos dois eixos e expandiu os dois para uma **matriz 3x3**! Em uma função de perda de rede neural, esse bug não trava o script: ele só destrói silenciosamente os gradientes e faz o modelo nunca convergir.
+
+{% include lab.html
+   id="cap03-broadcasting"
+   widget="tensor-grid"
+   preset="cap03-broadcasting"
+   badge="CAP 03 · BROADCASTING"
+   title="Alinhamento à direita, stride=0 e armadilhas de broadcasting"
+   caption="Compare o alinhamento válido (3, 24) - (3, 1), o erro (3, 24) - (3,) e a armadilha silenciosa (3, 1) + (3,) -> (3, 3)."
+   summary="Simulador da regra de broadcasting do PyTorch exibindo o alinhamento à direita, o stride virtual 0 sem cópia de RAM, o RuntimeError de (3, 24) - (3,) e a expansão silenciosa de (3, 1) + (3,) para (3, 3)." %}
 
 > [!WARNING] Proteja suas operações com asserts de shape
 > Sempre que somar ou subtrair tensores vindos de etapas diferentes do código (como saída de um modelo e rótulos `y`), verifique se os dois têm o mesmo `ndim` e `shape`, ou coloque um `assert resultado.shape == esperado` logo depois da operação. É uma linha barata que economiza horas de depuração.

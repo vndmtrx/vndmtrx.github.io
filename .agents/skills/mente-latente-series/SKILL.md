@@ -21,6 +21,7 @@ Herda integralmente voz, antipadrões, ritmo, invariantes e validação (`script
   tags: [TagEspecifica1, TagEspecifica2, Machine Learning, Inteligência Artificial]
   math: true # Sempre que houver fórmulas KaTeX
   mermaid: true # Sempre que houver diagramas Mermaid
+  labs: true # Sempre que o post embutir laboratórios visuais JS ({% include lab.html %})
   ```
 - **Trilha e Repositório:** Página em `tutoriais/mente-latente.md` (`/tutoriais/mente-latente/`), metadados em `_data/series.yml` e repositório parceiro [vndmtrx/mente_latente](https://github.com/vndmtrx/mente_latente), onde cada post é um módulo Python importável (`cap_01_introducao/`, `cap_02_tensores_basico/`, ...).
 - **Callout de Abertura (na introdução, sempre APÓS o 1º parágrafo para não poluir o `post.excerpt` do Jekyll, e antes do primeiro `##`):**
@@ -38,6 +39,7 @@ Herda integralmente voz, antipadrões, ritmo, invariantes e validação (`script
 - **Override de Exercícios (Obrigatório):** Todo post técnico exige `## Exercícios` calibrados ao nível do capítulo (nos primeiros capítulos, começar simples e sem geração de gráficos), seguindo [formatacao-avancada.md](../blog-posts/references/formatacao-avancada.md). Varie os cenários e números em relação aos exemplos do corpo (sem clonar os dados do texto, mas 100% reproduzíveis com o que foi ensinado), mantenha `caderno.ipynb` sem gabarito/spoilers e **teste todas as soluções dos blocos `<details>` em `test_cap_XX.py` via `pytest`**.
 - **Sem Citações Numeradas para Frente:** Evite citar números de capítulos ou fases futuras ("no Capítulo 4", "na Fase 3") no texto; use referências genéricas ("nos posts futuros"). Citações para trás (posts já publicados via `post-ref.html`) são bem-vindas.
 - **Diagramas Mermaid:** Seguir [formatacao-avancada.md](../blog-posts/references/formatacao-avancada.md).
+- **Laboratórios Visuais Interativos JS:** Quando o capítulo incluir widgets embutidos (`labs: true` + `{% include lab.html ... %}`), seguir o contrato técnico, o Design System `--lab-*` e a regra de autossuficiência sem JS (fallback para RSS/livro) definidos em [_docs/SPEC-LABS.md](../../../_docs/SPEC-LABS.md).
 - **Extensão e Foco (Sem Copiar o Manual):** Use ~3.500 palavras de prosa apenas como referência elástica, nunca como meta rígida que gere enchimento em capítulos introdutórios (*easy*). Não reescreva o manual do PyTorch/NumPy: foque no alicerce (*groundwork*) que sustenta a série, desconstrua abstrações com calma e aponte com links diretos para a documentação oficial para catálogos extensos de API.
 - **Benchmarks e Extras:** Quando houver medições de hardware/benchmark (reaproveitando `medir_tempo` / `executar_baseline_hardware` de `cap_01_introducao`), separe-as em uma seção `## Extra` no final para não pesar o fluxo didático principal.
 
@@ -50,13 +52,15 @@ Herda integralmente voz, antipadrões, ritmo, invariantes e validação (`script
 3. **Zero Saltos Mágicos:** Nunca pule simplificações algébricas ou idiomatismos como se fossem óbvios. Toda compressão (absorver o bias como $w_0 \cdot 1$, usar $X W^T$, `log-sum-exp`, `/ sqrt(d_k)` ou reparametrização) deve ser aberta passo a passo no Jupyter antes da forma compacta.
 4. **Um Problema por Post:** Não misture conceitos grandes (Softmax e Gradiente Descendente têm posts próprios). Priorize **o porquê da tecnologia** sobre dedução formal de livro-texto; matemática entra apenas quando destrava a implementação em PyTorch.
 5. **Imutabilidade dos Tijolos Assentados:** Módulos de capítulos já publicados (`cap_XX_...`) são estáveis. Não quebre assinaturas antigas retroativamente; versões evoluídas nascem no capítulo novo.
-6. **Fluxo Jupyter -> Módulo -> `pytest`:** Experimente célula a célula em `caderno.ipynb`, consolide em `codigo.py` (exposto via `__init__.py` para importação nos capítulos seguintes) e valide invariantes e shapes em `test_cap_XX.py` via `pytest`.
+6. **Fluxo Jupyter -> Módulo -> `pytest` (com Testes Oráculo):** Experimente célula a célula em `caderno.ipynb`, consolide em `codigo.py` (exposto via `__init__.py` para importação nos capítulos seguintes) e valide invariantes e *shapes* em `test_cap_XX.py` via `pytest`. Sempre que implementarmos do zero uma primitiva que existe no PyTorch (MSE, BCE, Softmax, Cross-Entropy, Backprop, ReLU/GELU, Dropout, BatchNorm, LayerNorm, Self-Attention, LoRA, etc.), inclua **testes oráculo** (`torch.allclose` contra `torch.nn.functional` / `torch.nn`) e casos de borda (estabilidade numérica, *shapes* extremos, tensores não-contíguos, sem mutação *in-place* silenciosa).
 
 ---
 
 ## 3. Referências sob Demanda
 
 - **Roteiro completo (Post 0 + 13 Fases / 98 capítulos + 9 Extras):** [references/roteiro.md](references/roteiro.md)
+- **Especificação Editorial e Contrato de Livro dos Posts:** [_docs/SPEC-POSTS.md](../../../_docs/SPEC-POSTS.md)
+- **Especificação Técnica e Design System dos Laboratórios Visuais JS:** [_docs/SPEC-LABS.md](../../../_docs/SPEC-LABS.md)
 - **Mapa Epistemológico e Catálogo de Analogias ("Embedding Pessoal"):** [references/lente-epistemologica.md](references/lente-epistemologica.md)
 - **Padrão de Imagens, Gráficos Matplotlib e Dark Mode (`.plot-invert`):** [references/imagens-e-graficos.md](references/imagens-e-graficos.md)
 

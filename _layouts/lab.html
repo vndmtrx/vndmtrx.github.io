@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'pt-BR' }}">
+  {%- include head.html -%}
+  <body class="ml-lab-standalone-body">
+    <header class="ml-lab-standalone-header">
+      <div class="ml-lab-standalone-brand">
+        <a class="ml-lab-standalone-home" href="{{ '/tutoriais/mente-latente/' | relative_url }}">Mente Latente</a>
+        <span class="ml-lab-standalone-sep" aria-hidden="true">/</span>
+        <span class="ml-lab-standalone-title">{{ page.title | escape }}</span>
+      </div>
+      <div class="ml-lab-standalone-actions">
+        {%- if page.chapter_url -%}
+          <a class="ml-lab-standalone-back" href="{{ page.chapter_url | relative_url }}">← Voltar ao capítulo</a>
+        {%- endif -%}
+        <button type="button" id="theme-toggle" class="ml-lab-standalone-theme-btn" title="Alternar tema (Alt+T)" aria-label="Alternar tema">
+          <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path id="theme-icon-path"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="ml-lab-standalone-main">
+      {{ content }}
+    </main>
+
+    {%- include labs-assets.html -%}
+  </body>
+</html>

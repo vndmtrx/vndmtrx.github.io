@@ -5,7 +5,7 @@ subtitle: "Montando a oficina da série Mente Latente com Docker e uv, rodando o
 author:
   - "Eduardo N. S. R."
 date: 2026-11-29 09:48:17 GMT-3
-modified_date: 2026-11-29 13:11:36 GMT-3
+modified_date: 2026-12-31 15:24:17 GMT-3
 ref_id: ml-introducao-pytorch
 permalink: /tutoriais/mente-latente/introducao-pytorch/
 category: Tutoriais
@@ -69,6 +69,8 @@ flowchart LR
 ```
 
 Repare no fluxo acima: o Jupyter serve para sujar as mãos, testar variações e visualizar gráficos. Quando entendemos o que funciona, consolidamos a lógica em `codigo.py`, travamos o comportamento esperado em `test_cap_01.py` e seguimos em frente sabendo que o próximo capítulo pode importar esse código diretamente.
+
+Como complemento visual direto na leitura, vários capítulos da série também trazem **laboratórios interativos embutidos no navegador** (escritos em HTML/JS puro, sem instalação, com botão de tela cheia e página dedicada). Eles não substituem a bancada em Python, mas deixam tangível em tempo real o que normalmente fica escondido no terminal (como cortes por eixo, `stride` na RAM ou pesos de um neurônio), com os motores numéricos validados por testes automatizados contra os mesmos valores gerados no PyTorch.
 
 ## Montando a bancada em minutos
 

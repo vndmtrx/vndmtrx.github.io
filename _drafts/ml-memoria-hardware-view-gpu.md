@@ -11,6 +11,7 @@ category: Tutoriais
 tags: [PyTorch, Memória, GPU, Tensores, Machine Learning, Inteligência Artificial]
 series: Mente Latente
 mermaid: true
+labs: true
 cite: true
 published: false
 ---
@@ -119,6 +120,15 @@ reshape_compartilha_base   : False
 Qual a diferença prática entre `view()` e `reshape()`[^2]?
 - **`view()`** exige memória contígua e **garante** que nunca haverá cópia escondida; se não der para fazer *zero-copy*, ele falha alto e te avisa.
 - **`reshape()`** tenta devolver uma *view* sem copiar quando o tensor está contíguo, mas **aloca uma cópia silenciosamente** quando não está (como depois de um `transpose()` ou `permute()`).
+
+{% include lab.html
+   id="cap04-memoria-stride"
+   widget="tensor-grid"
+   preset="cap04-memoria-stride"
+   badge="CAP 04 · MEMÓRIA"
+   title="Buffer 1D na RAM, stride, view vs clone e Preveja o índice"
+   caption="Aplique view, transpose, fatiamento, contiguous e clone sobre arange(12), mutando [0, 0] e testando o RuntimeError de .view(-1)."
+   summary="Visualizador do mapeamento (i, j) -> offset + i*s0 + j*s1 entre grade 2D e buffer linear 1D, com mutação compartilhada em views, isolamento de clone/contiguous, erro de transpose().view(-1) e desafio de cálculo do índice na RAM." %}
 
 > [!IMPORTANT] Regra de bancada entre view e reshape
 > Em código de treino sensível a memória (ou quando você quer ter certeza absoluta de que não está duplicando um tensor gigante no meio de um laço), prefira `.view()` (ou `.contiguous().view()` explícito). Quando a prioridade for ergonomia e o custo de uma eventual cópia for irrelevante, `.reshape()` resolve sem burocracia.

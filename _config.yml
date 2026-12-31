@@ -27,6 +27,21 @@ include:
   - .well-known
   - _headers
 
+collections:
+  labs:
+    output: true
+    permalink: /labs/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: labs
+    values:
+      layout: lab
+      sitemap: false
+      noindex: true
+      labs: true
+
 # Plugins
 plugins:
  - jekyll-feed

@@ -5,12 +5,14 @@ subtitle: "Um mergulho prático em memória, dimensões, tipos e eixos no PyTorc
 author:
   - "Eduardo N. S. R."
 date: 2026-12-08 16:11:23 GMT-3
+modified_date: 2026-12-31 15:24:17 GMT-3
 ref_id: ml-tensores-basico
 permalink: /tutoriais/mente-latente/tensores-basico/
 category: Tutoriais
 tags: [PyTorch, Tensores, NumPy, Machine Learning, Inteligência Artificial]
 series: Mente Latente
 mermaid: true
+labs: true
 cite: true
 ---
 
@@ -346,6 +348,15 @@ m1 @ m2 (produto matricial):
 
 Repare que os dois operadores devolvem o mesmo formato `2 x 2`, mas produzem resultados bem diferentes.
 
+{% include lab.html
+   id="cap02-hadamard-matmul"
+   widget="tensor-grid"
+   preset="cap02-hadamard-matmul"
+   badge="CAP 02 · TENSORES"
+   title="Comparador interativo: m1 * m2 contra m1 @ m2 (2x2)"
+   caption="Altere os valores de m1 e m2 e selecione qualquer célula de saída para ver quais posições entram na conta em * e em @."
+   summary="Comparador 2x2 mostrando a multiplicação elemento a elemento ([[2, 0], [3, 8]]) lado a lado com o produto matricial ([[4, 4], [10, 8]]) para as matrizes do exemplo." %}
+
 ### Tirando médias por cidade e por hora com a tesoura no shape
 
 Com os operadores básicos e as armadilhas de formato fora do caminho, podemos voltar para a nossa matriz `cidades_2d` e fechar a investigação. Três perguntas bastam para colocar aquele mapa térmico à prova: qual foi a média geral das três cidades juntas, qual foi a média diária de cada uma e como ficou a curva média hora a hora?
@@ -386,6 +397,15 @@ Confira a tesoura em ação nos dois casos:
 Colocando os dois cortes lado a lado com `plotar_resumo_eixos()`, fica fácil enxergar o que sobra de cada eixo:
 
 ![Comparação visual das reduções por eixo em 13 de julho de 2026: três barras para mean(dim=1) por cidade e curva de 24 horas para mean(dim=0)]({{ '/assets/images/posts/ml-cap-02-tensores-basico/resumo_eixos_temperaturas.png' | relative_url }}){: .plot-invert }
+
+{% include lab.html
+   id="cap02-reducao-eixos"
+   widget="tensor-grid"
+   preset="cap02-reducao-eixos"
+   badge="CAP 02 · TENSORES"
+   title="Tesoura no shape: reduções por eixo no INMET"
+   caption="Alterne entre mean(), mean(dim=1) e mean(dim=0) sobre a grade real cidades_2d (3 x 24) para ver qual eixo desaparece."
+   summary="Laboratório interativo sobre o recorte cidades_2d (Curitiba, Uberlândia e Palmas em 24h) demonstrando mean() -> 19.58 °C, mean(dim=1) -> [9.78, 20.08, 28.89] °C e mean(dim=0) -> curva de 24 horas." %}
 
 Esse único truque mental acompanha você até o final da série, seja calculando média de erro por amostra em um lote 2D ou normalizando probabilidades na última dimensão de um Transformer.
 
