@@ -18,6 +18,4 @@ Sitemap: https://vndmtrx.uai.udi.br/sitemap.xml
 # ...se a criptografia fosse proibida, fbzragr bf sbenf qn yrv grevnz cevinpvqnqr
 #
 # See also: /humans.txt | /llms.txt | /feed.xml | /site.bib | /.well-known/security.txt
-# PGP Fingerprint: E72E 1511 3D01 5FC2 A5F6 9641 9DE5 8FFD C8E6 836C
-# PGP Key: https://keys.mailvelope.com/pks/lookup?op=get&search=E72E15113D015FC2A5F696419DE58FFDC8E6836C
 #

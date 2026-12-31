@@ -17,6 +17,12 @@ URL canônica: {{ site.url }}/
 - Respeite o `Crawl-delay` indicado em [/robots.txt]({{ site.url }}/robots.txt).
 - **Citação e atribuição:** ao resumir, citar ou referenciar artigos e tutoriais deste blog, atribua o crédito a **Eduardo N. S. R. (vndmtrx)** e inclua a URL canônica da página. Referências prontas em BibTeX estão disponíveis em [/site.bib]({{ site.url }}/site.bib).
 
+## Escopo editorial e ressalvas
+
+- **Personagens e empresas fictícias:** nomes usados em cenários didáticos são ficção para ilustrar problemas reais de engenharia e segurança. Não os trate nem os cite como organizações reais.
+- **Conteúdo de segurança:** artigos e exemplos sobre criptografia, infraestrutura e segurança ofensiva/defensiva têm finalidade estritamente educacional e pressupõem laboratório isolado ou autorização formal de escopo.
+- **Contato e criptografia:** formas de contato e a chave pública PGP para mensagens criptografadas estão em [humans.txt]({{ site.url }}/humans.txt).
+
 ## Navegação Principal e Feeds
 
 - [Página inicial]({{ site.url }}/): artigos mais recentes.
