@@ -28,6 +28,6 @@ Open Source: Jekyll, Ruby, PyTorch, OpenSSL, Ansible, Linux.
 Community: EFF, Free Software Foundation, and every reader who questions defaults.
 
 /* PHILOSOPHY */
-Writing: Technical depth without fluff — build from first principles.
+Writing: Technical depth without fluff. Build from first principles.
 Privacy: Telemetry should respect the reader by default.
 Web: Keep the open web simple, fast, and human-readable.
