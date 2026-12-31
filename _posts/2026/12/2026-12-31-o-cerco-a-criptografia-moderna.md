@@ -11,6 +11,7 @@ category: Artigos
 tags: [Criptografia, Segurança, OpenSSL, Complexidade, Pós-Quântica]
 math: true
 mermaid: true
+cite: true
 ---
 
 Este é o último post do blog em 2026, e eu confesso que não era bem assim que queria fechar o ano. Gosto de terminar dezembro com algum projeto divertido de homelab ou uma daquelas curiosidades de infraestrutura que dão vontade de abrir o terminal no feriado. Só que o calendário não deu trégua nem na antevéspera do Réveillon.
