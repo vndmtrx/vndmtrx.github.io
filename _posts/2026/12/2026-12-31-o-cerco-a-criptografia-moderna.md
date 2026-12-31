@@ -13,7 +13,11 @@ math: true
 mermaid: true
 ---
 
-Este é o último post do blog em 2026, e eu confesso que não era bem assim que queria fechar o ano. Gosto de terminar dezembro com algum projeto divertido de homelab ou uma daquelas curiosidades de infraestrutura que dão vontade de abrir o terminal no feriado. Só que em novembro de 2026 o clima azedou de vez entre matemáticos e físicos teóricos. Gente que dedicou a carreira inteira a uma conjectura de 167 anos gravava vídeos abatida ou saía das discussões públicas, digerindo o baque de ver um problema histórico resolvido por uma máquina em questão de semanas. Mais do que espanto técnico, pesou a constatação seca de que o ritmo humano de pesquisa deixou de ser o gargalo da matemática.
+Este é o último post do blog em 2026, e eu confesso que não era bem assim que queria fechar o ano. Gosto de terminar dezembro com algum projeto divertido de homelab ou uma daquelas curiosidades de infraestrutura que dão vontade de abrir o terminal no feriado. Só que o calendário não deu trégua nem na antevéspera do Réveillon.
+
+Não podia deixar de abrir esse post com o pacote que o governo dos Estados Unidos soltou ontem, em 30 de dezembro de 2026 (naquele horário conveniente entre o Natal e a virada, quando metade dos times de infra está em recesso): uma nova declaração conjunta da NSA, CISA, NIST, ONCD e ODNI sobre criptografia pós-quântica[^60], acompanhada das páginas atualizadas de transições criptográficas[^61] e dos cronogramas oficiais do NIST[^62]. Se até a semana passada ainda havia quem tratasse o alerta do início do mês como susto passageiro, agora a lista de alvos tem nome e prazo de corte, mirando em curvas como P-256 e Ed25519. Antes de fechar o texto lá embaixo, eu volto nesses três documentos para destrinchar o que mudou no calendário.
+
+Em novembro de 2026 o clima já tinha azedado de vez entre matemáticos e físicos teóricos. Gente que dedicou a carreira inteira a uma conjectura de 167 anos gravava vídeos abatida ou saía das discussões públicas, digerindo o baque de ver um problema histórico resolvido por uma máquina em questão de semanas. Mais do que espanto técnico, pesou a constatação seca de que o ritmo humano de pesquisa deixou de ser o gargalo da matemática.
 
 E Riemann foi só um dos cinco baques daquele trimestre.
 
@@ -450,6 +454,14 @@ O gargalo comum entre João, Maria, Antônio e Carlos é a **inércia operaciona
 
 Mesmo que um algoritmo subexponencial leve mais cinco ou dez anos para sair do papel e virar ameaça concreta contra P-256 ou RSA-2048, o histórico da indústria mostra que nós levamos *uma década* para aposentar SHA-1 e TLS 1.0. A matemática nos comprou décadas de folga no passado; agora o prazo de transição encolheu. Quem não tem **cripto-agilidade** (a capacidade de inventariar, rotacionar e substituir algoritmos e cadeias de certificados sem derrubar a produção) corre mais risco de cair por um prazo de navegador ou por um certificado vencido esquecido em produção do que por um ataque matemático inédito.
 
+E aqui vale o balde de água fria mais ácido do fim de ano. Em 19 de dezembro, Peter Gutmann publicou na lista `cryptography@metzdowd.com` o texto *Cryptography's Main-Character-Syndrome Problem*[^63] (o mesmo que já tinha chamado a criptoanálise quântica de "teoria das cordas da segurança" em *Why Quantum Cryptanalysis is Bollocks*[^64]) criticando a "síndrome de protagonista" da criptografia. Enquanto a Autoridade Holandesa de Proteção de Dados registrava mais de 500 vazamentos por ciberataque em uma única semana (contra 2.500 no ano inteiro anterior), atribuindo a disparada a agentes de IA explorando falhas comuns em escala[^65], as listas de criptografia empurravam a indústria a "estocar papel higiênico criptográfico" por causa de ameaças que invasores reais contornam sem esforço.
+
+Até os próprios *preprints* citados no pânico entregavam o exagero. Gutmann apontou o artigo *Elliptic Curve Discrete Logarithms in L[1/2, 2] Time*, subido no HexagonMath em 16 de dezembro por Eike Kiltz[^66] com auxílio do OpenAI Codex 6.3: a página traz o aviso explícito de texto gerado por IA sem nenhuma parte verificada ou compreendida por humanos, e o próprio resumo admite que as constantes ocultas tornam o ataque impraticável para NIST P-256 e secp256k1. No mundo real, lembrou Gutmann, milhares de domínios passaram mais de uma década com chaves DKIM abaixo de 1024 bits (incluindo 18 organizações que publicaram a chave privada direto no DNS) sem que ninguém se desse ao trabalho de quebrá-las. Ele resumiu o quadro com uma frase ouvida numa conferência da OWASP: "ninguém nunca foi invadido por rodar TLS 1.0".
+
+O diagnóstico do Gutmann acerta o alvo, mesmo quando ele exagera na dose.
+
+Atacantes reais (agora com agentes de IA escalando o ataque) continuam entrando por falha de controle de acesso, injeção, má configuração e credencial vazada, sem dar a mínima se o seu handshake usa P-256 ou ML-KEM. Só não compro a provocação dele de estacionar em algoritmo de meio século atrás: o invasor comum pode não se importar com a sua curva elíptica, mas o Chrome 164 e o NIST se importam, e ignorar esse calendário derruba o seu serviço em produção.
+
 > [!NOTE] Minha régua pessoal para não enlouquecer com modelo de ameaça
 > Quando eu olho para um sistema meu ou de cliente, tento resistir à tentação de desenhar a arquitetura como se a *República de Veneza* estivesse estacionada na frente do data center com uma van de antenas. Na prática, 90% dos incidentes reais ainda entram por credencial vazada, chave esquecida e certificado vencido. Eu levo HNDL a sério onde o custo de mitigar é quase zero (como ligar `X25519MLKEM768` no proxy reverso) e guardo a energia pesada para matar legado fraco e automatizar rotação.
 
@@ -633,6 +645,38 @@ Se quiser confirmar o algoritmo e a contagem de iterações S2K gravados no cabe
 > 4. **Eleve novas CAs privadas para P-384:** se for criar ou renovar uma PKI interna em 2027, não nasça preso em P-256.
 > 5. **Automatize a rotação:** em vez de tentar adivinhar qual algoritmo vai cair em 2029, garanta que você consegue trocar todos os seus certificados em menos de 24 horas sem intervenção manual.
 
+## O ultimato de 30 de dezembro: NSA, NIST e o novo relógio
+
+Enquanto este artigo já estava fechado para subir na virada do ano, o dia 30 de dezembro de 2026 trouxe o desdobramento que tirou o alarme do começo do mês do terreno das indiretas. No mesmo dia, saíram um comunicado conjunto assinado por NSA, CISA, NIST, ONCD e ODNI[^60] e uma atualização nas páginas *Cryptographic Algorithm Transitions*[^61] e *Transition Timelines*[^62] no portal CSRC do NIST.
+
+Quem achou que Washington recuaria depois da cobrança pública de Bernstein e Lange perdeu a aposta.
+
+A nota das agências retoma a declaração de 2 de dezembro e a vincula à Ordem Executiva EO 14412 (*Securing the Nation Against Advanced Cryptographic Attacks*, assinada em junho de 2026). O recado ao setor privado é seco: o diagnóstico sobre os avanços matemáticos vindos de laboratórios de IA de fronteira continua de pé, a urgência subiu e, desta vez, a lista de algoritmos prioritários veio aberta.
+
+Na primeira fila de remoção imediata entraram três peças que já faziam hora extra em ambientes legados: o velho DSA (*Digital Signature Algorithm*), os grupos Diffie-Hellman descontinuados (citando os grupos IKE 22, 23 e 24, figurinhas carimbadas de túneis IPsec/VPN com histórico ruim de geração de parâmetros) e a criptografia baseada em pareamentos de curvas elípticas (*pairing-based cryptography*). Na fila seguinte, de migração acelerada, veio o corte que atinge a infraestrutura atual: toda criptografia apoiada em curvas elípticas sobre corpos primos fora de P-384 e P-521, citando ECDH P-256, ECDSA P-256 e Ed25519 (sim, até o queridinho Ed25519 entrou no mesmo corte, para tristeza de quem passou a última década trocando chave RSA por ele no SSH).
+
+Esse recorte fecha o diagnóstico forense que vimos lá em cima sobre o PP-26-4956 e o SafeCurves: a régua não mudou. P-384 e P-521 ficaram de fora da corrida de emergência; P-256 e Ed25519 caíram no mesmo cesto porque a linha de corte está no tamanho do grupo abaixo de 384 bits.
+
+Do lado normativo, o portal *Cryptographic Algorithm Transitions*[^61] reúne a trilha técnica de migração do NIST para ML-KEM (FIPS 203), ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), recomendando `ML-KEM-768` e `ML-DSA-65` como conjuntos de parâmetros padrão (e entregando o catálogo completo em JSON e CSV para quem quiser plugar as datas direto na automação de inventário). Mas o aviso mais duro está logo no topo da página *Transition Timelines*[^62]: o NIST declara que as datas publicadas ali **substituem as diretrizes anteriores da SP 800-131A e do NIST IR 8547**. Aquela janela antiga que falava em 2030 para descontinuação e 2035 para proibição geral caducou na canetada de 30 de dezembro.
+
+Mesmo afirmando que avaliou as pesquisas recentes dos laboratórios de IA de fronteira e continua confiante nos seus padrões pós-quânticos, o NIST puxou o calendário inteiro para frente em quatro degraus. A partir de 30 de dezembro de 2026, curvas elípticas menores que 384 bits (incluindo P-256, Ed25519 e P-224) estão em desuso (*deprecated*), enquanto DSA e Diffie-Hellman/MQV de corpo finito com parâmetros do tipo FIPS 186 já estão proibidos (*disallowed*). Após 31 de dezembro de 2027, essas curvas menores que 384 bits passam a proibidas, restando apenas uso legado (verificar assinaturas antigas e recomputar chaves de dados já protegidos).
+
+O aperto continua para os sobreviventes.
+
+Após 31 de dezembro de 2028, os demais algoritmos de chave pública vulneráveis a quânticos (RSA de 2048 bits ou mais, P-384, P-521, Ed448 e Diffie-Hellman *safe-prime* de 2048+ bits) entram em desuso. E após 31 de dezembro de 2032, a proibição passa a ser geral para toda a criptografia de chave pública vulnerável a Shor. (Um alívio escondido nas notas da tabela oficial: mesmo depois de proibidos isoladamente, esses esquemas clássicos continuam aceitos como *um dos componentes* de trocas híbridas ou assinaturas duplas aprovadas, desde que combinados com um algoritmo PQC como `ML-KEM`, o que valida a aposta em híbridos como `SecP256r1MLKEM768` e `X25519MLKEM768`.)
+
+Cruzando o prazo dos navegadores com os três documentos de 30 de dezembro, o calendário que abre 2027 fica assim:
+
+| Data limite | Origem | O que entra no corte | Efeito prático na infraestrutura |
+|---|---|---|---|
+| **Imediato (30/12/2026)** | NIST Timelines / USG Joint Statement | DSA e DH/MQV de corpo finito (parâmetros FIPS 186) proibidos; curvas `< 384` bits (P-256, Ed25519) em desuso | Remoção imediata de DSA, IKE 22-24 e *pairings*; migração recomendada desde já para curvas `< 384` bits |
+| **15/03/2027** | Chrome 164 / Edge / WebView2 | CAs raiz, intermediárias e *cross-certificates* ECDSA P-256 no Chrome Root Store | Tela de bloqueio (*interstitial*) em sites públicos com cadeia P-256 |
+| **31/12/2027** | NIST Timelines | Curvas elípticas menores que 384 bits (P-256, Ed25519, P-224 etc.) | Proibidas para uso isolado (exceção apenas para uso legado ou como componente de híbrido com PQC aprovado) |
+| **31/12/2028** | NIST Timelines (substitui IR 8547) | RSA `>= 2048`, P-384, P-521, Ed448 e DH *safe-prime* `>= 2048` | Entram em desuso (*deprecated*), antecipando em dois anos o antigo marco de 2030 |
+| **31/12/2032** | NIST Timelines (substitui IR 8547) | Todos os algoritmos de chave pública vulneráveis a quânticos | Proibição geral a partir de 2033 (três anos antes do antigo horizonte de 2035), mantendo exceção para uso legado e híbridos |
+
+Se antes alguém na sua empresa ainda olhava para o aviso do Chrome 164 achando que era problema restrito a certificado web público, o pacote de 30 de dezembro acabou com essa folga. O prazo de 31 de dezembro de 2027 no NIST bate em conformidade FIPS, bibliotecas criptográficas e infraestrutura interna. Na prática, isso acrescenta um adendo obrigatório ao checklist acima: além de matar RSA-1024 e auditar TLS, inclua no inventário da próxima semana os túneis IPsec/VPN (para varrer grupos IKE 22, 23 e 24), qualquer resquício de DSA ou *pairings*, e o mapeamento de onde Ed25519 ainda sustenta chaves de identidade de longa duração.
+
 ## Tempo se compra com engenharia
 
 Os últimos noventa dias de 2026 deixaram um recado curto: a matemática não vai mais carregar sua infraestrutura nas costas por vinte anos.
@@ -643,7 +687,7 @@ Na prática, a pilha criptográfica moderna segue de pé. A prova da Hipótese d
 
 O que acabou foi a margem de folga para deixar infraestrutura envelhecer sem manutenção.
 
-O RSA-1024 morreu na prática em setembro. O Chrome marcou 15 de março de 2027 para aposentar CAs públicas P-256. E a combinação de coleta antecipada (HNDL) com progresso matemático acelerado por IA significa que segredos de longa duração protegidos apenas por criptografia clássica de 256 bits não têm mais a garantia de vinte anos que tinham ontem.
+O RSA-1024 morreu na prática em setembro. O Chrome marcou 15 de março de 2027 para aposentar CAs públicas P-256, e o NIST fechou o ano cravando 31 de dezembro de 2027 como linha de corte para curvas abaixo de 384 bits. A combinação de coleta antecipada (HNDL) com progresso matemático acelerado por IA significa que segredos de longa duração protegidos apenas por criptografia clássica de 256 bits não têm mais a garantia de vinte anos que tinham ontem.
 
 Ignore o apocalipse de linha do tempo e desconfie de alerta críptico de agência. Inventarie suas chaves, mate o legado fraco, ligue híbridos pós-quânticos onde já estão prontos e automatize a rotação antes que a próxima quebra apareça. Porque ela vai aparecer, e a diferença entre um incidente contido e um fim de semana inteiro no Slack é conseguir trocar sua cadeia de certificados em horas, sem depender de heroísmo às três da manhã.
 
@@ -714,3 +758,10 @@ Pois, como diz o lema deste blog, se a criptografia fosse proibida, ~~fbzragr bf
 [^57]: **Riemann's Hypothesis and Tests for Primality** {*Journal of Computer and System Sciences*, Gary L. Miller, 1976} ([DOI](https://doi.org/10.1016/S0022-0000%2876%2980043-8))
 [^58]: **Probabilistic Algorithm for Testing Primality** {*Journal of Number Theory*, Michael O. Rabin, 1980} ([DOI](https://doi.org/10.1016/0022-314X%2880%2990084-0))
 [^59]: **Curve25519: New Diffie-Hellman Speed Records** {*PKC 2006*, Daniel J. Bernstein, 2006} ([DOI](https://doi.org/10.1007/11745853_14))
+[^60]: **USG Follow-Up Joint Statement on Post-Quantum Cryptography** {*NSA / CISA / NIST / ONCD / ODNI*, 30/12/2026} ([Link](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/))
+[^61]: **Cryptographic Algorithm Transitions** {*NIST CSRC*, atualizado em 30/12/2026} ([Link](https://csrc.nist.gov/projects/crypto-transitions))
+[^62]: **Cryptographic Algorithm Transitions: Transition Timelines** {*NIST CSRC*, atualizado em 30/12/2026} ([Link](https://csrc.nist.gov/projects/crypto-transitions/timelines))
+[^63]: **Cryptography's Main-Character-Syndrome Problem** {*Lista cryptography@metzdowd.com*, Peter Gutmann, 19/12/2026} ([Link](https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html))
+[^64]: **Why Quantum Cryptanalysis is Bollocks** {*University of Auckland*, Peter Gutmann, 2025/2026} ([Link](https://www.cs.auckland.ac.nz/~pgut001/pubs/bollocks.pdf))
+[^65]: **Aantal datalekken schiet omhoog door AI: ruim 500 in één week** {*NOS Nieuws*, 17/12/2026} ([Link](https://nos.nl/artikel/2644306-aantal-datalekken-schiet-omhoog-door-ai-ruim-500-in-een-week))
+[^66]: **Elliptic Curve Discrete Logarithms in L[1/2, 2] Time** {*HexagonMath*, Eike Kiltz, 16/12/2026} ([Link](https://hexagonmath.org/2612.03048v1))
