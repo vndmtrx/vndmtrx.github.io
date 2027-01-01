@@ -158,6 +158,17 @@ article table th { font-weight: 600; }
   article table th, article table td { padding: 0.4rem 0.5rem; }
 }
 
+/* 2b. Fórmulas Matemáticas Responsivas (KaTeX) */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pico-muted-border-color) transparent;
+}
+
 /* 3. Blocos de Código e KBD */
 article code, article pre { font-weight: 400; font-size: 0.8rem; tab-size: 4; -moz-tab-size: 4; }
 article code {
